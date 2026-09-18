@@ -1,0 +1,7 @@
+batch,query,max_items,actual_items,run_id,scraped_at
+mindfulness_13,"(""Maudy Ayunda"" OR @maudyayunda) mindfulness since:2026-09-13 until:2026-09-14 -is:retweet",200,104,e3uK1KE8HOoOD6DiM,2026-09-18T13:19:39.572369+00:00
+mindfulness_14,"(""Maudy Ayunda"" OR @maudyayunda) mindfulness since:2026-09-14 until:2026-09-15 -is:retweet",200,152,IeECdMia6nJ4Oighi,2026-09-18T13:20:38.728277+00:00
+mindfulness_15,"(""Maudy Ayunda"" OR @maudyayunda) mindfulness since:2026-09-15 until:2026-09-16 -is:retweet",200,72,dKG55Ef2YWLUyvO85,2026-09-18T13:21:31.265329+00:00
+mindfulness_16,"(""Maudy Ayunda"" OR @maudyayunda) mindfulness since:2026-09-16 until:2026-09-17 -is:retweet",200,84,EfPv53oZXrYHQytru,2026-09-18T13:22:21.274875+00:00
+mindfulness_17,"(""Maudy Ayunda"" OR @maudyayunda) mindfulness since:2026-09-17 until:2026-09-18 -is:retweet",200,39,xaa9AqHcxgNvaQjyu,2026-09-18T13:22:58.998493+00:00
+mindfulness_18,"(""Maudy Ayunda"" OR @maudyayunda) mindfulness since:2026-09-18 until:2026-09-19 -is:retweet",200,15,f4A2LyWopT9iw2V1w,2026-09-18T13:23:31.378862+00:00
