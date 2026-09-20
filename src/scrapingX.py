@@ -129,13 +129,25 @@ BATCHES = [
         max_items=500,
     ),
     Batch(
-        name="video_title",
+        name="video_title_strict",
         query=(
-            '("mindfulness in the age of bad news" OR '
-            '"mindfulness ala maudy" OR "mindfulness ala Maudy Ayunda") '
-            "since:2026-08-21 until:2026-09-21 -is:retweet"
+            '("mindfulness ala maudy" OR "mindfulness ala Maudy Ayunda") '
+            "since:2026-09-13 until:2026-09-21 -is:retweet"
         ),
-        max_items=400,
+        max_items=300,
+        lang="",
+    ),
+    Batch(
+        name="video_title_context",
+        query=(
+            '("mindfulness in the age of bad news") '
+            '(maudy OR ayunda OR video OR klarifikasi OR "minta maaf" '
+            'OR privilege OR "tone deaf" OR "napak tanah" OR nirempati '
+            'OR empati OR peka OR sensitif OR buku OR literasi OR berita '
+            'OR karhutla OR kekeringan) '
+            "since:2026-09-13 until:2026-09-21 -is:retweet"
+        ),
+        max_items=300,
         lang="",
     ),
     Batch(
