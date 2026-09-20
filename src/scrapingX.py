@@ -134,8 +134,8 @@ def build_dataframe(items: list[dict], batch_name: str):
     frame = pd.DataFrame(items)
     if "source_batch" in frame.columns:
         raise ValueError(
-            "Payload Apify sudah memiliki kolom 'source_batch'; "
-            "penyimpanan dibatalkan untuk mencegah overwrite."
+            "The Apify payload already contains the 'source_batch' column; "
+            "saving was canceled to prevent an overwrite."
         )
     frame["source_batch"] = batch_name
     return frame
@@ -154,7 +154,7 @@ def write_batch_output(
         raise
     except Exception as exc:
         raise RuntimeError(
-            f"Gagal menyimpan CSV untuk batch '{batch.name}': {exc}"
+            f"Failed to save the CSV for batch '{batch.name}': {exc}"
         ) from exc
 
 
@@ -186,7 +186,7 @@ def append_manifest(
             )
         return manifest_path
     except Exception as exc:
-        raise RuntimeError(f"Gagal menyimpan scraping manifest: {exc}") from exc
+        raise RuntimeError(f"Failed to save the scraping manifest: {exc}") from exc
 
 
 def fetch_batch_data(
@@ -194,48 +194,48 @@ def fetch_batch_data(
 ) -> tuple[list[dict], str]:
     """Fetch one batch and return its items together with the Apify run ID."""
     if reuse_run_id:
-        print(f"Mengambil dataset dari run lama: {reuse_run_id}")
+        print(f"Fetching the dataset from an existing run: {reuse_run_id}")
         try:
             dataset_client = client.run(reuse_run_id).dataset()
             items = list(dataset_client.iterate_items())
         except Exception as exc:
             raise RuntimeError(
-                f"Gagal mengambil dataset run '{reuse_run_id}' "
-                f"untuk batch '{batch.name}': {exc}"
+                f"Failed to fetch the dataset from run '{reuse_run_id}' "
+                f"for batch '{batch.name}': {exc}"
             ) from exc
         return items, reuse_run_id
 
-    print(f"Menjalankan batch: {batch.name}")
+    print(f"Running batch: {batch.name}")
     try:
         run = client.actor(ACTOR_ID).call(run_input=build_run_input(batch))
         if run is None:
-            raise RuntimeError("Actor call mengembalikan None")
+            raise RuntimeError("The Actor call returned None")
         run_id = str(run.id)
         items = list(client.dataset(run.default_dataset_id).iterate_items())
         return items, run_id
     except Exception as exc:
         raise RuntimeError(
-            f"Gagal menjalankan Actor untuk batch '{batch.name}': {exc}"
+            f"Failed to run the Actor for batch '{batch.name}': {exc}"
         ) from exc
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Scrape satu batch data X untuk isu Maudy Ayunda."
+        description="Scrape one X data batch for the Maudy Ayunda issue."
     )
     parser.add_argument(
         "--batch",
         choices=sorted(BATCH_BY_NAME),
-        help="Nama batch yang akan dijalankan.",
+        help="Name of the batch to run.",
     )
     parser.add_argument(
         "--list-batches",
         action="store_true",
-        help="Tampilkan semua batch tanpa memanggil Apify.",
+        help="List all batches without calling Apify.",
     )
     parser.add_argument(
         "--reuse-run-id",
-        help="Gunakan dataset dari Apify run yang sudah ada, bukan membuat run baru.",
+        help="Use a dataset from an existing Apify run instead of creating a new one.",
     )
     return parser.parse_args()
 
@@ -252,19 +252,19 @@ def run_batch(batch: Batch, reuse_run_id: str | None = None) -> Path:
     load_dotenv()
     token = os.getenv("APIFY_API_TOKEN")
     if not token:
-        raise RuntimeError("APIFY_API_TOKEN belum di-set di .env.")
+        raise RuntimeError("APIFY_API_TOKEN is not set in .env.")
 
     client = ApifyClient(token)
     items, run_id = fetch_batch_data(client, batch, reuse_run_id=reuse_run_id)
     if not items:
         print(
-            f"WARNING: Batch '{batch.name}' mengembalikan 0 item "
+            f"WARNING: Batch '{batch.name}' returned 0 items "
             f"(run_id={run_id})."
         )
 
     output_path = write_batch_output(items, batch)
     append_manifest(batch, len(items), run_id)
-    print(f"Disimpan ke {output_path} ({len(items)} baris)")
+    print(f"Saved to {output_path} ({len(items)} rows)")
     return output_path
 
 
@@ -274,7 +274,7 @@ def main() -> int:
         print_batches()
         return 0
     if not args.batch:
-        raise SystemExit("Gunakan --list-batches atau tentukan --batch <nama>.")
+        raise SystemExit("Use --list-batches or specify --batch <name>.")
 
     run_batch(BATCH_BY_NAME[args.batch], reuse_run_id=args.reuse_run_id)
     return 0
