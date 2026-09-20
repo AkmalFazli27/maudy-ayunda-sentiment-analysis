@@ -7,7 +7,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 BATCH_DIR = PROJECT_ROOT / "data" / "raw" / "batches"
 INTERIM_DIR = PROJECT_ROOT / "data" / "interim"
 MERGED_OUTPUT_PATH = INTERIM_DIR / "merged_data.csv"
-REPORT_OUTPUT_PATH = PROJECT_ROOT / "data" / "reports" / "merge_report.json"
+REPORT_OUTPUT_PATH = PROJECT_ROOT / "data" / "reports" / "merge_report.csv"
 
 REQUIRED_COLUMNS = {
     "type",
@@ -67,3 +67,37 @@ def read_batch(path: Path) -> tuple[pd.DataFrame, dict]:
 
     return frame, report
 
+def merge_batches(
+        batch_dir: Path = BATCH_DIR, 
+        output_path: Path = MERGED_OUTPUT_PATH, 
+        report_path: Path = REPORT_OUTPUT_PATH
+        ) -> pd.DataFrame: 
+
+    files = discover_batch_files(batch_dir)
+    frames = []
+    reports = []
+    for path in files:
+        frame, report = read_batch(path)
+        frames.append(frame)
+        reports.append(report)
+
+    merged = pd.concat(frames, ignore_index=True, sort=False)
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    merged.to_csv(output_path, index=False, encoding="utf-8")
+    pd.DataFrame(reports).to_csv(report_path, index=False, encoding="utf-8")
+
+    print(f"Batch {len(files)} found")
+    print(f"Total rows after merge: {len(merged)}")
+    print(f"Output: {output_path}")
+    print(f"Report: {report_path}")
+
+    return merged
+
+def main() -> int:
+    merge_batches()
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())

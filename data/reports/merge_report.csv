@@ -1,0 +1,12 @@
+source_batch,input_file,row_count,required_columns_valid,empty_text_count,empty_id_count,duplicate_id_count_within_batch
+mindfulness_13,mindfulness_13.csv,104,True,0,0,0
+mindfulness_14,mindfulness_14.csv,152,True,0,0,0
+mindfulness_15,mindfulness_15.csv,72,True,0,0,0
+mindfulness_16,mindfulness_16.csv,84,True,0,0,0
+mindfulness_17,mindfulness_17.csv,39,True,0,0,0
+mindfulness_18,mindfulness_18.csv,15,True,0,0,1
+minta_maaf,minta_maaf.csv,60,True,0,0,0
+napak_tanah,napak_tanah.csv,36,True,0,0,0
+nirempati,nirempati.csv,20,True,0,0,0
+privilege,privilege.csv,67,True,0,0,0
+tone_deaf,tone_deaf.csv,189,True,0,0,0
