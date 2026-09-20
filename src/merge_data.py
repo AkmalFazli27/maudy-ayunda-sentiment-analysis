@@ -43,3 +43,27 @@ def validate_required_columns(frame: pd.DataFrame, input_path: Path) -> None:
         raise ValueError(
             f"Batch '{input_path.name}' is missing a required column: {sorted(missing)}"
         )
+
+def read_batch(path: Path) -> tuple[pd.DataFrame, dict]:
+    frame = pd.read_csv(path, encoding="utf-8", low_memory=False)
+    validate_required_columns(frame, path)
+
+    empty_text = frame["text"].isna() | (frame["text"].astype(str).str.strip() == "")
+    empty_id = frame["id"].isna() | (frame["id"].astype(str).str.strip() == "")
+
+    report = {
+        "source_batch": frame["source_batch"].iloc[0] if len(frame) > 0 else path.stem,
+        "input_file": path.name,
+        "row_count": len(frame),
+        "required_columns_valid": True,
+        "empty_text_count": int(empty_text.sum()),
+        "empty_id_count": int(empty_id.sum()),
+        "duplicate_id_count_within_batch": int(frame.duplicated(subset=["id"]).sum())
+    }
+
+    frame = frame.copy()
+    frame["merge_source_file"] = path.name
+    frame["merge_run_at"]= datetime.now(timezone.utc).isoformat()
+
+    return frame, report
+
