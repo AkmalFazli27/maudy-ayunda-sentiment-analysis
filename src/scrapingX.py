@@ -26,6 +26,7 @@ class Batch:
     name: str
     query: str
     max_items: int
+    lang: str = "in"
 
 
 def _mindfulness_batches() -> list[Batch]:
@@ -93,6 +94,98 @@ BATCHES = [
         ),
         max_items=300,
     ),
+    Batch(
+        name="mindfulness_preblast",
+        query=(
+            '("Maudy Ayunda" OR @maudyayunda) mindfulness '
+            "since:2026-08-21 until:2026-09-13 -is:retweet"
+        ),
+        max_items=300,
+    ),
+    Batch(
+        name="mindfulness_19_20",
+        query=(
+            '("Maudy Ayunda" OR @maudyayunda) mindfulness '
+            "since:2026-09-19 until:2026-09-21 -is:retweet"
+        ),
+        max_items=300,
+    ),
+    Batch(
+        name="minta_maaf_ext",
+        query=(
+            '("Maudy Ayunda" OR @maudyayunda) '
+            '("minta maaf" OR klarifikasi OR "permintaan maaf") '
+            "since:2026-09-19 until:2026-09-21 -is:retweet"
+        ),
+        max_items=200,
+    ),
+    Batch(
+        name="maudy_short",
+        query=(
+            '(Maudy OR "mbak maudy" OR @maudyayunda) '
+            '(mindfulness OR "bad news") '
+            "since:2026-09-13 until:2026-09-21 -is:retweet"
+        ),
+        max_items=500,
+    ),
+    Batch(
+        name="video_title",
+        query=(
+            '("mindfulness in the age of bad news" OR '
+            '"mindfulness ala maudy" OR "mindfulness ala Maudy Ayunda") '
+            "since:2026-08-21 until:2026-09-21 -is:retweet"
+        ),
+        max_items=400,
+        lang="",
+    ),
+    Batch(
+        name="no_name_issue",
+        query=(
+            'mindfulness ("napak tanah" OR "tone deaf" OR privilege OR '
+            'nirempati OR "buku mahal") '
+            "since:2026-09-13 until:2026-09-21 -is:retweet"
+        ),
+        max_items=300,
+        lang="",
+    ),
+    Batch(
+        name="buku_akses",
+        query=(
+            '(Maudy OR @maudyayunda) '
+            '("buku mahal" OR "baca buku" OR "beli buku" OR '
+            '"minat baca" OR literasi) '
+            "since:2026-09-13 until:2026-09-21 -is:retweet"
+        ),
+        max_items=400,
+    ),
+    Batch(
+        name="tidak_peka_id",
+        query=(
+            '(Maudy OR @maudyayunda) '
+            '("tidak peka" OR "kurang peka" OR "tidak sensitif" OR '
+            '"kurang sensitif" OR "tidak empati") '
+            "since:2026-09-13 until:2026-09-21 -is:retweet"
+        ),
+        max_items=300,
+    ),
+    Batch(
+        name="berita_buruk",
+        query=(
+            '(Maudy OR @maudyayunda) '
+            '("bad news" OR "berita buruk" OR berita) '
+            "since:2026-09-13 until:2026-09-21 -is:retweet"
+        ),
+        max_items=300,
+    ),
+    Batch(
+        name="elit",
+        query=(
+            '(Maudy OR @maudyayunda) '
+            '(elit OR elite OR "orang kaya" OR "kalangan atas" OR membumi) '
+            "since:2026-09-13 until:2026-09-21 -is:retweet"
+        ),
+        max_items=300,
+    ),
 ]
 
 BATCH_BY_NAME = {batch.name: batch for batch in BATCHES}
@@ -100,7 +193,7 @@ BATCH_BY_NAME = {batch.name: batch for batch in BATCHES}
 
 def build_run_input(batch: Batch) -> dict:
     """Build the Apify Actor input for one independently runnable batch."""
-    return {
+    run_input = {
         "filter:blue_verified": False,
         "filter:consumer_video": False,
         "filter:has_engagement": False,
@@ -121,10 +214,12 @@ def build_run_input(batch: Batch) -> dict:
         "filter:videos": False,
         "filter:vine": False,
         "include:nativeretweets": False,
-        "lang": "in",
         "maxItems": batch.max_items,
         "searchTerms": [batch.query],
     }
+    if batch.lang:
+        run_input["lang"] = batch.lang
+    return run_input
 
 
 def build_dataframe(items: list[dict], batch_name: str):
