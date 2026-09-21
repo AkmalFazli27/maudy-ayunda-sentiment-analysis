@@ -13,7 +13,12 @@ REQUIRED_COLUMNS = {"id", "text", "source_batch", "merge_source_file", "createdA
 def load_merged(input_path: Path) -> pd.DataFrame:
     if not input_path.is_file():
         raise FileNotFoundError(f"Merge file does not exist: {input_path}")
-    frame = pd.read_csv(input_path, encoding="utf-8", low_memory=False)
+    frame = pd.read_csv(
+        input_path,
+        dtype={"id": "string"},
+        encoding="utf-8",
+        low_memory=False,
+    )
     missing = REQUIRED_COLUMNS - set(frame.columns)
     if missing:
         raise ValueError(f"Required field is missing: {sorted(missing)}")
@@ -21,10 +26,15 @@ def load_merged(input_path: Path) -> pd.DataFrame:
 
 def normalize(frame: pd.DataFrame) -> pd.DataFrame:
     out = frame.copy()
-    out["id_str"] = out["id"].astype(str).str.strip()
-    out["created_parse"] = pd.DataFrame(out["created_at"], errors="coerce", utc=True)
+    out["id_str"] = out["id"].astype("string").str.strip()
+    out["created_parsed"] = pd.to_datetime(
+        out["createdAt"],
+        format="%a %b %d %H:%M:%S %z %Y",
+        errors="coerce",
+        utc=True,
+    )
     out["source_batch"] = out["source_batch"].astype(str).str.strip()
-    out["merged_source_file"] = out["merge_source_file"].astype(str).str.strip()
+    out["merge_source_file"] = out["merge_source_file"].astype(str).str.strip()
     return out
 
 def build_text_norm(series: pd.Series) -> pd.Series:
@@ -35,7 +45,8 @@ def build_text_norm(series: pd.Series) -> pd.Series:
     return s
 
 def deduplicate(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
-    valid = frame[frame["id_str"] != ""].copy()
+    valid_mask = frame["id_str"].notna() & frame["id_str"].ne("")
+    valid = frame.loc[valid_mask].copy()
     invalid = len(frame) - len(valid)
 
     ordered = valid.sort_values(
@@ -67,6 +78,7 @@ def deduplicate(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     if dup_mask.any():
         codes, _ = pd.factorize(tkey[dup_mask])
         primary.loc[dup_mask, "text_duplicate_group"] = codes + 1
+    text_dup_groups = int(tkey[dup_mask].nunique()) if dup_mask.any() else 0
 
     primary["text_norm"] = build_text_norm(primary["text"])
     primary = primary.sort_values(
@@ -79,7 +91,7 @@ def deduplicate(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         "unique_out": len(primary),
         "extra_rows_removed": len(valid) - len(primary),
         "groups_with_dup": int((agg_count > 1).sum()),
-        "text_dup_groups": int(primary.loc[dup_mask, "text"].astype(str).str.strip().nunique()) if dup_mask.any() else 0,
+        "text_dup_groups": text_dup_groups,
         "run_at": datetime.now(timezone.utc).isoformat(),
     }
     return primary, summary
@@ -111,8 +123,11 @@ def write_outputs(deduped: pd.DataFrame, summary: dict) -> None:
 
 def main() -> int:
     frame = load_merged(INPUT_PATH)
+    frame = normalize(frame)
     deduped, summary = deduplicate(frame)
-    if len(deduped) != deduped["id"].astype(str).nunique():
+    if deduped["id_str"].isna().any() or deduped["id_str"].eq("").any():
+        raise ValueError("Validation failed: The output contains an empty ID")
+    if not deduped["id_str"].is_unique:
         raise ValueError("Validation failed: The ID in the output is not unique")
     write_outputs(deduped, summary)
     return 0
