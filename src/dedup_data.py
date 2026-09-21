@@ -83,3 +83,39 @@ def deduplicate(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         "run_at": datetime.now(timezone.utc).isoformat(),
     }
     return primary, summary
+
+def write_outputs(deduped: pd.DataFrame, summary: dict) -> None:
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    drop_cols = ["id_str", "created_parsed"]
+    deduped.drop(columns=drop_cols).to_csv(OUTPUT_PATH, index=False, encoding="utf-8")
+
+    per_batch = (
+        deduped.groupby("primary_source_batch").size()
+        .reset_index(name="unique_kept")
+        .sort_values("unique_kept", ascending=False)
+    )
+    report_rows = [{"metric": k, "value": v} for k, v in summary.items()]
+    report_rows.append({"metric": "---per_batch---", "value": ""})
+    for _, row in per_batch.iterrows():
+        report_rows.append(
+            {"metric": f"kept_from:{row['primary_source_batch']}", "value": int(row["unique_kept"])}
+        )
+    pd.DataFrame(report_rows).to_csv(REPORT_PATH, index=False, encoding="utf-8")
+
+    print(f"Input: {summary['total_in']} rows")
+    print(f"Unique output: {summary['unique_out']} rows")
+    print(f"The excess is removed: {summary['extra_rows_removed']} rows")
+    print(f"Output: {OUTPUT_PATH}")
+    print(f"Report: {REPORT_PATH}")
+
+def main() -> int:
+    frame = load_merged(INPUT_PATH)
+    deduped, summary = deduplicate(frame)
+    if len(deduped) != deduped["id"].astype(str).nunique():
+        raise ValueError("Validation failed: The ID in the output is not unique")
+    write_outputs(deduped, summary)
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
