@@ -33,3 +33,53 @@ def build_text_norm(series: pd.Series) -> pd.Series:
     s = s.str.replace(r"@\w+", "", regex=True)
     s = s.str.replace(r"\s+", " ", regex=True).str.strip()
     return s
+
+def deduplicate(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    valid = frame[frame["id_str"] != ""].copy()
+    invalid = len(frame) - len(valid)
+
+    ordered = valid.sort_values(
+        by=["id_str", "created_parsed", "source_batch"],
+        ascending=[True, True, True],
+        kind="mergesort",
+    )
+    primary = ordered.drop_duplicates(subset=["id_str"], keep="first").copy()
+
+    agg_batches = (
+        valid.groupby("id_str")["source_batch"]
+        .apply(lambda x: "|".join(sorted(set(x))))
+    )
+    agg_files = (
+        valid.groupby("id_str")["merge_source_file"]
+        .apply(lambda x: "|".join(sorted(set(x))))
+    )
+    agg_count = valid.groupby("id_str").size()
+
+    primary["matched_batches"] = primary["id_str"].map(agg_batches)
+    primary["matched_files"] = primary["id_str"].map(agg_files)
+    primary["duplicate_count"] = primary["id_str"].map(agg_count).astype(int)
+    primary["primary_source_batch"] = primary["source_batch"]
+
+    tkey = primary["text"].astype(str).str.strip()
+    dup_mask = tkey.duplicated(keep=False)
+    primary["is_text_duplicate"] = dup_mask
+    primary["text_duplicate_group"] = pd.NA
+    if dup_mask.any():
+        codes, _ = pd.factorize(tkey[dup_mask])
+        primary.loc[dup_mask, "text_duplicate_group"] = codes + 1
+
+    primary["text_norm"] = build_text_norm(primary["text"])
+    primary = primary.sort_values(
+        by=["created_parsed", "id_str"], kind="mergesort"
+    ).reset_index(drop=True)
+
+    summary = {
+        "total_in": len(frame),
+        "invalid_id_dropped": invalid,
+        "unique_out": len(primary),
+        "extra_rows_removed": len(valid) - len(primary),
+        "groups_with_dup": int((agg_count > 1).sum()),
+        "text_dup_groups": int(primary.loc[dup_mask, "text"].astype(str).str.strip().nunique()) if dup_mask.any() else 0,
+        "run_at": datetime.now(timezone.utc).isoformat(),
+    }
+    return primary, summary
