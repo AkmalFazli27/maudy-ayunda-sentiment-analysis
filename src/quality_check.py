@@ -42,3 +42,23 @@ def load() -> pd.DataFrame:
     if "text_norm" not in df.columns or "lang" not in df.columns:
         raise ValueError("The text_norm/lang column is missing from deduplicated.csv")
     return df
+
+def build_features(df: pd.DataFrame) -> pd.DataFrame:
+    out = df.copy()
+    out["text_len"] = out["text"].astype(str).str.len()
+    out["text_norm_len"] = out["text_norm"].astype(str).str.len()
+
+    out.loc[out["text_norm"].isna(), "text_norm_len"] = -1
+    norm = out["text_norm"].fillna("")
+    out["has_maudy"] = norm.str.contains(MAUDY_PATTERN, case=False, regex=True)
+    out["has_issue_kw"] = norm.str.contains(ISSUE_PATTERN, case=False, regex=True)
+    out["core"] = out["text_norm"].fillna("").map(core_text)
+    out["core_len"] = out["core"].str.len()
+    out["has_spam_promo"] = norm.str.contains(SPAM_PROMO_PATTERN, case=False, regex=True)
+    out["has_url"] = out["text"].astype(str).str.contains(r"http\S+|t\.co/", regex=True)
+    created = pd.to_datetime(
+        out["createdAt"], format="%a %b %d %H:%M:%S %z %Y",
+        errors="coerce", utc=True
+    )
+    out["created_invalid"] = created.isna()
+    return out
