@@ -28,3 +28,17 @@ SPAM_PROMO_PATTERN = r"slot|gacor|maxwin|togel|judi|open BO|promo|diskon"
 
 URL_RE = re.compile(r"http\S+")
 MENTION_RE = re.compile(r"@\w+")
+
+def core_text(s: str) -> str:
+    s = URL_RE.sub("", str(s))
+    s = MENTION_RE.sub("", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+def load() -> pd.DataFrame:
+    if not INPUT_PATH.is_file():
+        raise FileNotFoundError(f"There's no input: {INPUT_PATH}")
+    df = pd.read_csv(INPUT_PATH, dtype={"id": "string"}, low_memory=False, encoding="utf-8")
+    if "text_norm" not in df.columns or "lang" not in df.columns:
+        raise ValueError("The text_norm/lang column is missing from deduplicated.csv")
+    return df
