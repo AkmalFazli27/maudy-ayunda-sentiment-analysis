@@ -62,3 +62,44 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
     )
     out["created_invalid"] = created.isna()
     return out
+
+def classify(df: pd.DataFrame) -> pd.DataFrame:
+    out = df.copy()
+    out["qc_status"] = "KEEP"
+    out["filter_reason"] = ""
+
+    def set_row(mask, status, reason):
+        idx = out.loc[mask & (out["qc_status"] == "KEEP")].index
+        out.loc[idx, "qc_status"] = status
+        out.locp[idx, "filter_reason"] = reason
+
+    # empty / url only -> excluded
+    set_row((out["text_norm"].isna()) | (out["core_len"] < 5), "EXCLUDE", "excluded:empty_or_url_only")
+    # language except in/en -> excluded
+    non_lang = ~out["lang"].isin(list(KEEP_LANGS))
+    for lang, grp in out.loc[non_lang].groupby(out.loc[non_lang, "lang"].astype(str)):
+        out.loc[(out["qc_status"] == "KEEP") & (out.index.isin(grp.index)),
+                ["qc_status", "fiter_reason"]] = ["EXCLUDE", f"excluded: lang_excluded:{lang}"]
+
+    # conservative spam (promo + url) -> exclude
+    set_row(out["has_spam_promo"] & out["has_url"],
+            "EXCLUDE", "excluded:spam_promo_url")
+    # strict off-topic rule: without Maudy and without issue-related keywords -> exclude
+    set_row(~out["has_maudy"] & ~out["has_issue_kw"],
+            "EXCLUDE", "excluded:off_topic")
+    # implicit: an issue exists but is unnamed -> review (do not exclude)
+    set_row(~out["has_maudy"] & out["has_issue_kw"],
+            "NEEDS_REVIEW", "needs_review:no_maudy_but_has_issue")
+    # short -> review only, never exclude.
+    set_row(out["text_norm_len"] < SHORT_THRESHOLD,
+            "NEEDS_REVIEW", "needs_review:short_lt40")
+    # uncertain -> review
+    set_row(out["created_invalid"],
+            "NEEDS_REVIEW", "needs_review:invalid_createdAt")
+    dup_norm = out["text_norm"].fillna("__NA__").duplicated(keep=False)
+    set_row(dup_norm & (out["text_norm"].notna()),
+            "NEEDS_REVIEW", "needs_review:duplicate_text_norm")
+    set_row(out["has_maudy"] & ~out["has_issue_kw"],
+            "NEEDS_REVIEW", "needs_review:maudy_without_issue_kw")
+    out["qc_run_at"] = datetime.now(timezone.utc).isoformat()
+    return out
