@@ -18,3 +18,18 @@ def load_merged(input_path: Path) -> pd.DataFrame:
     if missing:
         raise ValueError(f"Required field is missing: {sorted(missing)}")
     return frame
+
+def normalize(frame: pd.DataFrame) -> pd.DataFrame:
+    out = frame.copy()
+    out["id_str"] = out["id"].astype(str).str.strip()
+    out["created_parse"] = pd.DataFrame(out["created_at"], errors="coerce", utc=True)
+    out["source_batch"] = out["source_batch"].astype(str).str.strip()
+    out["merged_source_file"] = out["merge_source_file"].astype(str).str.strip()
+    return out
+
+def build_text_norm(series: pd.Series) -> pd.Series:
+    s = series.astype(str).str.lower()
+    s = s.str.replace(r"http\S+", "", regex=True)
+    s = s.str.replace(r"@\w+", "", regex=True)
+    s = s.str.replace(r"\s+", " ", regex=True).str.strip()
+    return s
