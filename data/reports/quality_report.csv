@@ -1,0 +1,12 @@
+metric,value
+qc_total,1327
+qc_KEEP,967
+qc_NEEDS_REVIEW,338
+qc_EXCLUDE,22
+reason:needs_review:no_maudy_but_has_issue,296
+reason:needs_review:short_lt40,29
+reason:needs_review:duplicate_text_norm,7
+reason:needs_review:maudy_without_issue_kw,6
+reason:excluded:empty_or_url_only,3
+reason:excluded:spam_promo_url,3
+reason:excluded:off_topic,2
