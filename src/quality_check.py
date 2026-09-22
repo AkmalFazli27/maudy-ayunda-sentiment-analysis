@@ -71,7 +71,7 @@ def classify(df: pd.DataFrame) -> pd.DataFrame:
     def set_row(mask, status, reason):
         idx = out.loc[mask & (out["qc_status"] == "KEEP")].index
         out.loc[idx, "qc_status"] = status
-        out.locp[idx, "filter_reason"] = reason
+        out.loc[idx, "filter_reason"] = reason
 
     # empty / url only -> excluded
     set_row((out["text_norm"].isna()) | (out["core_len"] < 5), "EXCLUDE", "excluded:empty_or_url_only")
@@ -103,3 +103,29 @@ def classify(df: pd.DataFrame) -> pd.DataFrame:
             "NEEDS_REVIEW", "needs_review:maudy_without_issue_kw")
     out["qc_run_at"] = datetime.now(timezone.utc).isoformat()
     return out
+
+def main() -> int:
+    df = load()
+    feat = build_features(df)
+    scored = classify(feat)
+    SCORED_PATH.parent.mkdir(parents=True, exist_ok=True)
+    REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    scored.to_csv(SCORED_PATH, index=False, encoding="utf-8")
+    scored.loc[scored["qc_status"] == "KEEP"].to_csv(KEEP_PATH, index=False, encoding="utf-8")
+    scored.loc[scored["qc_status"] == "NEEDS_REVIEW"].to_csv(REVIEW_PATH, index=False, encoding="utf-8")
+    scored.loc[scored["qc_status"] == "EXCLUDE"].to_csv(EXCLUDED_PATH, index=False, encoding="utf-8")
+
+    rows = [{"metric": "qc_total", "value": len(scored)}]
+    for s, n in scored["qc_status"].value_counts().items():
+        rows.append({"metric": f"qc_{s}", "value": int(n)})
+    for r, n in scored.loc[scored["filter_reason"] != "", "filter_reason"].value_counts().head(30).items():
+        rows.append({"metric": f"reason:{r}", "value": int(n)})
+    pd.DataFrame(rows).to_csv(REPORT_PATH, index=False, encoding="utf-8")
+    print(f"KEEP={int((scored['qc_status']=='KEEP').sum())} "
+          f"REVIEW={int((scored['qc_status']=='NEEDS_REVIEW').sum())} "
+          f"EXCLUDE={int((scored['qc_status']=='EXCLUDE').sum())}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
