@@ -1,0 +1,242 @@
+batch_id,row_in_batch,id,text,text_norm,lang,has_maudy,has_issue_kw,text_norm_len,qc_status,filter_reason,sentiment_label,labeled_at
+09,1,2100650980371316760,Maudy: let me book 24/7 therapy sessions real quick *mindfulness*,maudy: let me book 24/7 therapy sessions real quick *mindfulness*,en,True,True,65.0,KEEP,,,
+09,2,2100677709345288406,"Ngl Maudy is cool...i mean she's smart, beauty, money and everything. But i what's the point without empathy? We're in crisist, it is important to be aware to ur country conditions instead of telling people to be mindfull just bcuz u're overwhelmed with these ""bad news"".","ngl maudy is cool...i mean she's smart, beauty, money and everything. but i what's the point without empathy? we're in crisist, it is important to be aware to ur country conditions instead of telling people to be mindfull just bcuz u're overwhelmed with these ""bad news"".",en,True,True,271.0,KEEP,,,
+09,3,2100694040627085526,Maudy ayunda fans MU udu sih? Cobo isih iso mindfulness ora nek ndelok maine dorgu karo dalot??? Jinguk,maudy ayunda fans mu udu sih? cobo isih iso mindfulness ora nek ndelok maine dorgu karo dalot??? jinguk,in,True,True,103.0,KEEP,,,
+09,4,2100695221436867025,"Masak apa yah dia dibalik Thermomix itu? 
+
+Setau saya Thermomix meskipun praktis, tapi yang bisa punya ini kalau bukan orang yang sudah advance di dapur yah orang kaya yang main beli aja tanpa mikir karena mahal 
+
+Sering melihat alat ini di dapur masterchef, ternyata seorang Maudy Ayunda di balik mindfulnessnya dia ada Thermomix sebagai alat masaknya 😃","masak apa yah dia dibalik thermomix itu? setau saya thermomix meskipun praktis, tapi yang bisa punya ini kalau bukan orang yang sudah advance di dapur yah orang kaya yang main beli aja tanpa mikir karena mahal sering melihat alat ini di dapur masterchef, ternyata seorang maudy ayunda di balik mindfulnessnya dia ada thermomix sebagai alat masaknya 😃",in,True,True,350.0,KEEP,,,
+09,5,2100697307574607886,"ini diaaa🤩 bukan berarti lo lo pada menghindari reading listnya maudy ayunda kocakkk😔🥺 org” mau baca buku malah dilarang… punya hobi baca buku itu ya dimulai dari buku yg kita suka.
+
+jgn menggeneralisir buku self improvement itu buruk :) ya buruk kalo g sambil liat realita jg",ini diaaa🤩 bukan berarti lo lo pada menghindari reading listnya maudy ayunda kocakkk😔🥺 org” mau baca buku malah dilarang… punya hobi baca buku itu ya dimulai dari buku yg kita suka. jgn menggeneralisir buku self improvement itu buruk :) ya buruk kalo g sambil liat realita jg,in,True,True,275.0,KEEP,,,
+09,6,2100702899735248918,mulai iri sm maudy ayunda krn bisa MINDFUL alias gw jam segini tiba-tiba stress sendiri krn kepikiran tumpukan “bad news” itu,mulai iri sm maudy ayunda krn bisa mindful alias gw jam segini tiba-tiba stress sendiri krn kepikiran tumpukan “bad news” itu,in,True,True,125.0,KEEP,,,
+09,7,2100717754303328648,"gegara maudy, org harus say sorry dulu buat bilang kondisi mereka dg bad news 😭
+I just want to say that, it's ok to share ur condition rn. stay safe dan semoga semua segera membaik ❤‍🩹","gegara maudy, org harus say sorry dulu buat bilang kondisi mereka dg bad news 😭 i just want to say that, it's ok to share ur condition rn. stay safe dan semoga semua segera membaik ❤‍🩹",in,True,True,184.0,KEEP,,,
+09,8,2100719217050087571,"Salahnya Maudy Ayunda bikin konten gitu tanpa bersuara sama sekali ya?
+Andai di sela2 ""bad news window"" dia juga bersuara barulah ga dihujat","salahnya maudy ayunda bikin konten gitu tanpa bersuara sama sekali ya? andai di sela2 ""bad news window"" dia juga bersuara barulah ga dihujat",in,True,True,140.0,KEEP,,,
+09,9,2100726032995414363,"How News dunia entertaiment hari ini huru-hara bgt
+
+Andre Taulany selingkuh ⬆️🔝
+Fadil jaidi mau nikah 🆕❤️‍🔥
+Maudy Ayunda tone deaf ⬇️🔍
+Betrand Peto KS dugem ↔️🔞
+PURBAYA DIPECAT PRABOWO 📌🆗",how news dunia entertaiment hari ini huru-hara bgt andre taulany selingkuh ⬆️🔝 fadil jaidi mau nikah 🆕❤️‍🔥 maudy ayunda tone deaf ⬇️🔍 betrand peto ks dugem ↔️🔞 purbaya dipecat prabowo 📌🆗,in,True,True,186.0,KEEP,,,
+09,10,2100730886996254960,"@perayaanmuda iya banget weh. apalagi pemerenta selalu bilang negara ini baik baik aja, ga separah yg diberitain. malah muncul maudy si paling mindfulness, apa ga makin ngerasa dicebokin tuh pemerenta.","iya banget weh. apalagi pemerenta selalu bilang negara ini baik baik aja, ga separah yg diberitain. malah muncul maudy si paling mindfulness, apa ga makin ngerasa dicebokin tuh pemerenta.",in,True,True,187.0,KEEP,,,
+09,11,2100736206820851956,tiap hari lewat jalur gatsu - sanur lalu disuruh mindfulness sama maudy ayunda,tiap hari lewat jalur gatsu - sanur lalu disuruh mindfulness sama maudy ayunda,in,True,True,78.0,KEEP,,,
+09,12,2100736448064618521,Yg kiri pas maudy ngomong mindfulness langsung ngakak loh ya https://t.co/dW9iwxTTlE,yg kiri pas maudy ngomong mindfulness langsung ngakak loh ya,in,True,True,60.0,KEEP,,,
+09,13,2100739230142185660,"barangkali kamu belum baca awalan threadnya kak. aku post nih ya.
+udah jelas lho kak di tulisan lengkap ibu itu reasonnya kenapa beliau anggap maudy naturally stupid or naturally jahat. there’s no in between.
+“all she does cuman posting tentang mindfulness di platform dia sendiri”
+no. orang sepintar dia harusnya udah bisa prediksi respon yang bakal kira-kira dia terima setelah posting di platform dia yg sebesar itu dan dengan background dia yg udah diketahui publik sementereng itu.",barangkali kamu belum baca awalan threadnya kak. aku post nih ya. udah jelas lho kak di tulisan lengkap ibu itu reasonnya kenapa beliau anggap maudy naturally stupid or naturally jahat. there’s no in between. “all she does cuman posting tentang mindfulness di platform dia sendiri” no. orang sepintar dia harusnya udah bisa prediksi respon yang bakal kira-kira dia terima setelah posting di platform dia yg sebesar itu dan dengan background dia yg udah diketahui publik sementereng itu.,in,True,True,486.0,KEEP,,,
+09,14,2100744683785969678,"Ada gunanya juga mindfulness ala Maudy Ayunda.
+
+Karena ternyata bad news-nya ya Presiden-nya sendiri.",ada gunanya juga mindfulness ala maudy ayunda. karena ternyata bad news-nya ya presiden-nya sendiri.,in,True,True,100.0,KEEP,,,
+09,15,2100755021742871008,maudy harusnya bahas mindfulness di era prabowo dah drpd berita buruk itu,maudy harusnya bahas mindfulness di era prabowo dah drpd berita buruk itu,in,True,True,73.0,KEEP,,,
+09,16,2100757458071544244,"@mhwnk_ Stoik ala Ferry Maryadi.
+Mindfulness ala Maudy Koesnaedi.
+Islam ala Prabowo.
+Mie Sedaap goreng ala Chef Devina Karamoy.
+Hidup seperti Leri.
+Mati alamarhum.",stoik ala ferry maryadi. mindfulness ala maudy koesnaedi. islam ala prabowo. mie sedaap goreng ala chef devina karamoy. hidup seperti leri. mati alamarhum.,in,True,True,155.0,KEEP,,,
+09,17,2100764052276584824,"Kesalahan Maudy itu ajak orang utk mindfulness di tengah berita buruk, sedangkan di Kalimantan lagi ada bencana kebakaran hutan yg ganggu orang di daerah terdampak termasuk Malaysia. Parahnya Maudy bikin ajakan itu di tengah barang mahal di rumahnya yg tentu juga mahal","kesalahan maudy itu ajak orang utk mindfulness di tengah berita buruk, sedangkan di kalimantan lagi ada bencana kebakaran hutan yg ganggu orang di daerah terdampak termasuk malaysia. parahnya maudy bikin ajakan itu di tengah barang mahal di rumahnya yg tentu juga mahal",in,True,True,269.0,KEEP,,,
+09,18,2100769677161169151,"Syariat
+Tarikat
+Hakikat
+Makrifat
+Mindfulness
+
+Di atas Al Ghozali dan El Rumi masih ada Maudy Ayunda
+😇",syariat tarikat hakikat makrifat mindfulness di atas al ghozali dan el rumi masih ada maudy ayunda 😇,in,True,True,100.0,KEEP,,,
+09,19,2100772566969520335,"Menurut gue semua org berhak baca buku genre apa aja. Gue sendiri tipikal yg suka explore berbagai macam buku. Bukan mau keliatan sok pinter, tapi emang pengen baca aja. Jgn gara2 maudy, jadi dijudge sih org yg suka baca buku self development huftt","menurut gue semua org berhak baca buku genre apa aja. gue sendiri tipikal yg suka explore berbagai macam buku. bukan mau keliatan sok pinter, tapi emang pengen baca aja. jgn gara2 maudy, jadi dijudge sih org yg suka baca buku self development huftt",in,True,True,248.0,KEEP,,,
+09,20,2100775957678457263,"terpantau mba maudy ayunda suda 9 hari gak update postingan IG, apaqa belio betul-betul sedang mindfulness in the age of bad news?","terpantau mba maudy ayunda suda 9 hari gak update postingan ig, apaqa belio betul-betul sedang mindfulness in the age of bad news?",in,True,True,130.0,KEEP,,,
+09,21,2100779863582126273,Maudy juga gabakal bs mindfulness kalau hidupnya serumah sama orang yang micu trauma muluu,maudy juga gabakal bs mindfulness kalau hidupnya serumah sama orang yang micu trauma muluu,in,True,True,90.0,KEEP,,,
+09,22,2100782349349003438,@rezzm_ kata gue sih stop kak. draining sumpah ngeladenin org2 begitu. karna mereka gak pernah ada dititik jadi bad news itu. jd gK relate dan emg nirempati aja. padahal emg konten maudy nih muncul diwaktu yg salah.,kata gue sih stop kak. draining sumpah ngeladenin org2 begitu. karna mereka gak pernah ada dititik jadi bad news itu. jd gk relate dan emg nirempati aja. padahal emg konten maudy nih muncul diwaktu yg salah.,in,True,True,207.0,KEEP,,,
+09,23,2100783370854879540,Hati gue remuk banget lewat di fyp anak bayi 1-2 bulan di pontianak batuknya batuk SESEK banget 😭😭😭 meanwhile maudy ayunda yg HARUSNYA graduated from oxford standford cuma disuruh MINDFUL harus PROTECT HER MIND in the age of bad news,hati gue remuk banget lewat di fyp anak bayi 1-2 bulan di pontianak batuknya batuk sesek banget 😭😭😭 meanwhile maudy ayunda yg harusnya graduated from oxford standford cuma disuruh mindful harus protect her mind in the age of bad news,in,True,True,233.0,KEEP,,,
+09,24,2100783565537743347,"Kalau mindfulness versiku adalah panen tomat lucu👩‍🌾🥰🍅🧡💛 menghirup aroma herb &amp; ngobrol bercanda sama anabulku 😽👩‍🌾🥰🍃🧚‍♀️ 
+
+Kasian deh Maudy ndak bisa mindfulness kayak versiku🤭 https://t.co/zt6KQUQtBd",kalau mindfulness versiku adalah panen tomat lucu👩‍🌾🥰🍅🧡💛 menghirup aroma herb &amp; ngobrol bercanda sama anabulku 😽👩‍🌾🥰🍃🧚‍♀️ kasian deh maudy ndak bisa mindfulness kayak versiku🤭,in,True,True,179.0,KEEP,,,
+09,25,2100792311919911110,"3 juta dibagi 30 dina sakjane durung klebu skincare, mangan, ngopi, nyandang, self reward, ngekeki wong tuwek... dalah budhal mulih ws kenek kukus kandel, mati banyu, mati listrik, lha kok sek dikongkon mindfulness… spuraneee yo mba maudy, awak e dewe ra level","3 juta dibagi 30 dina sakjane durung klebu skincare, mangan, ngopi, nyandang, self reward, ngekeki wong tuwek... dalah budhal mulih ws kenek kukus kandel, mati banyu, mati listrik, lha kok sek dikongkon mindfulness… spuraneee yo mba maudy, awak e dewe ra level",in,True,True,260.0,KEEP,,,
+09,26,2100793275934482873,"@tsetchaiklatte_ @JayaAhmadin stop glorifying something yg bikin kita jdi tone deaf sama orang2 yg terjebak dalam marital rape.
+
+orang2 kayak kamu dan pendapat busuknya itu yg jadi bahan coli ego rapist2 jahat buat ngegaslight korbannya.
+
+kosple jd maudy ayunda lu sok2 tonedeaf?",stop glorifying something yg bikin kita jdi tone deaf sama orang2 yg terjebak dalam marital rape. orang2 kayak kamu dan pendapat busuknya itu yg jadi bahan coli ego rapist2 jahat buat ngegaslight korbannya. kosple jd maudy ayunda lu sok2 tonedeaf?,in,True,True,247.0,KEEP,,,
+09,27,2100795027370962956,"gue baca buku buku dinawah,  70% gue baca dan gue gamau disamain sama maudy, gue masih punya hati dan gak se ngaco itu buat bilang ""mindfullnessszszsz"" jir","gue baca buku buku dinawah, 70% gue baca dan gue gamau disamain sama maudy, gue masih punya hati dan gak se ngaco itu buat bilang ""mindfullnessszszsz"" jir",in,True,True,154.0,KEEP,,,
+09,28,2100798869613486202,"@indragunawanv mau lu bilang maudy baca buku sampah faktanya maudy lebih sukses,lebih famous,lebih pinter dan kasih lebih banyak kontribusi ke masyarakat dibanding lu bang 😹","mau lu bilang maudy baca buku sampah faktanya maudy lebih sukses,lebih famous,lebih pinter dan kasih lebih banyak kontribusi ke masyarakat dibanding lu bang 😹",in,True,True,158.0,KEEP,,,
+09,29,2100800824536646140,@Beritasatu Berita annoying nih menurut Maudy Ayunggak...,berita annoying nih menurut maudy ayunggak...,in,True,True,45.0,KEEP,,,
+09,30,2100803735798870074,"Please jangan minta maaf, jangan ngerasa bersalah karena keep informing us. Ga usah pikirin kata2nya Maudy Ayunda.","please jangan minta maaf, jangan ngerasa bersalah karena keep informing us. ga usah pikirin kata2nya maudy ayunda.",in,True,True,114.0,KEEP,,,
+09,31,2100806005282291789,Sama aja anjir dia nih tone deaf kaya Maudy Ayunda,sama aja anjir dia nih tone deaf kaya maudy ayunda,in,True,True,50.0,KEEP,,,
+09,32,2100810182175678728,Pete kupas punya papa udah berkecambah di kulkas. Mungkin butuh kulkas Maudy di video mindfulness itu biar awet makanan perishable.,pete kupas punya papa udah berkecambah di kulkas. mungkin butuh kulkas maudy di video mindfulness itu biar awet makanan perishable.,in,True,True,131.0,KEEP,,,
+09,33,2100811232479777159,"@suseno_dwi44296 @kozirama begini nih target market Maudy Ayunda mindfulness 
+
+suseno suseno 
+
+cuci muka sana lu mabok kecubung",begini nih target market maudy ayunda mindfulness suseno suseno cuci muka sana lu mabok kecubung,in,True,True,96.0,KEEP,,,
+09,34,2100813686017585441,Kata gue maudy mah kalo mau practice mindfulness diem2 aja gausah pake ngajak2😭,kata gue maudy mah kalo mau practice mindfulness diem2 aja gausah pake ngajak2😭,in,True,True,79.0,KEEP,,,
+09,35,2100814972129559007,@_pandangsudut Maudy ayunda yg mindfulness itu bang?? 😄,maudy ayunda yg mindfulness itu bang?? 😄,in,True,True,40.0,KEEP,,,
+09,36,2100815011048558631,mungkin inilah mindfulness yang maudy maksud,mungkin inilah mindfulness yang maudy maksud,in,True,True,44.0,KEEP,,,
+09,37,2100822415840583726,Aku menunggu sesi besok sih pas konseling. Kepo pengen tanya pendapat ke psikologku soal mindfulness ala maudy wkwkwkwkwkkkw,aku menunggu sesi besok sih pas konseling. kepo pengen tanya pendapat ke psikologku soal mindfulness ala maudy wkwkwkwkwkkkw,in,True,True,124.0,KEEP,,,
+09,38,2100826395933134899,"kepala pundak micro cheating micro cheating,
+maksud aku gini kak,
+kok dibela sehitunya, NGAPAIN GT LOH,
+ini maudy ayunda kalo join hachu ga jadi mindfulness","kepala pundak micro cheating micro cheating, maksud aku gini kak, kok dibela sehitunya, ngapain gt loh, ini maudy ayunda kalo join hachu ga jadi mindfulness",in,True,True,156.0,KEEP,,,
+09,39,2100826616318578713,"@letsluvself @BluetoothDurgal Terkesan intelektual tapi ketahuan gk paham
+
+Anak PPE malah reputasinya ambisius banget di UK, if not straightforward pro-capitalism.
+
+Maudy malah beda sendiri mau bahas mindfulness, walau caranya mungkin gk tepat. 
+
+Julid amat sist disambungin ke PPE.","terkesan intelektual tapi ketahuan gk paham anak ppe malah reputasinya ambisius banget di uk, if not straightforward pro-capitalism. maudy malah beda sendiri mau bahas mindfulness, walau caranya mungkin gk tepat. julid amat sist disambungin ke ppe.",in,True,True,248.0,KEEP,,,
+09,40,2100838630994727046,"Buat Maudy Ayunda, bersabar ya. Mau mindfulness dengan kasih paham orang lain agar bisa mindfulness juga, eh ternyata ga jadi mindfulness karena protes netizen. Ini semua gara-gara mindfulness. 
+
+Mending muhasabah, muraqabah dan tawakal aja deh. Bisa mindfulness + simpati, empati dan peka = powerful man/woman.","buat maudy ayunda, bersabar ya. mau mindfulness dengan kasih paham orang lain agar bisa mindfulness juga, eh ternyata ga jadi mindfulness karena protes netizen. ini semua gara-gara mindfulness. mending muhasabah, muraqabah dan tawakal aja deh. bisa mindfulness + simpati, empati dan peka = powerful man/woman.",in,True,True,309.0,KEEP,,,
+09,41,2100847093426614365,"@Smash1014314 sebagai orang yg ""consume"" berita, konten maudy ga salah. Tapi coba perluas Pov kamu, bayangkan aja kamu adalah korban bencana atau policy yg buruk. Kesel ga kamu?
+ ketika konten itu di up ketika bad news adalah realitas yg dihadapi banyak orang, disitulah maudy tidak peka.","sebagai orang yg ""consume"" berita, konten maudy ga salah. tapi coba perluas pov kamu, bayangkan aja kamu adalah korban bencana atau policy yg buruk. kesel ga kamu? ketika konten itu di up ketika bad news adalah realitas yg dihadapi banyak orang, disitulah maudy tidak peka.",in,True,True,273.0,KEEP,,,
+09,42,2100859876901842988,Kalo sdm tinggi nontonnya apa mpruy? Mindfulness ala maudy ayunda yach,kalo sdm tinggi nontonnya apa mpruy? mindfulness ala maudy ayunda yach,in,True,True,70.0,KEEP,,,
+09,43,2100872398379860012,maudy ayunda pernah baca buku ini enggak yaaa 🤔🤔 https://t.co/inRsnchPss,maudy ayunda pernah baca buku ini enggak yaaa 🤔🤔,in,True,True,48.0,KEEP,,,
+09,44,2100885192324030544,"Bagong gak urus sama fans Maudy. 
+Cuma mau nunjukin #mindfulness ala Gaza. 
+
+Kalau bad news gini bikin ente mules, jangan ditonton! 
+
+Yang bersama Bagong dan @aabelkarimi_com , selamat berjuang 
+
+#FreePalestine
+#SahabatPalestina_ID https://t.co/yZhAyHtMKF","bagong gak urus sama fans maudy. cuma mau nunjukin #mindfulness ala gaza. kalau bad news gini bikin ente mules, jangan ditonton! yang bersama bagong dan , selamat berjuang #freepalestine #sahabatpalestina_id",in,True,True,207.0,KEEP,,,
+09,45,2100888532676194779,Maudy Ayunda dinilai telah melakukan tone deaf (hampa rasa/buta realitas) dan membuat pernyataan unsolicited advice (nasihat yang tidak diminta) https://t.co/mdkIirnTcZ,maudy ayunda dinilai telah melakukan tone deaf (hampa rasa/buta realitas) dan membuat pernyataan unsolicited advice (nasihat yang tidak diminta),in,True,True,144.0,KEEP,,,
+09,46,2100892084412862969,"Thanks, Maudy. Karena video mindfulnessnya, hari ini aku malah belajar tentang Thermomix. 😭
+
+Ternyata ini robot dapur yang bisa nimbang, motong, ngaduk, ngeblend, sampai masak dalam satu alat.
+Kita tinggal masukin bahan, pencet2, terus bisa mindfulness dengan tenang 😄🙏🏼","thanks, maudy. karena video mindfulnessnya, hari ini aku malah belajar tentang thermomix. 😭 ternyata ini robot dapur yang bisa nimbang, motong, ngaduk, ngeblend, sampai masak dalam satu alat. kita tinggal masukin bahan, pencet2, terus bisa mindfulness dengan tenang 😄🙏🏼",in,True,True,269.0,KEEP,,,
+09,47,2100906010982682635,maudy ayunda dihujat seindonesia tapi gak muncul video klarifikasi apapun. keren belio beneran menerapkan ke-mindfulness-annya. tinggal log out dan dnd🤏,maudy ayunda dihujat seindonesia tapi gak muncul video klarifikasi apapun. keren belio beneran menerapkan ke-mindfulness-annya. tinggal log out dan dnd🤏,in,True,True,152.0,KEEP,,,
+09,48,2100907998122283266,"Maudy Ayunda tengah menjadi sorotan di media sosial setelah video YouTube miliknya berjudul “Mindfulness in the Age of Bad News” kembali ramai diperbincangkan netizen.
+
+#HalloNews #MenyapadenganFakta #MaudyAyunda #MaudyAyundaViral #Mindfulness #BeritaTerkini #EntertainmentNews https://t.co/zzfu9yiE8L",maudy ayunda tengah menjadi sorotan di media sosial setelah video youtube miliknya berjudul “mindfulness in the age of bad news” kembali ramai diperbincangkan netizen. #hallonews #menyapadenganfakta #maudyayunda #maudyayundaviral #mindfulness #beritaterkini #entertainmentnews,in,True,True,276.0,KEEP,,,
+09,49,2100912359921614915,setelah nonton mindfulness nya maudy ayunda skrg gw paham kenapa in this era a lot of people cuma bisa framing dan overhated someone tanpa ngeliat secara kesuluruhan,setelah nonton mindfulness nya maudy ayunda skrg gw paham kenapa in this era a lot of people cuma bisa framing dan overhated someone tanpa ngeliat secara kesuluruhan,in,True,True,165.0,KEEP,,,
+09,50,2100915334593347748,"@Smash1014314 Mungkin karena lu jg ga terdampak, makanya lu sefrekuensi sama maudy, menganggap kondisi itu cm bad news, bukan bad reality. Emang omongannya maudy tuh makes sense cm jangan di channel publik aja, ga pas buat skrg ini. Omongin ke circle2nya aja.","mungkin karena lu jg ga terdampak, makanya lu sefrekuensi sama maudy, menganggap kondisi itu cm bad news, bukan bad reality. emang omongannya maudy tuh makes sense cm jangan di channel publik aja, ga pas buat skrg ini. omongin ke circle2nya aja.",in,True,True,245.0,KEEP,,,
+09,51,2100917254422741194,"Stoik ala Ferry Irwandi
+Mindfulness ala Maudy ayunda
+Qana'ah ala Rasullullah SAW",stoik ala ferry irwandi mindfulness ala maudy ayunda qana'ah ala rasullullah saw,in,True,True,80.0,KEEP,,,
+09,52,2100926758916952143,"Siapa sangka? Saking nginfluencernya, Maudy Ayunda mampu menginsipirasi sikap mindfulness di era kemerdekaan? https://t.co/eQjsLskWdU","siapa sangka? saking nginfluencernya, maudy ayunda mampu menginsipirasi sikap mindfulness di era kemerdekaan?",in,True,True,109.0,KEEP,,,
+09,53,2100928568415207427,"@joonkoogi Kalau ke maudy lu semua marah2. 
+Nih orang bukan cuma nyuruh memilah bad news. Tapi nyuruh mensyukuri bad news. Mateng gak lu",kalau ke maudy lu semua marah2. nih orang bukan cuma nyuruh memilah bad news. tapi nyuruh mensyukuri bad news. mateng gak lu,in,True,True,124.0,KEEP,,,
+09,54,2100928834086535523,"Nah kembali ke Maudy, dia kan lulusan PPE. The first 'P' stands for philosophy. Harusnya khatam lah ya baca classics macam Nicomachean Ethics. Etika Yunani Kuno gak hanya mindfulness atau dikotomi kendali ala Stoa.","nah kembali ke maudy, dia kan lulusan ppe. the first 'p' stands for philosophy. harusnya khatam lah ya baca classics macam nicomachean ethics. etika yunani kuno gak hanya mindfulness atau dikotomi kendali ala stoa.",in,True,True,214.0,KEEP,,,
+09,55,2100938684040364492,maudy pls ajarin gua to stay mindful in the age of bad news tpi bad newsnya gua kerja 18 jam pas mens hari kedua 😆,maudy pls ajarin gua to stay mindful in the age of bad news tpi bad newsnya gua kerja 18 jam pas mens hari kedua 😆,in,True,True,114.0,KEEP,,,
+09,56,2100940988902428860,"@Smash1014314 Shut the fuck up you rich bootlicker. Lu kalo belom ngerasain derita sodara2 kita di kalimantan, NTT, dll mah mending gausah nyocot nyebokin orang kaya macem maudy","shut the fuck up you rich bootlicker. lu kalo belom ngerasain derita sodara2 kita di kalimantan, ntt, dll mah mending gausah nyocot nyebokin orang kaya macem maudy",in,True,True,163.0,KEEP,,,
+09,57,2100941364808823223,@Smash1014314 Emang anjing lu pada yang masih belain maudy. Bad news buat elu2 pada tuh bad reality buat sodara2 kita di tempat lain blok. Otak dipake buat mikir kaya gitu aja gabisa,emang anjing lu pada yang masih belain maudy. bad news buat elu2 pada tuh bad reality buat sodara2 kita di tempat lain blok. otak dipake buat mikir kaya gitu aja gabisa,in,True,True,168.0,KEEP,,,
+09,58,2100954250507596109,@italksandray trims maudy ada joke baru mindfulness ini🫶🏻,trims maudy ada joke baru mindfulness ini🫶🏻,in,True,True,43.0,KEEP,,,
+09,59,2100955187536179440,maudy ayunda kalau jadi aku mana bisa dia mindfulness pasti pengen kau pukulin orang2,maudy ayunda kalau jadi aku mana bisa dia mindfulness pasti pengen kau pukulin orang2,in,True,True,85.0,KEEP,,,
+09,60,2100957753472917684,Maudy ayunda adalah contoh nyata orang kaya bodoh wkwkwkwkkw,maudy ayunda adalah contoh nyata orang kaya bodoh wkwkwkwkkw,in,True,True,60.0,KEEP,,,
+09,61,2100960238673465590,"unpopular opinion, ga terlalu mendalami kericuhan ""maudy ayunda mindfulness"" adalah bentuk mindfulness itu sendiri. Dan berarti point dia bener, emang kita harus mindful memilah apapun fenomena yang terjadi supaya tetep waras. nyatanya semua org pada emosi dan kita pun bs kebawa","unpopular opinion, ga terlalu mendalami kericuhan ""maudy ayunda mindfulness"" adalah bentuk mindfulness itu sendiri. dan berarti point dia bener, emang kita harus mindful memilah apapun fenomena yang terjadi supaya tetep waras. nyatanya semua org pada emosi dan kita pun bs kebawa",in,True,True,279.0,KEEP,,,
+09,62,2100966970447573093,Maudy kalah sama gue kl soal mindfulness,maudy kalah sama gue kl soal mindfulness,in,True,True,40.0,KEEP,,,
+09,63,2100967187930288171,"gilaaaaa kita semua harus sering-sering baca tulisan sebagus ini.
+
+Maudy Ayunda 0
+Ibu Meilanie Buitenzorgy 1
+
+""Kamu mereduksi persoalan BAD POLICY menjadi sekedar persoalan BAD NEWS""
+
+""Kesadaran politik warga (political consciousness) kamu reduksi, kamu ganti dengan apatisme yang dikemas secara estetis dengan istilah mindfulness""
+
+""Kamu sengaja mengalihkan perhatian publik dari sumber penderitaan (kebijakan rezim korup) ke respons personal (detoks digital). Kamu sengaja melakukan pemandulan gerakan sipil.""
+
+""Maka, ketika kamu, artis sekaligus awardee LPDP, menggunakan platform masif kamu untuk membius masyarakat dengan narasi pasif ""kurangi baca berita, jaga ketenangan batin"", kamu tidak hanya gagal memberikan kemaslahatan, tetapi kamu malah memanfaatkan kapasitas intelektual hasil investasi publik untuk menidurkan kesadaran publik itu sendiri.""
+
+Jos banget Bu!","gilaaaaa kita semua harus sering-sering baca tulisan sebagus ini. maudy ayunda 0 ibu meilanie buitenzorgy 1 ""kamu mereduksi persoalan bad policy menjadi sekedar persoalan bad news"" ""kesadaran politik warga (political consciousness) kamu reduksi, kamu ganti dengan apatisme yang dikemas secara estetis dengan istilah mindfulness"" ""kamu sengaja mengalihkan perhatian publik dari sumber penderitaan (kebijakan rezim korup) ke respons personal (detoks digital). kamu sengaja melakukan pemandulan gerakan sipil."" ""maka, ketika kamu, artis sekaligus awardee lpdp, menggunakan platform masif kamu untuk membius masyarakat dengan narasi pasif ""kurangi baca berita, jaga ketenangan batin"", kamu tidak hanya gagal memberikan kemaslahatan, tetapi kamu malah memanfaatkan kapasitas intelektual hasil investasi publik untuk menidurkan kesadaran publik itu sendiri."" jos banget bu!",in,True,True,867.0,KEEP,,,
+09,64,2100967256255877223,Maudy jadi mindfulness gegara diPHP si doel.,maudy jadi mindfulness gegara diphp si doel.,in,True,True,44.0,KEEP,,,
+09,65,2100972195380158945,Maudy ayunda yg berpikir mindfulness pernah nali kipas angin yang patah ga yaa :( https://t.co/8FmdzBAAzA,maudy ayunda yg berpikir mindfulness pernah nali kipas angin yang patah ga yaa :(,in,True,True,81.0,KEEP,,,
+09,66,2100980582952161516,"bjir knp i Jd sounds like Maudy wkwkwk, gak yh aku hanya stress tp aslinya selalu ikutin berita dan menyebarkan juga kok. I always coba selalu include, ya krn yg terdampak adalah sodara2 gua setanah air, mknnya i stress lahh apalgi selaku pecinta semua makhluk hidup","bjir knp i jd sounds like maudy wkwkwk, gak yh aku hanya stress tp aslinya selalu ikutin berita dan menyebarkan juga kok. i always coba selalu include, ya krn yg terdampak adalah sodara2 gua setanah air, mknnya i stress lahh apalgi selaku pecinta semua makhluk hidup",in,True,True,266.0,KEEP,,,
+09,67,2100997551247991204,menerapkan mindfullness in the era of bad news by maudy ayunda 🧎‍♀️‍➡️,menerapkan mindfullness in the era of bad news by maudy ayunda 🧎‍♀️‍➡️,en,True,True,70.0,KEEP,,,
+09,68,2100997872280048052,"@astridwasis mungkin salah satunya karena banyak yang masih asing sama psikologi. kemarin maudy ngomongin mindfulness aja pada komen marah-marah padahal gatau apa definisinya, buat diterapin sama siapanya. sementara di luar, konsep-konsep psikologi udah jadi lirik lagu wkwkw.","mungkin salah satunya karena banyak yang masih asing sama psikologi. kemarin maudy ngomongin mindfulness aja pada komen marah-marah padahal gatau apa definisinya, buat diterapin sama siapanya. sementara di luar, konsep-konsep psikologi udah jadi lirik lagu wkwkw.",in,True,True,263.0,KEEP,,,
+09,69,2100998993350455563,"Kaum netral itu mirip-mirip Mauyi Ayunda dgn ""Mindfulness in the era of bad news""-nya yg cacat empati itu.
+
+Sama-sama tone deaf. 
+
+Nggak mau memahami akibat terjadi krn ada sebab. Mereka bisa ""netral"" krn bukan mereka yg terdampak. Krn bukan LI mereka yg dihujat sampai dicancel.","kaum netral itu mirip-mirip mauyi ayunda dgn ""mindfulness in the era of bad news""-nya yg cacat empati itu. sama-sama tone deaf. nggak mau memahami akibat terjadi krn ada sebab. mereka bisa ""netral"" krn bukan mereka yg terdampak. krn bukan li mereka yg dihujat sampai dicancel.",in,True,True,276.0,KEEP,,,
+09,70,2101082865018519897,"nihh maudy liat maudy
+gimana gue mau mindfulness presiden lu aja begini!!! 😭
+wallahi we are finished 😭",nihh maudy liat maudy gimana gue mau mindfulness presiden lu aja begini!!! 😭 wallahi we are finished 😭,in,True,True,102.0,KEEP,,,
+09,71,2101099918392013241,@kazooiees maudy ayunda mengaku tetap mindfulness di tengah kerisauan warganet terhadap PTSD (Prabowo Trauma Speech Disorder),maudy ayunda mengaku tetap mindfulness di tengah kerisauan warganet terhadap ptsd (prabowo trauma speech disorder),in,True,True,114.0,KEEP,,,
+09,72,2101117114824442364,Kasih unjuk ini ke pendukung nya maudy setiap hari supaya sadar kalo ini tuh bukan sekedar BAD NEWS. Tapi BAD REALITY untuk saudara2 kita di pulau kalimantan sana,kasih unjuk ini ke pendukung nya maudy setiap hari supaya sadar kalo ini tuh bukan sekedar bad news. tapi bad reality untuk saudara2 kita di pulau kalimantan sana,in,True,True,162.0,KEEP,,,
+09,73,2101117450351980686,"Gak nafas mati, nafas juga mati.
+Maafin ya gaes kalo ada salah🙏 
+Maaf ya mba maudy buat bad news nya🙏
+
+📍Barito Utara, Kalimantan Tengah. 
+19/09/2026 https://t.co/kvldO3Dgo0","gak nafas mati, nafas juga mati. maafin ya gaes kalo ada salah🙏 maaf ya mba maudy buat bad news nya🙏 📍barito utara, kalimantan tengah. 19/09/2026",in,True,True,145.0,KEEP,,,
+09,74,2101124854850478339,"Mau nerapin mindfulness ala Maudy, cuma selektif lagi nggak mau denger berita soal orang-orang itu doang. Nggak ada yg faedah omongannya https://t.co/x9CZUVJpXT","mau nerapin mindfulness ala maudy, cuma selektif lagi nggak mau denger berita soal orang-orang itu doang. nggak ada yg faedah omongannya",in,True,True,136.0,KEEP,,,
+09,75,2101128215779815624,"@dayatpiliang Tp ga yakin Mba Maudy baca, karena udah mindfulness dia..","tp ga yakin mba maudy baca, karena udah mindfulness dia..",in,True,True,57.0,KEEP,,,
+09,76,2101128758455570480,@coffebit Aku lagi sibuk mempraktekkan mindfulness ala maudy antemy.,aku lagi sibuk mempraktekkan mindfulness ala maudy antemy.,in,True,True,58.0,KEEP,,,
+09,77,2101137831943098768,"salahnya 💀 apa 💀 saya 💀 mau 💀 tanya 💀
+
+beneran hp dia kids mode jadi ga pernah sama sekali liat berita jir 😭 di atas mindfulness maudy ayunda masih ada wowok",salahnya 💀 apa 💀 saya 💀 mau 💀 tanya 💀 beneran hp dia kids mode jadi ga pernah sama sekali liat berita jir 😭 di atas mindfulness maudy ayunda masih ada wowok,in,True,True,156.0,KEEP,,,
+09,78,2101152824042152014,"setelah menonton full konten “Mindfulness” dari Maudy Ayunda,
+
+menurutku ini sebenarnya GOOD CONTENT tapi BAD TIMING, actually very bad timing 😌
+
+kasarnya mungkin gini:
+
+“Rumah lu abis kebakaran, anak-anak lu masih keracunan, saudara-saudara lu lagi di pengungsian karena gempa, ada juga keluarga lu rumahnya mati lampu, mau isi bensin antre terus, ketua RT lu Asbun, mana sekretarisnya sok cantik. Intinya kondisi lu masih fuck up lah.”
+
+eh kak Maudy bilang:
+
+“pilih konten yang mau kita konsumsi.”
+
+kita ga bisa pilih kak 😭 
+di sini kita terdampak langsung. Orang-orang lagi super sensitif tapi disuruh mindfulness.
+
+terus emang banyak kata BAD NEWS sih, sementara yang terjadi di sini lebih berasa seperti BAD POLICY.
+
+mungkin kalau konten ini muncul nanti pas kondisi udah membaik, atau kalau konten ini dikonsumsi sama “circle” dia aja yang semoga tidak terdampak, mungkin pesan konten ini masih bisa dicerna.
+
+tapi untuk kita yang terdampak langsung disuruh mindfulness?
+
+jujur ketolong es kopi sama mie ayam aja ini 😌","setelah menonton full konten “mindfulness” dari maudy ayunda, menurutku ini sebenarnya good content tapi bad timing, actually very bad timing 😌 kasarnya mungkin gini: “rumah lu abis kebakaran, anak-anak lu masih keracunan, saudara-saudara lu lagi di pengungsian karena gempa, ada juga keluarga lu rumahnya mati lampu, mau isi bensin antre terus, ketua rt lu asbun, mana sekretarisnya sok cantik. intinya kondisi lu masih fuck up lah.” eh kak maudy bilang: “pilih konten yang mau kita konsumsi.” kita ga bisa pilih kak 😭 di sini kita terdampak langsung. orang-orang lagi super sensitif tapi disuruh mindfulness. terus emang banyak kata bad news sih, sementara yang terjadi di sini lebih berasa seperti bad policy. mungkin kalau konten ini muncul nanti pas kondisi udah membaik, atau kalau konten ini dikonsumsi sama “circle” dia aja yang semoga tidak terdampak, mungkin pesan konten ini masih bisa dicerna. tapi untuk kita yang terdampak langsung disuruh mindfulness? jujur ketolong es kopi sama mie ayam aja ini 😌",in,True,True,1013.0,KEEP,,,
+09,79,2101154980547920200,"Ajakan ‘mindfulness’ dari konten Maudy Ayunda emang rasanya terasa begitu menyejukkan. 
+
+Berdasarkan rise, meditasi ‘mindfulness’ memang terbukti meredakan kecemasan emosional. 
+
+Tapi bagaimana nasib mereka yang tak memiliki kemewahan untuk memilih? https://t.co/fjEZcdJKJK","ajakan ‘mindfulness’ dari konten maudy ayunda emang rasanya terasa begitu menyejukkan. berdasarkan rise, meditasi ‘mindfulness’ memang terbukti meredakan kecemasan emosional. tapi bagaimana nasib mereka yang tak memiliki kemewahan untuk memilih?",in,True,True,245.0,KEEP,,,
+09,80,2101157459083849757,"We’re sorry“Maudy Ayunda” But we Have to share this Bad News every day. This is our reality -it’s what we see Right in front of our eyes and what  we live through every day.🙏🏻
+Terimakasih buat teman teman di X yg sdh bantu utk UP 🙏🏻
+
+📍kal-Teng, Palangkaraya https://t.co/ux8GHqm2rU","we’re sorry“maudy ayunda” but we have to share this bad news every day. this is our reality -it’s what we see right in front of our eyes and what we live through every day.🙏🏻 terimakasih buat teman teman di x yg sdh bantu utk up 🙏🏻 📍kal-teng, palangkaraya",en,True,True,255.0,KEEP,,,
+09,81,2101158607769505895,"Akhir-akhir ini, rasanya capek juga jadi p̶e̶n̶u̶l̶i̶s̶ ̶b̶e̶r̶i̶t̶a̶ ̶b̶u̶r̶u̶k̶ jurnalis. Hampir tiap hari berhadapan dengan berita buruk secara beruntun, lalu pulang dengan kepala yang masih penuh.
+
+Ketika melihat video Maudy Ayunda soal mindfulness, jadi terpikir: Gimana ya caranya tetap mindful ya kalau realitas di sekitar kita terus bikin lelah?
+
+Simak salah satu cerita penulis kami di: https://t.co/TQ3shNsDNf","akhir-akhir ini, rasanya capek juga jadi p̶e̶n̶u̶l̶i̶s̶ ̶b̶e̶r̶i̶t̶a̶ ̶b̶u̶r̶u̶k̶ jurnalis. hampir tiap hari berhadapan dengan berita buruk secara beruntun, lalu pulang dengan kepala yang masih penuh. ketika melihat video maudy ayunda soal mindfulness, jadi terpikir: gimana ya caranya tetap mindful ya kalau realitas di sekitar kita terus bikin lelah? simak salah satu cerita penulis kami di:",in,True,True,393.0,KEEP,,,
+09,82,2101163919700308271,Dan di sinilah mindfulness nya si maudy diterapkan,dan di sinilah mindfulness nya si maudy diterapkan,in,True,True,50.0,KEEP,,,
+09,83,2101165825185251442,"pengen hidup di dataran tinggi sambil berkebun dan slow loving, terus non-aktifin akun sosmed pribadi kecuali akun berkebun dan buku. 
+
+mungkin inilah contoh hidup mindfulness yang dimaksud maudy ayunda.","pengen hidup di dataran tinggi sambil berkebun dan slow loving, terus non-aktifin akun sosmed pribadi kecuali akun berkebun dan buku. mungkin inilah contoh hidup mindfulness yang dimaksud maudy ayunda.",in,True,True,201.0,KEEP,,,
+09,84,2101169435562385833,@fucekket ini mah mau maudy ayunda blg mindfulness berapa kali jg gw oke aja,ini mah mau maudy ayunda blg mindfulness berapa kali jg gw oke aja,in,True,True,66.0,KEEP,,,
+09,85,2101170783972471203,"Semenjak postingan Maudy Ayunda itu, sekarang tiap orang Indo yang bahas karhutla selalu sisipin maaf, disitu lah gue tambah gedek sama Maudy. Karena yang minta maaf harusnya bukan si korbannya ini 🫵","semenjak postingan maudy ayunda itu, sekarang tiap orang indo yang bahas karhutla selalu sisipin maaf, disitu lah gue tambah gedek sama maudy. karena yang minta maaf harusnya bukan si korbannya ini 🫵",in,True,True,199.0,KEEP,,,
+09,86,2101183282432049652,maudy harusnya burnout krna wowok deh bukan krna bad news. krna wowok lah pecipta bad news berkepanjangan,maudy harusnya burnout krna wowok deh bukan krna bad news. krna wowok lah pecipta bad news berkepanjangan,in,True,True,105.0,KEEP,,,
+09,87,2101191896995631569,"Rasanya mau ngikutin Maudy, mindfulness in the age of bad news","rasanya mau ngikutin maudy, mindfulness in the age of bad news",in,True,True,62.0,KEEP,,,
+09,88,2101207561202729315,"Maudy ayunda yg hidupnya serba tercukupi aja ngerasa exhausted sama negara ini…
+
+Gimana gue, udah WNI kena pinjol lagi. Harus mindfulness gimana gue…","maudy ayunda yg hidupnya serba tercukupi aja ngerasa exhausted sama negara ini… gimana gue, udah wni kena pinjol lagi. harus mindfulness gimana gue…",in,True,True,148.0,KEEP,,,
+09,89,2101207848059580925,"dear Maudy Ayunda, pampering yourself by caring for your skin while keeping yourself updated also keep sharing about current situation our people in Kalimantan, Sumatera, Papua, and Sulawesi is the real mindfulness 😇🙏🏻 https://t.co/VRAoGCip1C","dear maudy ayunda, pampering yourself by caring for your skin while keeping yourself updated also keep sharing about current situation our people in kalimantan, sumatera, papua, and sulawesi is the real mindfulness 😇🙏🏻",en,True,True,218.0,KEEP,,,
+09,90,2101222067366723643,"inilah mungkin yang dimaksud maudy ayunda, being mindfullness in the age of bad news. anjing pengen gw lempar ke kolam lele biar gw mindfullness😭😭😭😭","inilah mungkin yang dimaksud maudy ayunda, being mindfullness in the age of bad news. anjing pengen gw lempar ke kolam lele biar gw mindfullness😭😭😭😭",in,True,True,148.0,KEEP,,,
+09,91,2101227235625889854,"Kenap ya yang dukung Maudy tuh kebanyakan ada dua tipe, kalo nggak orang kaya, ya cowok gitu","kenap ya yang dukung maudy tuh kebanyakan ada dua tipe, kalo nggak orang kaya, ya cowok gitu",in,True,True,92.0,KEEP,,,
+09,92,2101228643691454969,"@pw_gun tuh kan pidato prabowo nyambung sama omonganya Maudy ayuna tentang mindfulnes sama2 gak suka berita buruk, nirempati dan gak peduli","tuh kan pidato prabowo nyambung sama omonganya maudy ayuna tentang mindfulnes sama2 gak suka berita buruk, nirempati dan gak peduli",in,True,True,131.0,KEEP,,,
+09,93,2101241412293431653,GARAGARA MAUDY AYUNDA SKRG WARGA YG KENA BENCANA HARUS MINTA MAAF SETIAP UP TTG BENCANA. SIALAAAANNNN,garagara maudy ayunda skrg warga yg kena bencana harus minta maaf setiap up ttg bencana. sialaaaannnn,in,True,True,101.0,KEEP,,,
+09,94,2101258644797218821,Gimana caranya biar bisa mindfulness ala maudy ayunda?,gimana caranya biar bisa mindfulness ala maudy ayunda?,in,True,True,54.0,KEEP,,,
+09,95,2101267956802150831,"sebenernya rehat sejenak dari berita buruk itu gapapa, sama kayak manusia biasa yg butuh istirahat sebentar, tapi harusnya maudy gak bikin video itu gitu loh, karena bad news in social media is someone’s reality, lihat impactnya org org jd ngerasa bersalah setiap","sebenernya rehat sejenak dari berita buruk itu gapapa, sama kayak manusia biasa yg butuh istirahat sebentar, tapi harusnya maudy gak bikin video itu gitu loh, karena bad news in social media is someone’s reality, lihat impactnya org org jd ngerasa bersalah setiap",in,True,True,263.0,KEEP,,,
+09,96,2101272722064216405,@rchlgrtl @ozarangkuti inilah contoh org yg perlu tips mindfulness dari maudy ayunda😂,inilah contoh org yg perlu tips mindfulness dari maudy ayunda😂,in,True,True,62.0,KEEP,,,
+09,97,2101274309406982601,"th fans nih giliran dikasih tau nyolot jir wkwkwk. kalo itu surat dalam bahasa th okelah kita INTER fans kagak ngerti, lah itu dalam bahasa INGGRIS yang jelas-jelas kita paham isinya DISRESPECT and DEGRADING ke salah satu orang yang sangat dekat sama G dan sangat dihargai sama G wajarlah itu jadi masalah. enak aja lu nyuruh chill yeee mpruuy. even G aja gak nyaman baca itu surat. lu jangan DENIAL ah cuy. lagian fans itu setara mau dari solo or cp semuanya sayang sama G dan gaboleh jahat sama orang yang deket sama G, padahal udah pernah di tweet loh sama G dulu. Inget kata maudy ayunda, BE MINDFULL IN THE MIDDLE OF BAD NEWS, yok kita semua harus JOSJIS🤟","th fans nih giliran dikasih tau nyolot jir wkwkwk. kalo itu surat dalam bahasa th okelah kita inter fans kagak ngerti, lah itu dalam bahasa inggris yang jelas-jelas kita paham isinya disrespect and degrading ke salah satu orang yang sangat dekat sama g dan sangat dihargai sama g wajarlah itu jadi masalah. enak aja lu nyuruh chill yeee mpruuy. even g aja gak nyaman baca itu surat. lu jangan denial ah cuy. lagian fans itu setara mau dari solo or cp semuanya sayang sama g dan gaboleh jahat sama orang yang deket sama g, padahal udah pernah di tweet loh sama g dulu. inget kata maudy ayunda, be mindfull in the middle of bad news, yok kita semua harus josjis🤟",in,True,True,660.0,KEEP,,,
+09,98,2101277368081924117,@SantorinisSun mindfulness nya maudy ayunda adalah menghindari berita buruk dari penderitaan rakyat. sedangkan mindfulness nya rakyat biar ga tambah menderita tuh harusnya menghindari berita pidato prabowo.,mindfulness nya maudy ayunda adalah menghindari berita buruk dari penderitaan rakyat. sedangkan mindfulness nya rakyat biar ga tambah menderita tuh harusnya menghindari berita pidato prabowo.,in,True,True,191.0,KEEP,,,
+09,99,2101277567563239439,"Hence, I mute. An online personal boundary of mine, not some Maudy Hyundai-ish thing ok bc I don't skip bad news, LITERALLY SEEKING IT OUT 24/7.
+
+I must know what's going on around and out there + figure out what I can do abt it. Just simple WNI things w a basic sense of decency.","hence, i mute. an online personal boundary of mine, not some maudy hyundai-ish thing ok bc i don't skip bad news, literally seeking it out 24/7. i must know what's going on around and out there + figure out what i can do abt it. just simple wni things w a basic sense of decency.",en,True,True,279.0,KEEP,,,
+09,100,2101278006794965263,"1. kamu bahas soal orang yg beli seblak dan cilok, berarti mereka masih bisa jajan. padahal banyak orang yg emang gabisa jajan, cuma bisa makan makanan pokok aja. itu pun cuma makan 1-2 kali sehari. boro2 mau makan protein, bisa makan nasi aja udah syukur. banyak kok orang kayak gitu di indonesia. pasti kamu tau dong. kecuali kalo kamu kayak maudy ayunda yg dari kecil hidup di lingkungan elite, aku maklum kalo kamu gatau ada orang2 kayak gitu
+
+2. iya kita butuh pendapat ulama sebagai orang yg ahli. kalo merasa ga butuh malah bahaya, seolah kita sebagai orang awam berhak membuat opini sendiri soal iman. sesuai katamu, kita perlu lapang dada. termasuk lapang dada mengakui bahwa kita sebagai orang awam ga punya hak dan kemampuan utk melakukan itu. yg punya kemampuan hanya ulama
+
+3. proses nyusun argumen sebagus apapun percuma kalo ga didasari pendapat orang ahli. atheis pun banyak yg bisa menyusun argumen dengan bagus, tapi masa kita mau langsung percaya gitu aja hanya gara2 argumen mereka bagus?
+
+4. ""orang yg ga berobat itu wujud kurang iman"" itu salah. kan udah kukasih contoh sodaraku. dia ga berobat krn dia depresi, otaknya gabisa mikir jernih. ketika otaknya masih sehat, dia beriman bahwa kalo sakit harus berobat. tapi ketika depresi, dia gabisa mikir gitu. kita gabisa nyuruh orang depresi berpikir logis seperti orang sehat
+
+sekali lagi, cantumin aja pendapat ulama yg mendasari argumenmu. kalo kamu cantumin yaudah diskusi ini bisa selesai, aku akan langsung mengakui bahwa ternyata argumenmu didasari pendapat ahli. meskipun pendapatnya beda dengan ulama lain, ga masalah krn perbedaan itu wajar. yg penting dua pendapat berbeda itu harus berasal dari orang2 yg memang ahli, bukan awam","1. kamu bahas soal orang yg beli seblak dan cilok, berarti mereka masih bisa jajan. padahal banyak orang yg emang gabisa jajan, cuma bisa makan makanan pokok aja. itu pun cuma makan 1-2 kali sehari. boro2 mau makan protein, bisa makan nasi aja udah syukur. banyak kok orang kayak gitu di indonesia. pasti kamu tau dong. kecuali kalo kamu kayak maudy ayunda yg dari kecil hidup di lingkungan elite, aku maklum kalo kamu gatau ada orang2 kayak gitu 2. iya kita butuh pendapat ulama sebagai orang yg ahli. kalo merasa ga butuh malah bahaya, seolah kita sebagai orang awam berhak membuat opini sendiri soal iman. sesuai katamu, kita perlu lapang dada. termasuk lapang dada mengakui bahwa kita sebagai orang awam ga punya hak dan kemampuan utk melakukan itu. yg punya kemampuan hanya ulama 3. proses nyusun argumen sebagus apapun percuma kalo ga didasari pendapat orang ahli. atheis pun banyak yg bisa menyusun argumen dengan bagus, tapi masa kita mau langsung percaya gitu aja hanya gara2 argumen mereka bagus? 4. ""orang yg ga berobat itu wujud kurang iman"" itu salah. kan udah kukasih contoh sodaraku. dia ga berobat krn dia depresi, otaknya gabisa mikir jernih. ketika otaknya masih sehat, dia beriman bahwa kalo sakit harus berobat. tapi ketika depresi, dia gabisa mikir gitu. kita gabisa nyuruh orang depresi berpikir logis seperti orang sehat sekali lagi, cantumin aja pendapat ulama yg mendasari argumenmu. kalo kamu cantumin yaudah diskusi ini bisa selesai, aku akan langsung mengakui bahwa ternyata argumenmu didasari pendapat ahli. meskipun pendapatnya beda dengan ulama lain, ga masalah krn perbedaan itu wajar. yg penting dua pendapat berbeda itu harus berasal dari orang2 yg memang ahli, bukan awam",in,True,True,1706.0,KEEP,,,
