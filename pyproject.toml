@@ -6,7 +6,9 @@ requires-python = ">=3.12"
 dependencies = [
   "apify-client",
   "pandas",
-  "python-dotenv"
+  "python-dotenv",
+  "google-genai",
+  "scikit-learn"
 ]
 
 [build-system]
