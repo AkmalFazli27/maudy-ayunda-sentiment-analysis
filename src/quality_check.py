@@ -108,10 +108,6 @@ def main() -> int:
     df = load()
     feat = build_features(df)
     scored = classify(feat)
-    if "fiter_reason" in scored.columns:
-        mask = scored["filter_reason"].isna() & scored["fiter_reason"].notna()
-        scored.loc[mask, "filter_reason"] = scored.loc[mask, "fiter_reason"]
-        scored = scored.drop(columns=["fiter_reason"])
     SCORED_PATH.parent.mkdir(parents=True, exist_ok=True)
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     scored.to_csv(SCORED_PATH, index=False, encoding="utf-8")
