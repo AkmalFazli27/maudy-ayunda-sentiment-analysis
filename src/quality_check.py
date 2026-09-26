@@ -79,7 +79,7 @@ def classify(df: pd.DataFrame) -> pd.DataFrame:
     non_lang = ~out["lang"].isin(list(KEEP_LANGS))
     for lang, grp in out.loc[non_lang].groupby(out.loc[non_lang, "lang"].astype(str)):
         out.loc[(out["qc_status"] == "KEEP") & (out.index.isin(grp.index)),
-                ["qc_status", "fiter_reason"]] = ["EXCLUDE", f"excluded: lang_excluded:{lang}"]
+                ["qc_status", "filter_reason"]] = ["EXCLUDE", f"excluded:lang_excluded:{lang}"]
 
     # conservative spam (promo + url) -> exclude
     set_row(out["has_spam_promo"] & out["has_url"],
@@ -108,6 +108,10 @@ def main() -> int:
     df = load()
     feat = build_features(df)
     scored = classify(feat)
+    if "fiter_reason" in scored.columns:
+        mask = scored["filter_reason"].isna() & scored["fiter_reason"].notna()
+        scored.loc[mask, "filter_reason"] = scored.loc[mask, "fiter_reason"]
+        scored = scored.drop(columns=["fiter_reason"])
     SCORED_PATH.parent.mkdir(parents=True, exist_ok=True)
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     scored.to_csv(SCORED_PATH, index=False, encoding="utf-8")
