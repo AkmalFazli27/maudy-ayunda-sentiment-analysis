@@ -48,7 +48,7 @@ def main() -> int:
             print("canceled, back to previous row")
             continue
         if ans not in LABEL_MAP:
-            print("ketik 1, 2, 3, 4, u, atau q."); continue
+            print("type 1, 2, 3, 4, u, or q"); continue
         df.loc[idx, "sentiment_label"] = LABEL_MAP[ans]
         df.loc[idx, "labeled_at"] = datetime.now(timezone.utc).isoformat()
         history.append(idx)
