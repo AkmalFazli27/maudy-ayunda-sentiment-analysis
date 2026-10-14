@@ -15,6 +15,7 @@ def load_batch(bid: str) -> tuple[pd.DataFrame, Path]:
     df = pd.read_csv(prog if prog.exists() else src,
                      dtype={"id": "string"}, low_memory=False)
     df["sentiment_label"] = df["sentiment_label"].fillna("").astype(str)
+    df["labeled_at"] = df["labeled_at"].fillna("").astype(str)
     bad = set(df.loc[df["sentiment_label"] != "", "sentiment_label"]) - VALID
     assert not bad, f"invalid label in file: {bad}"
     return df, prog
