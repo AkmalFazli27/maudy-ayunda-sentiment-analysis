@@ -1,0 +1,11 @@
+batch_id,row_in_batch,id,text,text_norm,lang,has_maudy,has_issue_kw,text_norm_len,qc_status,filter_reason,sentiment_label,labeled_at
+13,46,2100537324266500527,"Berita buruk mungkin bisa dihindari dengan membatasi konsumsi informasi.
+
+Namun, bagi sebagian orang, realitas buruk tetap hadir dan harus dihadapi setiap hari.
+
+https://t.co/bytBj1BITs","berita buruk mungkin bisa dihindari dengan membatasi konsumsi informasi. namun, bagi sebagian orang, realitas buruk tetap hadir dan harus dihadapi setiap hari.",in,False,True,159.0,NEEDS_REVIEW,needs_review:no_maudy_but_has_issue,negative,2026-10-20T13:05:24.928570+00:00
+13,90,2101525509259821482,"Berita buruk mungkin bisa dihindari dengan membatasi konsumsi informasi.
+
+Namun, bagi sebagian orang, realitas buruk tetap hadir dan harus dihadapi setiap hari.
+
+https://t.co/bytBj1BITs https://t.co/viPx5pzAnB","berita buruk mungkin bisa dihindari dengan membatasi konsumsi informasi. namun, bagi sebagian orang, realitas buruk tetap hadir dan harus dihadapi setiap hari.",in,False,True,159.0,NEEDS_REVIEW,needs_review:no_maudy_but_has_issue,netral,2026-10-20T15:57:49.227666+00:00

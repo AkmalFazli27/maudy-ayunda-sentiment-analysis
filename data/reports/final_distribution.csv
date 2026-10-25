@@ -1,0 +1,5 @@
+sentiment,n,pct_of_certain,pct_of_all
+positive,82,7.6,6.3
+netral,155,14.4,11.9
+negative,839,78.0,64.3
+uncertain,229,,17.5
