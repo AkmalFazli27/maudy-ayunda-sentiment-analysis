@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pandas as pd
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 INPUT_PATH = PROJECT_ROOT / "data" / "interim" / "merged_data.csv"
 OUTPUT_PATH = PROJECT_ROOT / "data" / "interim" / "deduplicated.csv"
 REPORT_PATH = PROJECT_ROOT / "data" / "reports" / "dedup_report.csv"

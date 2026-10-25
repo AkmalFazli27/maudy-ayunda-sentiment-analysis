@@ -4,7 +4,7 @@ import re
 
 import pandas as pd
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 INPUT_PATH = PROJECT_ROOT / "data" / "interim" / "deduplicated.csv"
 SCORED_PATH = PROJECT_ROOT / "data" / "interim" / "qc_scored.csv"
 KEEP_PATH = PROJECT_ROOT / "data" / "interim" / "keep_for_labeling.csv"

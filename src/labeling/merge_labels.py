@@ -1,7 +1,7 @@
 from pathlib import Path
 import pandas as pd
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 BAT_DIR = PROJECT_ROOT / "data" / "interim" / "batches"
 TO_LABEL = PROJECT_ROOT / "data" / "interim" / "to_label.csv"
 FINAL = PROJECT_ROOT / "data" / "interim" / "final_labeled.csv"
