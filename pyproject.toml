@@ -10,7 +10,8 @@ dependencies = [
   "matplotlib",
   "seaborn",
   "jupyter",
-  "ipykernel"
+  "ipykernel",
+  "wordcloud"
 ]
 
 [build-system]
