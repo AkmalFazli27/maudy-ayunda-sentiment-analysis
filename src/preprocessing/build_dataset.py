@@ -74,3 +74,14 @@ def write_outputs(frame: pd.DataFrame, dropped: dict) -> None:
     pd.DataFrame(rows, columns=["metric", "value"]).to_csv(REPORT_PATH, index=False)
     print(counts.to_string())
 
+def main() -> None:
+    raw = load_labeled(INPUT_PATH)
+    labeled = filter_labels(raw)
+    dropped = {"uncertain_or_other": len(raw) - len(labeled)}
+    labeled = add_review_flag(labeled)
+    labeled, n_dup = remove_text_duplicate(labeled)
+    dropped["text_duplicate"] = n_dup
+    write_outputs(finalize(labeled), dropped)
+
+if __name__ == "__main__":
+    main()
