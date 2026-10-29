@@ -43,3 +43,14 @@ def add_review_flag(frame: pd.DataFrame) -> pd.DataFrame:
     out["needs_review"] = out["qc_status"].eq("NEEDS_REVIEW")
     return out
 
+def remove_text_duplicate(frame: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    is_dup = frame["is_text_duplicate"].astype(str).str.lower().isin(["True", "1", "t"])
+    grouped = frame[is_dup]
+
+    conflicts = grouped.groupby("text_duplicate_group")["sentiment_label"].nunique()
+    if (conflicts > 1).any():
+        raise ValueError("Duplicate group has conflicting labels; resolve manually")
+
+    drop_mask = is_dup & frame.duplicated(subset="text_duplicate_group", keep="first")
+    return frame[~drop_mask].copy, int(drop_mask.sum())
+
