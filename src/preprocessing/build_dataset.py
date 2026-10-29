@@ -32,3 +32,14 @@ def load_labeled(path: Path) -> pd.DataFrame:
     if missing:
         raise ValueError(f"Required columns missing: {missing}")
     return frame
+
+def filter_labels(frame: pd.DataFrame) -> pd.DataFrame:
+    out = frame.copy()
+    out["sentiment_label"] = out["sentiment_label"].astype(str).str.strip().str.lower()
+    return out[out["sentiment_label"].isin(MODEL_LABELS)].copy()
+
+def add_review_flag(frame: pd.DataFrame) -> pd.DataFrame:
+    out = frame.copy()
+    out["needs_review"] = out["qc_status"].eq("NEEDS_REVIEW")
+    return out
+
