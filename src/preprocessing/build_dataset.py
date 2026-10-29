@@ -17,3 +17,12 @@ REQUIRED_COLUMNS = {
     "id", "core", "sentiment_label", "lang", "source_batch", "batch_id",
     "conversationId", "qc_status", "is_text_duplicate", "text_duplicate_group",
 }
+
+def load_labeled(path: Path) -> pd.DataFrame:
+    if not path.is_file():
+        raise FileNotFoundError(f"Input does not exist: {path}")
+    frame = pd.read_csv(path, dtype={"id": "string", "conversationId": "string"}, encoding="utf-8", low_memory=False)
+    missing = REQUIRED_COLUMNS - set(frame.columns)
+    if missing:
+        raise ValueError(f"Required columns missing: {missing}")
+    return frame
