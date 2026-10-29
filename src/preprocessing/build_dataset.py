@@ -61,3 +61,16 @@ def finalize(frame: pd.DataFrame) -> pd.DataFrame:
     if not out["id"].is_unique:
         raise ValueError("Duplicates ids in modeling set")
     return out.sort_values("id").reset_index(drop=True)
+
+def write_outputs(frame: pd.DataFrame, dropped: dict) -> None:
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    frame.to_csv(OUTPUT_PATH, index=False, encoding="utf-8")
+
+    counts = frame["sentiment_label"].value_counts()
+    rows = [("run_at", datetime.now(timezone.utc).isoformat()), ("rows_out", len(frame))]
+    rows += [(f"dropped_{k}", v) for k, v in dropped.items()]
+    rows += [(f"class_{k}", v) for k, v in counts.items()]
+    rows.append(("needs_review_rows", int(frame["needs_review"].sum())))
+    pd.DataFrame(rows, columns=["metric", "value"]).to_csv(REPORT_PATH, index=False)
+    print(counts.to_string())
+
