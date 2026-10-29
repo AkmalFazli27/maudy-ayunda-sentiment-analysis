@@ -1,0 +1,9 @@
+metric,value
+run_at,2026-10-29T14:07:11.606674+00:00
+rows_out,1075
+dropped_uncertain_or_other,229
+dropped_text_duplicate,1
+class_negative,839
+class_netral,154
+class_positive,82
+needs_review_rows,305
