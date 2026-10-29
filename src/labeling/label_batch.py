@@ -5,6 +5,12 @@ import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 BATCH_DIR = PROJECT_ROOT / "data" / "interim" / "batches"
+ID_DTYPES = {
+    "id": "string",
+    "conversationId": "string",
+    "inReplyToId": "string",
+    "inReplyToUserId": "string",
+}
 
 LABEL_MAP = {"1": "positive", "2": "netral", "3": "negative", "4": "uncertain"}
 VALID = set(LABEL_MAP.values())
@@ -13,7 +19,7 @@ def load_batch(bid: str) -> tuple[pd.DataFrame, Path]:
     src = BATCH_DIR / f"batch_{bid}.csv"
     prog = BATCH_DIR / f"batch_{bid}.labeled.csv"
     df = pd.read_csv(prog if prog.exists() else src,
-                     dtype={"id": "string"}, low_memory=False)
+                     dtype=ID_DTYPES, low_memory=False)
     df["sentiment_label"] = df["sentiment_label"].fillna("").astype(str)
     df["labeled_at"] = df["labeled_at"].fillna("").astype(str)
     bad = set(df.loc[df["sentiment_label"] != "", "sentiment_label"]) - VALID

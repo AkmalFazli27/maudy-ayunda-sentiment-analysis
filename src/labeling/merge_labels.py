@@ -8,11 +8,17 @@ FINAL = PROJECT_ROOT / "data" / "interim" / "final_labeled.csv"
 REPORT = PROJECT_ROOT / "data" / "reports" / "final_distribution.csv"
 CONFLICTS = PROJECT_ROOT / "data" / "reports" / "dup_conflicts.csv"
 VALID = {"positive", "netral", "negative", "uncertain"}
+ID_DTYPES = {
+    "id": "string",
+    "conversationId": "string",
+    "inReplyToId": "string",
+    "inReplyToUserId": "string",
+}
 
 def main() -> int:
-    base = pd.read_csv(TO_LABEL, dtype={"id": "string"}, low_memory=False)
+    base = pd.read_csv(TO_LABEL, dtype=ID_DTYPES, low_memory=False)
     files = sorted(BAT_DIR.glob("batch_*.labeled.csv"))
-    lab = pd.concat([pd.read_csv(f, dtype={"id": "string"}) for f in files],
+    lab = pd.concat([pd.read_csv(f, dtype=ID_DTYPES) for f in files],
                     ignore_index=True) if files else pd.DataFrame()
     print(f"batch input: {len(files)}/14 | labeled rows: {len(lab)}")
     missing = set(base["id"]) - set(lab.loc[lab["sentiment_label"].isin(VALID), "id"])

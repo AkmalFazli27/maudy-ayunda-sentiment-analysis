@@ -7,6 +7,12 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 INPUT_PATH = PROJECT_ROOT / "data" / "interim" / "merged_data.csv"
 OUTPUT_PATH = PROJECT_ROOT / "data" / "interim" / "deduplicated.csv"
 REPORT_PATH = PROJECT_ROOT / "data" / "reports" / "dedup_report.csv"
+ID_DTYPES = {
+    "id": "string",
+    "conversationId": "string",
+    "inReplyToId": "string",
+    "inReplyToUserId": "string",
+}
 
 REQUIRED_COLUMNS = {"id", "text", "source_batch", "merge_source_file", "createdAt"}
 
@@ -15,7 +21,7 @@ def load_merged(input_path: Path) -> pd.DataFrame:
         raise FileNotFoundError(f"Merge file does not exist: {input_path}")
     frame = pd.read_csv(
         input_path,
-        dtype={"id": "string"},
+        dtype=ID_DTYPES,
         encoding="utf-8",
         low_memory=False,
     )

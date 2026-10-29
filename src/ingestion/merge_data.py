@@ -8,6 +8,12 @@ BATCH_DIR = PROJECT_ROOT / "data" / "raw" / "batches"
 INTERIM_DIR = PROJECT_ROOT / "data" / "interim"
 MERGED_OUTPUT_PATH = INTERIM_DIR / "merged_data.csv"
 REPORT_OUTPUT_PATH = PROJECT_ROOT / "data" / "reports" / "merge_report.csv"
+ID_DTYPES = {
+    "id": "string",
+    "conversationId": "string",
+    "inReplyToId": "string",
+    "inReplyToUserId": "string",
+}
 
 REQUIRED_COLUMNS = {
     "type",
@@ -45,7 +51,7 @@ def validate_required_columns(frame: pd.DataFrame, input_path: Path) -> None:
         )
 
 def read_batch(path: Path) -> tuple[pd.DataFrame, dict]:
-    frame = pd.read_csv(path, encoding="utf-8", low_memory=False)
+    frame = pd.read_csv(path, encoding="utf-8", low_memory=False, dtype=ID_DTYPES)
     validate_required_columns(frame, path)
 
     empty_text = frame["text"].isna() | (frame["text"].astype(str).str.strip() == "")
