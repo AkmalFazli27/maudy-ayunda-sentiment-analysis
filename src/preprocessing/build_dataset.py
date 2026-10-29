@@ -11,17 +11,17 @@ ID_DTYPES = {
     "id": "string",
     "conversationId": "string",
     "inReplyToId": "string",
-    "inReplyToUserId": "string",
+    "inReplyToUserId": "string"
 }
 
 MODEL_LABELS = ["negative", "netral", "positive"]
 KEEP_COLUMNS = [
     "id", "core", "sentiment_label", "lang",
-    "source_batch", "batch_id", "conversationId", "needs_review",
+    "source_batch", "batch_id", "conversationId", "needs_review"
 ]
 REQUIRED_COLUMNS = {
     "id", "core", "sentiment_label", "lang", "source_batch", "batch_id",
-    "conversationId", "qc_status", "is_text_duplicate", "text_duplicate_group",
+    "conversationId", "qc_status", "is_text_duplicate", "text_duplicate_group"
 }
 
 def load_labeled(path: Path) -> pd.DataFrame:
@@ -44,7 +44,7 @@ def add_review_flag(frame: pd.DataFrame) -> pd.DataFrame:
     return out
 
 def remove_text_duplicate(frame: pd.DataFrame) -> tuple[pd.DataFrame, int]:
-    is_dup = frame["is_text_duplicate"].astype(str).str.lower().isin(["True", "1", "t"])
+    is_dup = frame["is_text_duplicate"].astype(str).str.lower().isin(["true", "1", "t"])
     grouped = frame[is_dup]
 
     conflicts = grouped.groupby("text_duplicate_group")["sentiment_label"].nunique()
@@ -52,7 +52,7 @@ def remove_text_duplicate(frame: pd.DataFrame) -> tuple[pd.DataFrame, int]:
         raise ValueError("Duplicate group has conflicting labels; resolve manually")
 
     drop_mask = is_dup & frame.duplicated(subset="text_duplicate_group", keep="first")
-    return frame[~drop_mask].copy, int(drop_mask.sum())
+    return frame[~drop_mask].copy(), int(drop_mask.sum())
 
 def finalize(frame: pd.DataFrame) -> pd.DataFrame:
     out = frame[KEEP_COLUMNS].copy()
