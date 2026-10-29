@@ -54,3 +54,10 @@ def remove_text_duplicate(frame: pd.DataFrame) -> tuple[pd.DataFrame, int]:
     drop_mask = is_dup & frame.duplicated(subset="text_duplicate_group", keep="first")
     return frame[~drop_mask].copy, int(drop_mask.sum())
 
+def finalize(frame: pd.DataFrame) -> pd.DataFrame:
+    out = frame[KEEP_COLUMNS].copy()
+    out["core"] = out["core"].astype(str).str.strip()
+    out = out[out["core"].ne("")]
+    if not out["id"].is_unique:
+        raise ValueError("Duplicates ids in modeling set")
+    return out.sort_values("id").reset_index(drop=True)
