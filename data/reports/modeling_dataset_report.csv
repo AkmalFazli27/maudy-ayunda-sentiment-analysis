@@ -1,9 +1,11 @@
 metric,value
-run_at,2026-10-29T14:07:11.606674+00:00
-rows_out,1075
+run_at,2026-10-30T15:42:26.765231+00:00
+rows_out,1069
 dropped_uncertain_or_other,229
 dropped_text_duplicate,1
-class_negative,839
-class_netral,154
+dropped_core_duplicate_consistent,4
+dropped_core_duplicate_conflict,2
+class_negative,838
+class_netral,149
 class_positive,82
-needs_review_rows,305
+needs_review_rows,299
