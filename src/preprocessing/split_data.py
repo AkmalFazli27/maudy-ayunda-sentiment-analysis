@@ -180,3 +180,12 @@ def assign_cv_folds(df: pd.DataFrame) -> pd.DataFrame:
 
     train["fold"] = fold
     return train
+
+def build_splits_table(train_df: pd.DataFrame, test_df: pd.DataFrame) -> pd.DataFrame:
+    train_part = train_df[["id", "group_id", "fold"]].assign(split="train")
+    test_part = test_df[["id", "group_id"]].assign(split="test", fold=-1)
+
+    splits = pd.concat([train_part, test_part], ignore_index=True)
+    splits = splits[["id", "split", "fold", "group_id"]]
+    return splits.sort_values("id", kind="mergesort").reset_index(drop=True)
+
