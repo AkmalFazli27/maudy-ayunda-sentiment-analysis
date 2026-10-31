@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 from pathlib import Path
 from sklearn.model_selection import StratifiedGroupKFold
 import pandas as pd
@@ -271,3 +272,69 @@ def validate_splits(full_df: pd.DataFrame, splits: pd.DataFrame) -> None:
     positive_test = int((test["sentiment_label"] == "positive").sum())
     if positive_test < MIN_TEST_POSITIVE:
         raise ValueError(f"The test has only {positive_test} positive, minimum {MIN_TEST_POSITIVE}")
+
+def write_splits(splits: pd.DataFrame, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    splits.to_csv(path, index=False, encoding="utf-8")
+
+def write_report(full_df: pd.DataFrame, splits: pd.DataFrame, path: Path, input_hash: str) -> None:
+    merged = splits.merge(
+        full_df[
+            [
+                "id",
+                "conversationId",
+                "core",
+                "sentiment_label",
+                "needs_review",
+                "lang",
+                "source_batch",
+                "batch_id"
+            ]
+        ],
+        on="id",
+        how="left",
+        validate="one_to_one"
+    )
+
+    train = merged[merged["split"] == "train"]
+    test = merged[merged["split"] == "test"]
+
+    rows: list[tuple[str, object]] = [
+        ("run_at", datetime.now(timezone.utc).isoformat()),
+        ("seed", SEED),
+        ("input_path", str(INPUT_PATH.relative_to(PROJECT_ROOT))),
+        ("input_sha256", input_hash),
+        ("input_rows", len(full_df)),
+        ("split_rows", len(splits)),
+        ("train_rows", len(train)),
+        ("test_rows", len(test)),
+        ("train_pct", round(len(train) / len(splits) * 100, 2)),
+        ("test_pct", round(len(test) / len(splits) * 100, 2)),
+        ("groups_total", int(full_df["group_id"].nunique())),
+        ("groups_train", int(train["group_id"].nunique())),
+        ("groups_test", int(test["group_id"].nunique())),
+        ("max_group_size", int(full_df.groupby("group_id").size().max()))
+    ]
+
+    for label in ["negative", "netral", "positive"]:
+        rows.append((f"train_{label}", int((train["sentiment_label"] == label).sum())))
+        rows.append((f"test_{label}", int((test["sentiment_label"] == label).sum())))
+        rows.append((f"test_{label}_pct", round((test["sentiment_label"] == label).mean() * 100, 2)))
+
+    rows.append(("train_needs_review_true", int(train["needs_review"].sum())))
+    rows.append(("test_needs_review_true", int(test["needs_review"].sum())))
+
+    for lang in sorted(full_df["lang"].dropna().unique()):
+        rows.append((f"train_lang_{lang}", int((train["lang"] == lang).sum())))
+        rows.append((f"test_lang_{lang}", int((test["lang"] == lang).sum())))
+
+    for batch in sorted(full_df["source_batch"].dropna().unique()):
+        rows.append((f"train_source_batch:{batch}", int((train["source_batch"] == batch).sum())))
+        rows.append((f"test_source_batch:{batch}", int((test["source_batch"] == batch).sum())))
+
+    for bid in sorted(full_df["batch_id"].dropna().unique()):
+        rows.append((f"train_batch_{bid}", int((train["batch_id"] == bid).sum())))
+        rows.append((f"test_batch_{bid}", int((test["batch_id"] == bid).sum())))
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows, columns=["metric", "value"]).to_csv(path, index=False, encoding="utf-8")
