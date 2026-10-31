@@ -10,6 +10,9 @@ REPORT_PATH = PROJECT_ROOT / "data" / "reports" / "split_report.csv"
 SEED = 42
 TEST_FOLDS = 5
 CV_FOLDS = 5
+TEST_RATIO_MIN = 0.18
+TEST_RATIO_MAX = 0.22
+MIN_TEST_POSITIVE = 10
 
 EXPECTED_LABELS = {"negative", "netral", "positive"}
 REQUIRED_COLUMNS = [
