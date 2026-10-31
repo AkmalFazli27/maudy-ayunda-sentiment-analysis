@@ -137,3 +137,22 @@ def build_leakge_group(df: pd.DataFrame) -> pd.Series:
         name="group_id",
         dtype="string",
     )
+
+def assign_test_holdout(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    sgkf = StratifiedGroupKFold(
+        n_splits=TEST_FOLDS,
+        shuffle=True,
+        random_state=SEED,
+    )
+
+    train_idx, test_idx = next(
+        sgkf.split(
+            df[["id"]],
+            df["sentiment_label"],
+            df["group_id"]
+        )
+    )
+
+    train = df.iloc[train_idx].reset_index(drop=True)
+    test = df.iloc[test_idx].reset_index(drop=True)
+    return train, test
