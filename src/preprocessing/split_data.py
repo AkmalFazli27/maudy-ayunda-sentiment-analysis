@@ -1,11 +1,13 @@
+from __future__ import annotations
 from datetime import datetime, timezone
+from hashlib import sha256
 from pathlib import Path
 from sklearn.model_selection import StratifiedGroupKFold
 import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 INPUT_PATH = PROJECT_ROOT / "data" / "processed" / "modeling.csv"
-OUTPUT_PATH = PROJECT_ROOT / "data" / "processed" / "splits.csv"
+SPLITS_PATH = PROJECT_ROOT / "data" / "processed" / "splits.csv"
 REPORT_PATH = PROJECT_ROOT / "data" / "reports" / "split_report.csv"
 
 SEED = 42
@@ -95,7 +97,7 @@ def load_modeling_data(path: Path) -> pd.DataFrame:
 
     return df.sort_values("id", kind="mergesort").reset_index(drop=True)
 
-def build_leakge_group(df: pd.DataFrame) -> pd.Series:
+def build_leakage_groups(df: pd.DataFrame) -> pd.Series:
     # combine row with the same conversationId and same core text
     if df.index.tolist() != list(range(len(df))):
         raise ValueError("build_leakage_group expects a 0..n-1 index")
@@ -338,3 +340,43 @@ def write_report(full_df: pd.DataFrame, splits: pd.DataFrame, path: Path, input_
 
     path.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows, columns=["metric", "value"]).to_csv(path, index=False, encoding="utf-8")
+
+def main() -> None:
+    df = load_modeling_data(INPUT_PATH)
+    input_hash = sha256(INPUT_PATH.read_bytes()).hexdigest()
+
+    groups = build_leakage_groups(df)
+    df = df.assign(group_id=groups)
+
+    train, test = assign_test_holdout(df)
+    train = assign_cv_folds(train)
+
+    splits = build_splits_table(train, test)
+    validate_splits(df, splits)
+
+    write_splits(splits, SPLITS_PATH)
+    write_report(df, splits, REPORT_PATH, input_hash)
+
+    print(f"Input rows : {len(df)}")
+    print(f"Train rows : {len(train)}")
+    print(f"Test rows  : {len(test)}")
+    print(f"Groups     : {df['group_id'].nunique()}")
+    print()
+
+    summary = (
+        splits.merge(
+            df[["id", "sentiment_label"]],
+            on="id",
+            how="left",
+            validate="one_to_one"
+        )
+        .groupby(["split", "sentiment_label"])
+        .size()
+    )
+    print(summary.to_string())
+    print()
+    print(f"Wrote: {SPLITS_PATH}")
+    print(f"Wrote: {REPORT_PATH}")
+
+if __name__ == "__main__":
+    main()
