@@ -189,3 +189,85 @@ def build_splits_table(train_df: pd.DataFrame, test_df: pd.DataFrame) -> pd.Data
     splits = splits[["id", "split", "fold", "group_id"]]
     return splits.sort_values("id", kind="mergesort").reset_index(drop=True)
 
+def validate_splits(full_df: pd.DataFrame, splits: pd.DataFrame) -> None:
+    required = {"id", "split", "fold", "group_id"}
+    missing = required - set(splits.columns)
+    if missing:
+        raise ValueError(f"The splits column is incomplete: {sorted(missing)}")
+
+    if splits["id"].duplicated().any():
+        raise ValueError("duplicate id in splits")
+    if len(splits) != len(full_df):
+        raise ValueError("The number of row splits doesn't match the modeling.")
+    if set(splits["id"]) != set(full_df["id"]):
+        raise ValueError("id splits and modeling are not the same.")
+    if set(splits["split"]) != {"train", "test"}:
+        raise ValueError("split must contain train and test")
+    if splits["group_id"].isna().any():
+        raise ValueError("group_id can't be empty")
+
+    merged = splits.merge(
+        full_df[
+            [
+                "id",
+                "conversationId",
+                "core",
+                "sentiment_label",
+                "needs_review",
+                "lang",
+                "source_batch",
+            ]
+        ],
+        on="id",
+        how="left",
+        validate="one_to_one"
+    )
+
+    merged["core_key"] = (merged["core"].astype("string").str.strip().str.lower())
+
+    if merged[["conversationId", "core", "sentiment_label"]].isna().any().any():
+        raise ValueError("There are row splits that lack metadata modeling")
+
+    train = merged[merged["split"] == "train"]
+    test = merged[merged["split"] == "test"]
+
+    if set(train["id"]) & set(test["id"]):
+        raise ValueError("The id appears in both the train and test sets")
+
+    if set(train["group_id"]) & set(test["group_id"]):
+        raise ValueError("group leakage: The group_id appears in both the train and test sets")
+
+    if set(train["conversationId"]) & set(test["conversationId"]):
+        raise ValueError("conversation leakage: The conversationId appears in both the train and test sets")
+
+    if set(train["core_key"]) & set(test["core_key"]):
+        raise ValueError("text leakage: The core appears in both the train and test sets")
+
+    if not train["fold"].between(0, CV_FOLDS - 1).all():
+        raise ValueError("fold train must be 0..4")
+
+    if not (test["fold"] == -1).all():
+        raise ValueError("fold test must be -1")
+
+    if set(train["fold"]) != set(range(CV_FOLDS)):
+        raise ValueError("not all CV fold are filled")
+
+    for fold_id in range(CV_FOLDS):
+        labels = set(
+            train.loc[train["fold"] == fold_id, "sentiment_label"]
+        )
+        if labels != EXPECTED_LABELS:
+            raise ValueError(
+                f"fold {fold_id} doesn't have all classes: {sorted(labels)}"
+            )
+
+    ratio = len(test) / len(splits)
+    if not (TEST_RATIO_MIN <= ratio <= TEST_RATIO_MAX):
+        raise ValueError(f"test proportion {ratio:.3f} outside {TEST_RATIO_MIN:.2f}-{TEST_RATIO_MAX:.2f}")
+
+    if set(test["sentiment_label"]) != EXPECTED_LABELS:
+        raise ValueError("test set doesn't have all classes")
+
+    positive_test = int((test["sentiment_label"] == "positive").sum())
+    if positive_test < MIN_TEST_POSITIVE:
+        raise ValueError(f"The test has only {positive_test} positive, minimum {MIN_TEST_POSITIVE}")
