@@ -156,3 +156,27 @@ def assign_test_holdout(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     train = df.iloc[train_idx].reset_index(drop=True)
     test = df.iloc[test_idx].reset_index(drop=True)
     return train, test
+
+def assign_cv_folds(df: pd.DataFrame) -> pd.DataFrame:
+    train = train.reset_index(drop=True).copy()
+    fold = pd.Series(-1, index=train.index, dtype="int64")
+
+    sgkf = StratifiedGroupKFold(
+        n_splits=CV_FOLDS,
+        shuffle=True,
+        random_state=SEED,
+    )
+
+    for fold_id, (_, val_idx) in enumerate(
+        sgkf.split(
+            train[["id"]],
+            train["sentiment_label"],
+            train["group_id"],
+        )
+    ):fold.iloc[val_idx] = fold_id
+
+    if (fold < 0).any():
+        raise ValueError("There is a row train that hasn't yet been folded")
+
+    train["fold"] = fold
+    return train
