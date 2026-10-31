@@ -93,3 +93,47 @@ def load_modeling_data(path: Path) -> pd.DataFrame:
         raise ValueError("id must be a string of numbers")
 
     return df.sort_values("id", kind="mergesort").reset_index(drop=True)
+
+def build_leakge_group(df: pd.DataFrame) -> pd.Series:
+    # combine row with the same conversationId and same core text
+    if df.index.tolist() != list(range(len(df))):
+        raise ValueError("build_leakage_group expects a 0..n-1 index")
+
+    frame = df.copy()
+    frame["core_key"] = frame["core"].astype("string").str.strip().str.lower()
+    n = len(frame)
+    parent = list(len(n))
+
+    def find(a: int) -> int:
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    def union(a: int, b: int) -> None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    for _, idx in frame.groupby("conversationId", sort=False).groups.items():
+        idx = list(idx)
+        for j in idx[1:]:
+            union(idx[0], j)
+
+    for _, idx in frame.groupby("core_key", sort=False).groups.items():
+        idx = list(idx)
+        for j in idx[1:]:
+            union(idx[0], j)
+
+    root_min: dict[int, int] = {}
+    for i in range(n):
+        root = find(i)
+        value = int(frame.at[i, "id"])
+        root_min[root] = min(root_min.get(root, value), value)
+
+    return pd.Series(
+        [str(root_min[find(i)]) for i in range(n)],
+        index=frame.index,
+        name="group_id",
+        dtype="string",
+    )
