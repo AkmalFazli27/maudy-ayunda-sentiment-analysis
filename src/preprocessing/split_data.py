@@ -105,7 +105,7 @@ def build_leakage_groups(df: pd.DataFrame) -> pd.Series:
     frame = df.copy()
     frame["core_key"] = frame["core"].astype("string").str.strip().str.lower()
     n = len(frame)
-    parent = list(len(n))
+    parent = list(range(n))
 
     def find(a: int) -> int:
         while parent[a] != a:
@@ -161,7 +161,7 @@ def assign_test_holdout(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     return train, test
 
 def assign_cv_folds(df: pd.DataFrame) -> pd.DataFrame:
-    train = train.reset_index(drop=True).copy()
+    train = df.reset_index(drop=True).copy()
     fold = pd.Series(-1, index=train.index, dtype="int64")
 
     sgkf = StratifiedGroupKFold(
@@ -176,7 +176,8 @@ def assign_cv_folds(df: pd.DataFrame) -> pd.DataFrame:
             train["sentiment_label"],
             train["group_id"],
         )
-    ):fold.iloc[val_idx] = fold_id
+    ):
+        fold.iloc[val_idx] = fold_id
 
     if (fold < 0).any():
         raise ValueError("There is a row train that hasn't yet been folded")
