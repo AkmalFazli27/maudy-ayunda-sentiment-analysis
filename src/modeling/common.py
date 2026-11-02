@@ -114,6 +114,23 @@ def load_dataset() -> pd.DataFrame:
     validate_dataset(frame)
     return frame
 
+def get_train_test(frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    train = frame[frame["split"] == "train"].reset_index(drop=True)
+    test = frame[frame["split"] == "test"].reset_index(drop=True)
+    if train.empty or test.empty:
+        raise ValueError("Empty train or test split")
+    return train, test
+
+def get_fold(train: pd.DataFrame, fold: int) -> tuple[pd.DataFrame, pd.DataFrame]:
+    if fold not in EXPECTED_FOLDS:
+        raise ValueError(f"fold must be one of {sorted(EXPECTED_FOLDS)}")
+
+    train_part = train[train["fold"] != fold].reset_index(drop=True)
+    val_part = train[train["fold"] == fold].reset_index(drop=True)
+    if train_part.empty or val_part.empty:
+        raise ValueError(f"Fold {fold} is empty")
+    return train_part, val_part
+
 def compute_metrcis(y_true, y_pred) -> dict[str, float | int]:
     y_true = np.asarray(y_true)
     y_pred = np.asarray(y_pred)
