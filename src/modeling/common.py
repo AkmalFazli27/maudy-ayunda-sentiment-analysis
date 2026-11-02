@@ -137,7 +137,7 @@ def get_fold(frame: pd.DataFrame, fold: int) -> tuple[pd.DataFrame, pd.DataFrame
         raise ValueError(f"Fold {fold} is empty")
     return train_part, val_part
 
-def compute_metrcis(y_true, y_pred) -> dict[str, float | int]:
+def compute_metrics(y_true, y_pred) -> dict[str, float | int]:
     y_true = np.asarray(y_true)
     y_pred = np.asarray(y_pred)
     if len(y_true) != len(y_pred):
