@@ -31,6 +31,19 @@ EXPECTED_SPLITS = {"train", "test"}
 EXPECTED_FOLDS = {0, 1, 2, 3, 4}
 
 def validate_dataset(frame: pd.DataFrame) -> None:
+    required = [
+        "id", "sentiment_label", "split", "fold", "group_id",
+        "conversationId", "text_clean", "needs_review",
+    ]
+    missing = set(required) - set(frame.columns)
+    if missing:
+        raise ValueError(f"Missing columns: {missing}")
+
+    null_counts = frame[required].isna().sum()
+    if null_counts.any():
+        bad = null_counts[null_counts > 0].to_dict()
+        raise ValueError(f"Null values found: {bad}")
+    
     if len(frame) != EXPECTED_ROWS:
         raise ValueError(f"Expected {EXPECTED_ROWS} rows, got {len(frame)}")
 
