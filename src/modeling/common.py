@@ -151,6 +151,10 @@ def get_fold(frame: pd.DataFrame, fold: int) -> tuple[pd.DataFrame, pd.DataFrame
     return train_part, val_part
 
 def compute_metrics(y_true, y_pred) -> dict[str, float | int]:
+    unknown = (set(y_true) | set(y_pred)) - set(LABELS)
+    if unknown:
+        raise ValueError(f"Unexpected labels: {unknown}")
+    
     y_true = np.asarray(y_true)
     y_pred = np.asarray(y_pred)
     if len(y_true) != len(y_pred):
