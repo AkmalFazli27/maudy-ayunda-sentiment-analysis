@@ -121,9 +121,15 @@ def get_train_test(frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         raise ValueError("Empty train or test split")
     return train, test
 
-def get_fold(train: pd.DataFrame, fold: int) -> tuple[pd.DataFrame, pd.DataFrame]:
+def get_fold(frame: pd.DataFrame, fold: int) -> tuple[pd.DataFrame, pd.DataFrame]:
     if fold not in EXPECTED_FOLDS:
         raise ValueError(f"fold must be one of {sorted(EXPECTED_FOLDS)}")
+    if "split" not in frame.columns:
+        raise ValueError("get_fold requires a 'split' column")
+
+    train = frame[frame["split"] == "train"]
+    if train.empty:
+        raise ValueError("No train rows passed to get_fold")
 
     train_part = train[train["fold"] != fold].reset_index(drop=True)
     val_part = train[train["fold"] == fold].reset_index(drop=True)
