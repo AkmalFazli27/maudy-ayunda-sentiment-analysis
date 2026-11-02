@@ -24,3 +24,24 @@ CHAR_MAP = str.maketrans({
     "\u2026": "...",
     "\u00a0": " ",
 })
+
+def clean_text(value: object) -> str:
+    if not isinstance(value, str):
+        return ""
+
+    text = html.unescape(value)
+    text = text.translate(CHAR_MAP)
+    text = INVISIBLE_RE.sub("", text)
+    text = CONTROL_RE.sub(" ", text)
+    text = text.lower()
+    text = unicodedata.normalize("NFC", text)
+    text = VARIATION_RE.sub("", text)
+    text = URL_RE.sub(" ", text)
+    text = MENTION_RE.sub(" ", text)
+    text = HASHTAG_RE.sub(r"\1", text)
+    text = ELONGATION_RE.sub(r"\1\1", text)
+    text = WHITESPACE_RE.sub(" ", text)
+    return text.strip()
+
+def clean_series(series: pd.Series) -> pd.Series:
+    return series.map(clean_text)
