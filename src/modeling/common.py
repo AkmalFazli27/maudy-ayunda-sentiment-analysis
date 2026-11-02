@@ -29,3 +29,58 @@ EXPECTED_CLASS_COUNTS = {"negative": 838, "netral": 149, "positive": 82}
 EXPECTED_NEEDS_REVIEW = 299
 EXPECTED_SPLITS = {"train", "test"}
 EXPECTED_FOLDS = {0, 1, 2, 3, 4}
+
+def validate_dataset(frame: pd.DataFrame) -> None:
+    if len(frame) != EXPECTED_ROWS:
+        raise ValueError(f"Expected {EXPECTED_ROWS} rows, got {len(frame)}")
+
+    if frame["id"].duplicated().any():
+        raise ValueError("Duplicate id found")
+
+    if set(frame["sentiment_label"]) - set(LABELS):
+        raise ValueError(f"Unexpected labels: {set(frame['sentiment_label']) - set(LABELS)}")
+
+    if set(frame["split"]) != EXPECTED_SPLITS:
+        raise ValueError(f"Unexpected splits: {set(frame['split'])}")
+
+    split_counts = frame["split"].value_counts().to_dict()
+    if split_counts != EXPECTED_SPLIT_COUNTS:
+        raise ValueError(f"Split counts drifted: {split_counts}")
+
+    class_counts = frame["sentiment_label"].value_counts().to_dict()
+    if class_counts != EXPECTED_CLASS_COUNTS:
+        raise ValueError(f"Class counts drifted: {class_counts}")
+
+    if int(frame["needs_review"].sum()) != EXPECTED_NEEDS_REVIEW:
+        raise ValueError("needs_review count drifted")
+
+    if frame["text_clean"].eq("").any():
+        raise ValueError("clean_text produced at least one empty string")
+
+    train = frame[frame["split"] == "train"]
+    test = frame[frame["split"] == "test"]
+
+    if not test["fold"].eq(-1).all():
+        raise ValueError("Every test row must have fold=-1")
+
+    if set(train["fold"]) != EXPECTED_FOLDS:
+        raise ValueError(f"Unexpected train folds: {set(train['fold'])}")
+
+    # leakage at the grouping level
+    shared_groups = set(train["group_id"]) & set(test["group_id"])
+    if shared_groups:
+        raise ValueError(f"{len(shared_groups)} group_id cross train/test")
+
+    # leakage at the text level, after cleaning
+    shared_text = set(train["text_clean"]) & set(test["text_clean"])
+    if shared_text:
+        sample = next(iter(shared_text))[:120]
+        raise ValueError(
+            f"{len(shared_text)} cleaned texts appear in both splits, "
+            f"e.g. {sample!r}"
+        )
+
+    # cleaning must not create contradictions
+    conflicts = frame.groupby("text_clean")["sentiment_label"].nunique()
+    if (conflicts > 1).any():
+        raise ValueError(f"{int((conflicts > 1).sum())} cleaned texts have conflicting labels")
