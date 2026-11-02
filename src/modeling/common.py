@@ -133,3 +133,27 @@ def compute_metrcis(y_true, y_pred) -> dict[str, float | int]:
         metrics[f"f1_{label}"] = float(f)
         metrics[f"support_{label}"] = int(s)
     return metrics
+
+def bootstrap_macro_f1(y_true, y_pred, n_boot: int = 1000, seed: int = 42, alpha: float = 0.05) -> dict[str, float | int]:
+    # percentile bootstrap CI for macro-F1 on a single prediction set
+    y_true = np.asarray(y_true)
+    y_pred = np.asarray(y_pred)
+    if len(y_true) != len(y_pred):
+        raise ValueError("y_true and y_pred length mismatch")
+
+    rng = np.random.default_rng(seed)
+    n = len(y_true)
+    scores = np.empty(n_boot, dtype=float)
+    for i in range(n_boot):
+        idx = rng.integers(0, n, size=n)
+        scores[i] = f1_score(
+            y_true[idx], y_pred[idx], labels=LABELS,
+            average="macro", zero_division=0
+        )
+
+    return {
+        "mean": float(scores.mean()),
+        "lo": float(np.quantile(scores, alpha / 2)),
+        "hi": float(np.quantile(scores, 1 - alpha / 2)),
+        "n_boot": int(n_boot)
+    }
