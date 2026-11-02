@@ -113,3 +113,23 @@ def load_dataset() -> pd.DataFrame:
     frame = frame.sort_values("id", kind="mergesort").reset_index(drop=True)
     validate_dataset(frame)
     return frame
+
+def compute_metrcis(y_true, y_pred) -> dict[str, float | int]:
+    y_true = np.asarray(y_true)
+    y_pred = np.asarray(y_pred)
+    if len(y_true) != len(y_pred):
+        raise ValueError("y_true and y_pred length mismatch")
+
+    macro_f1 = f1_score(y_true, y_pred, labels=LABELS, average="macro", zero_division=0)
+    precision, recall, f1, support = precision_recall_fscore_support(y_true, y_pred, labels=LABELS, zero_division=0)
+
+    metrics: dict[str, float | int] = {
+        "n": int(len(y_true)),
+        "macro_f1": float(macro_f1)
+    }
+    for label, p, r, f, s in zip(LABELS, precision, recall, f1, support):
+        metrics[f"precision_{label}"] = float(p)
+        metrics[f"recall_{label}"] = float(r)
+        metrics[f"f1_{label}"] = float(f)
+        metrics[f"support_{label}"] = int(s)
+    return metrics
