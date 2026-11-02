@@ -84,3 +84,32 @@ def validate_dataset(frame: pd.DataFrame) -> None:
     conflicts = frame.groupby("text_clean")["sentiment_label"].nunique()
     if (conflicts > 1).any():
         raise ValueError(f"{int((conflicts > 1).sum())} cleaned texts have conflicting labels")
+
+def load_dataset() -> pd.DataFrame:
+    if not MODELING_PATH.is_file():
+        raise FileNotFoundError(f"Missing input: {MODELING_PATH}")
+    if not SPLITS_PATH.is_file():
+        raise FileNotFoundError(f"Missing input: {SPLITS_PATH}")
+
+    modeling = pd.read_csv(MODELING_PATH, dtype=ID_DTYPES, encoding="utf-8")
+    splits = pd.read_csv(SPLITS_PATH, dtype=ID_DTYPES, encoding="utf-8")
+
+    if modeling["id"].duplicated().any():
+        raise ValueError("modeling.csv has duplicate id")
+    if splits["id"].duplicated().any():
+        raise ValueError("splits.csv has duplicate id")
+    if set(modeling["id"]) != set(splits["id"]):
+        raise ValueError("modeling.csv and splits.csv cover different ids")
+    if modeling["core"].isna().any():
+        raise ValueError("modeling.csv has null core")
+
+    frame = modeling.merge(splits, on="id", how="left", validate="one_to_one")
+    frame["core"] = frame["core"].astype(str)
+    frame["text_clean"] = frame["core"].map(clean_text)
+
+    # "True"/"False" strings must not go through astype(bool)
+    frame["needs_review"] = (frame["needs_review"].astype(str).str.lower().isin(["true", "1", "t"]))
+
+    frame = frame.sort_values("id", kind="mergesort").reset_index(drop=True)
+    validate_dataset(frame)
+    return frame
