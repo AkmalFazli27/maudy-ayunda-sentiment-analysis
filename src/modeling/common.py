@@ -189,3 +189,20 @@ def mcnemar(y_true, pred_a, pred_b) -> dict[str, float | int]:
         "p_value": float(result.pvalue),
         "statistic": float(result.statistic)
     }
+
+def save_predictions(predictions: pd.DataFrame, path: Path) -> None:
+    required = {"id", "y_true", "prediction"}
+    missing = required - set(predictions.columns)
+    if missing:
+        raise ValueError(f"Missing prediction columns: {missing}")
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    out = predictions.copy()
+    out["id"] = out["id"].astype("string")
+    out.to_csv(path, index=False, encoding="utf-8")
+
+
+def load_predictions(path: Path) -> pd.DataFrame:
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing predictions: {path}")
+    return pd.read_csv(path, dtype={"id": "string"}, encoding="utf-8")
