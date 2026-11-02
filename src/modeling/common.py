@@ -157,3 +157,35 @@ def bootstrap_macro_f1(y_true, y_pred, n_boot: int = 1000, seed: int = 42, alpha
         "hi": float(np.quantile(scores, 1 - alpha / 2)),
         "n_boot": int(n_boot)
     }
+
+def mcnemar(y_true, pred_a, pred_b) -> dict[str, float | int]:
+    # exact mcnemar test on paired predictions
+
+    # n_a_only: a correct and b wrong
+    # n_b_only: b correct and a wrong
+    y_true = np.asarray(y_true)
+    pred_a = np.asarray(pred_a)
+    pred_b = np.asarray(pred_b)
+    if not (len(y_true) == len(pred_a) == len(pred_b)):
+        raise ValueError("y_true, pred_a and pred_b must have equal length")
+
+    correct_a = pred_a == y_true
+    correct_b = pred_b == y_true
+    a_only = int((correct_a & ~correct_b).sum())
+    b_only = int((~correct_a & correct_b).sum())
+    discordant = a_only + b_only
+
+    if discordant == 0:
+        return {
+            "n_a_only": a_only,
+            "n_b_only": b_only,
+            "p_value": 1.0
+        }
+
+    result = binomtest(b_only, discordant, p=0.5, alternative="two-sided")
+    return {
+        "n_a_only": a_only,
+        "n_b_only": b_only,
+        "p_value": float(result.pvalue),
+        "statistic": float(result.statistic)
+    }
