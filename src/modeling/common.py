@@ -174,6 +174,19 @@ def compute_metrics(y_true, y_pred) -> dict[str, float | int]:
         metrics[f"support_{label}"] = int(s)
     return metrics
 
+def class_weights(y) -> dict[int, float]:
+    # balanced class weights, identical for every model
+    # matches sklearn's class_weight='balanced':
+    # n_samples / (n_classes * count_per_class)
+    # expects y already encoded with LABEL_TO_ID
+    
+    y = np.asarray(y)
+    counts = np.bincount(y, minlength=len(LABELS)).astype(float)
+    if (counts == 0).any():
+        raise ValueError("At least one class is missing from y")
+    weights = len(y) / (len(LABELS) * counts)
+    return {idx: float(w) for idx, w in enumerate(weights)}
+
 def bootstrap_macro_f1(y_true, y_pred, n_boot: int = 1000, seed: int = 42, alpha: float = 0.05) -> dict[str, float | int]:
     # percentile bootstrap CI for macro-F1 on a single prediction set
     y_true = np.asarray(y_true)
