@@ -327,4 +327,28 @@ def save_predictions(predictions: pd.DataFrame, path: Path) -> None:
 def load_predictions(path: Path) -> pd.DataFrame:
     if not path.is_file():
         raise FileNotFoundError(f"Missing predictions: {path}")
-    return pd.read_csv(path, dtype={"id": "string"}, encoding="utf-8")
+
+    frame = pd.read_csv(path, dtype={"id": "string"}, encoding="utf-8")
+    validate_predictions(frame)
+    return frame
+
+def align_predictions(
+    pred_a: pd.DataFrame, pred_b: pd.DataFrame, 
+    name_a: str = "a", name_b: str = "b"
+) -> pd.DataFrame:
+    # merge two prediction files and prove they cover the same rows
+    validate_predictions(pred_a)
+    validate_predictions(pred_b)
+
+    left = pred_a.rename(columns={"prediction": f"pred_{name_a}"})
+    right = pred_b.rename(columns={"prediction": f"pred_{name_b}"})
+    merged = left.merge(
+        right, on=["id", "y_true"], how="inner", validate="one_to_one"
+    )
+
+    if len(merged) != len(pred_a) or len(merged) != len(pred_b):
+        raise ValueError(
+            "Prediction files cover different rows: "
+            f"{len(pred_a)} vs {len(pred_b)}, merged {len(merged)}"
+        )
+    return merged
