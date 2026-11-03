@@ -150,6 +150,18 @@ def get_fold(frame: pd.DataFrame, fold: int) -> tuple[pd.DataFrame, pd.DataFrame
         raise ValueError(f"Fold {fold} is empty")
     return train_part, val_part
 
+def summarize_folds(fold_metrics: list[dict], metric: str = "macro_f1") -> dict[str, float | int]:
+    if not fold_metrics:
+        raise ValueError("fold_metrics is empty")
+    values = np.array([m[metric] for m in fold_metrics], dtype=float)
+    return {
+        "mean": float(values.mean()),
+        "std": float(values.std(ddof=1)) if len(values) > 1 else 0.0,
+        "min": float(values.min()),
+        "max": float(values.max()),
+        "n_folds": int(len(values)),
+    }
+
 def compute_metrics(y_true, y_pred) -> dict[str, float | int]:
     unknown = (set(y_true) | set(y_pred)) - set(LABELS)
     if unknown:
