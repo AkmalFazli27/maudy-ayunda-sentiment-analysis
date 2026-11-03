@@ -109,8 +109,8 @@ def load_dataset() -> pd.DataFrame:
     if not SPLITS_PATH.is_file():
         raise FileNotFoundError(f"Missing input: {SPLITS_PATH}")
 
-    modeling = pd.read_csv(MODELING_PATH, dtype=ID_DTYPES, encoding="utf-8")
-    splits = pd.read_csv(SPLITS_PATH, dtype=ID_DTYPES, encoding="utf-8")
+    modeling = pd.read_csv(MODELING_PATH, dtype=ID_DTYPES, encoding="utf-8", low_memory=False)
+    splits = pd.read_csv(SPLITS_PATH, dtype=ID_DTYPES, encoding="utf-8", low_memory=False)
 
     if modeling["id"].duplicated().any():
         raise ValueError("modeling.csv has duplicate id")
@@ -284,7 +284,8 @@ def mcnemar(y_true, pred_a, pred_b) -> dict[str, float | int]:
         return {
             "n_a_only": a_only,
             "n_b_only": b_only,
-            "p_value": 1.0
+            "p_value": 1.0,
+            "statistic": 0.0
         }
 
     result = binomtest(b_only, discordant, p=0.5, alternative="two-sided")
