@@ -187,7 +187,10 @@ def class_weights(y) -> dict[int, float]:
     weights = len(y) / (len(LABELS) * counts)
     return {idx: float(w) for idx, w in enumerate(weights)}
 
-def bootstrap_macro_f1(y_true, y_pred, n_boot: int = 1000, seed: int = 42, alpha: float = 0.05) -> dict[str, float | int]:
+def bootstrap_macro_f1(
+    y_true, y_pred, n_boot: int = 1000, 
+    seed: int = 42, alpha: float = 0.05
+) -> dict[str, float | int]:
     # percentile bootstrap CI for macro-F1 on a single prediction set
     y_true = np.asarray(y_true)
     y_pred = np.asarray(y_pred)
@@ -208,6 +211,38 @@ def bootstrap_macro_f1(y_true, y_pred, n_boot: int = 1000, seed: int = 42, alpha
         "mean": float(scores.mean()),
         "lo": float(np.quantile(scores, alpha / 2)),
         "hi": float(np.quantile(scores, 1 - alpha / 2)),
+        "n_boot": int(n_boot)
+    }
+
+def bootstrap_macro_f1_diff(
+    y_true, pred_a, pred_b,
+    n_boot: int = 1000, seed: int = 42, alpha: float = 0.05
+) -> dict[str, float | int]:
+    # paired bootstrap CI for macro_f1(B) - macro_f1(A)
+    # positive mean means B is better.
+    
+    y_true = np.asarray(y_true)
+    pred_a = np.asarray(pred_a)
+    pred_b = np.asarray(pred_b)
+    if not (len(y_true) == len(pred_a) == len(pred_b)):
+        raise ValueError("y_true, pred_a and pred_b must have equal length")
+
+    rng = np.random.default_rng(seed)
+    n = len(y_true)
+    diffs = np.empty(n_boot, dtype=float)
+    for i in range(n_boot):
+        idx = rng.integers(0, n, size=n)
+        f1_a = f1_score(y_true[idx], pred_a[idx], labels=LABELS,
+                        average="macro", zero_division=0)
+        f1_b = f1_score(y_true[idx], pred_b[idx], labels=LABELS,
+                        average="macro", zero_division=0)
+        diffs[i] = f1_b - f1_a
+
+    return {
+        "mean": float(diffs.mean()),
+        "lo": float(np.quantile(diffs, alpha / 2)),
+        "hi": float(np.quantile(diffs, 1 - alpha / 2)),
+        "p_b_better": float((diffs > 0).mean()),
         "n_boot": int(n_boot)
     }
 
