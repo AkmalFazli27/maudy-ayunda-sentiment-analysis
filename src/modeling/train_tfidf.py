@@ -53,3 +53,47 @@ def fold_class_weight(frame: pd.DataFrame) -> dict[str, float]:
     encoded = frame["sentiment_label"].map(LABEL_TO_ID).to_numpy()
     weights = class_weights(encoded)
     return {ID_TO_LABEL[idx]: value for idx, value in weights.items()}
+
+def build_pipeline(config: dict, class_weight: dict[str, float]) -> Pipeline:
+    features = FeatureUnion(
+        [
+            (
+                "word",
+                TfidfVectorizer(
+                    ngram_range=(1, 2),
+                    min_df=config["min_df"],
+                    sublinear_tf=True,
+                    lowercase=False
+                ),
+            ),
+            (
+                "char",
+                TfidfVectorizer(
+                    analyzer="char_wb",
+                    ngram_range=(3, 5),
+                    min_df=config["min_df"],
+                    sublinear_tf=True,
+                    lowercase=False
+                ),
+            )
+        ]
+    )
+
+    if config["model"] == "logreg":
+        classifier = LogisticRegression(
+            C=config["C"],
+            class_weight=class_weight,
+            max_iter=2000,
+            random_state=RANDOM_STATE
+        )
+    elif config["model"] == "linear_svc":
+        classifier = LinearSVC(
+            C=config["C"],
+            class_weight=class_weight,
+            max_iter=5000,
+            random_state=RANDOM_STATE
+        )
+    else:
+        raise ValueError(f"Unknown model: {config['model']}")
+
+    return Pipeline([("features", features), ("classifier", classifier)])
