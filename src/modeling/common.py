@@ -73,7 +73,7 @@ def validate_dataset(frame: pd.DataFrame) -> None:
 
     train = frame[frame["split"] == "train"]
     test = frame[frame["split"] == "test"]
-    
+
     test_counts = test["sentiment_label"].value_counts().to_dict()
     if test_counts != EXPECTED_TEST_CLASS_COUNTS:
         raise ValueError(f"Test class counts drifted: {test_counts}")
@@ -295,17 +295,34 @@ def mcnemar(y_true, pred_a, pred_b) -> dict[str, float | int]:
         "statistic": float(result.statistic)
     }
 
-def save_predictions(predictions: pd.DataFrame, path: Path) -> None:
+def validate_predictions(frame: pd.DataFrame) -> None:
+    # reject prediction files that would corrupt a paired comparison
     required = {"id", "y_true", "prediction"}
-    missing = required - set(predictions.columns)
+    missing = required - set(frame.columns)
     if missing:
         raise ValueError(f"Missing prediction columns: {missing}")
+
+    if frame.empty:
+        raise ValueError("Prediction frame is empty")
+
+    if frame["id"].isna().any():
+        raise ValueError("Prediction id contains nulls")
+
+    if frame["id"].duplicated().any():
+        raise ValueError("Prediction id contains duplicates")
+
+    unknown = (set(frame["y_true"]) | set(frame["prediction"])) - set(LABELS)
+    if unknown:
+        raise ValueError(f"Unexpected labels in predictions: {unknown}")
+
+def save_predictions(predictions: pd.DataFrame, path: Path) -> None:
+    validate_predictions(predictions)
 
     path.parent.mkdir(parents=True, exist_ok=True)
     out = predictions.copy()
     out["id"] = out["id"].astype("string")
+    out = out.sort_values("id", kind="mergesort").reset_index(drop=True)
     out.to_csv(path, index=False, encoding="utf-8")
-
 
 def load_predictions(path: Path) -> pd.DataFrame:
     if not path.is_file():
