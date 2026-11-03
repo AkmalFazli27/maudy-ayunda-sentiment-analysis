@@ -26,6 +26,7 @@ ID_TO_LABEL = {idx: label for label, idx in LABEL_TO_ID.items()}
 EXPECTED_ROWS = 1069
 EXPECTED_SPLIT_COUNTS = {"train": 856, "test": 213}
 EXPECTED_CLASS_COUNTS = {"negative": 838, "netral": 149, "positive": 82}
+EXPECTED_TEST_CLASS_COUNTS = {"negative": 167, "netral": 30, "positive": 16}
 EXPECTED_NEEDS_REVIEW = 299
 EXPECTED_SPLITS = {"train", "test"}
 EXPECTED_FOLDS = {0, 1, 2, 3, 4}
@@ -64,6 +65,10 @@ def validate_dataset(frame: pd.DataFrame) -> None:
     if class_counts != EXPECTED_CLASS_COUNTS:
         raise ValueError(f"Class counts drifted: {class_counts}")
 
+    test_counts = test["sentiment_label"].value_counts().to_dict()
+    if test_counts != EXPECTED_TEST_CLASS_COUNTS:
+        raise ValueError(f"Test class counts drifted: {test_counts}")
+    
     if int(frame["needs_review"].sum()) != EXPECTED_NEEDS_REVIEW:
         raise ValueError("needs_review count drifted")
 
