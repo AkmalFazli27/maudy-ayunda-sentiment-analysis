@@ -65,10 +65,6 @@ def validate_dataset(frame: pd.DataFrame) -> None:
     if class_counts != EXPECTED_CLASS_COUNTS:
         raise ValueError(f"Class counts drifted: {class_counts}")
 
-    test_counts = test["sentiment_label"].value_counts().to_dict()
-    if test_counts != EXPECTED_TEST_CLASS_COUNTS:
-        raise ValueError(f"Test class counts drifted: {test_counts}")
-    
     if int(frame["needs_review"].sum()) != EXPECTED_NEEDS_REVIEW:
         raise ValueError("needs_review count drifted")
 
@@ -77,6 +73,10 @@ def validate_dataset(frame: pd.DataFrame) -> None:
 
     train = frame[frame["split"] == "train"]
     test = frame[frame["split"] == "test"]
+    
+    test_counts = test["sentiment_label"].value_counts().to_dict()
+    if test_counts != EXPECTED_TEST_CLASS_COUNTS:
+        raise ValueError(f"Test class counts drifted: {test_counts}")
 
     if not test["fold"].eq(-1).all():
         raise ValueError("Every test row must have fold=-1")
