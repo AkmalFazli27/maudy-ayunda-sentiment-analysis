@@ -144,3 +144,28 @@ def run_cv(df: pd.DataFrame, configs: list[dict]) -> pd.DataFrame:
         )
     
     return pd.DataFrame(rows)
+
+def build_summary(results: pd.DataFrame) -> pd.DataFrame:
+    rows: list[dict] = []
+    for (model, c, min_df), group in results.groupby(
+        ["model", "C", "min_df"], sort=False
+    ):
+        stats = summarize_folds(group.to_dict("records"))
+        rows.append(
+            {
+                "model": model,
+                "C": float(c),
+                "min_df": int(min_df),
+                "macro_f1_mean": stats["mean"],
+                "macro_f1_std": stats["std"],
+                "macro_f1_min": stats["min"],
+                "macro_f1_max": stats["max"],
+                "n_folds": stats["n_folds"]
+            }
+        )
+
+    summary = pd.DataFrame(rows)
+    return summary.sort_values(
+        ["macro_f1_mean", "macro_f1_std"],
+        ascending=[False, True],
+    ).reset_index(drop=True)
