@@ -108,3 +108,39 @@ def fit_predict(train: pd.DataFrame, valid: pd.DataFrame, config: dict) -> tuple
 
     predictions = pipeline.predict(valid["text_clean"]).tolist()
     return pipeline, predictions, fit_seconds
+
+def run_cv(df: pd.DataFrame, configs: list[dict]) -> pd.DataFrame:
+    train, _ = get_train_test(df)
+    rows: list[dict] = []
+
+    for idx, config in enumerate(configs, start=1):
+        fold_metrics: list[dict] = []
+        started = time.perf_counter()
+
+        for fold in sorted(EXPECTED_FOLDS):
+            train_part, valid_part = get_fold(train, fold)
+            _, predictions, fit_seconds = fit_predict(train_part, valid_part, config)
+            metrics = compute_metrics(valid_part["sentiment_label"], predictions)
+            fold_metrics.append(metrics)
+
+            rows.append(
+                {
+                    "model": config["model"],
+                    "C": config["C"],
+                    "min_df": config["min_df"],
+                    "fold": fold,
+                    "fit_seconds": fit_seconds,
+                    **metrics
+                }
+            )
+
+        stats = summarize_folds(fold_metrics)
+        elapsed = time.perf_counter() - started
+        print(
+            f"[{idx:02d}/{len(configs)}] {config['model']:10s} "
+            f"C={config['C']:<4} min_df={config['min_df']} "
+            f"macro_f1={stats['mean']:.4f} +/- {stats['std']:.4f} "
+            f"({elapsed:.1f}s)"
+        )
+    
+    return pd.DataFrame(rows)
