@@ -97,3 +97,14 @@ def build_pipeline(config: dict, class_weight: dict[str, float]) -> Pipeline:
         raise ValueError(f"Unknown model: {config['model']}")
 
     return Pipeline([("features", features), ("classifier", classifier)])
+
+def fit_predict(train: pd.DataFrame, valid: pd.DataFrame, config: dict) -> tuple[Pipeline, list[str], float]:
+    class_weight = fold_class_weight(train)
+    pipeline = build_pipeline(config, class_weight)
+
+    started = time.perf_counter()
+    pipeline.fit(train["text_clean"], train["sentiment_label"])
+    fit_seconds = time.perf_counter() - started
+
+    predictions = pipeline.predict(valid["text_clean"]).tolist()
+    return pipeline, predictions, fit_seconds
