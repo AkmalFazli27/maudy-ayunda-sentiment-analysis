@@ -181,3 +181,30 @@ def select_best(summary: pd.DataFrame) -> dict:
         "cv_macro_f1_mean": float(best["macro_f1_mean"]),
         "cv_macro_f1_std": float(best["macro_f1_std"])
     }
+
+def write_oof(df: pd.DataFrame, config: dict, out_dir: Path) -> pd.DataFrame:
+    # out of fold predictions for selected config, 856 rows
+    train, _ = get_train_test(df)
+    frames: list[pd.DataFrame] = []
+
+    for fold in sorted(EXPECTED_FOLDS):
+        train_part, valid_part = get_fold(train, fold)
+        _, predictions, _ = fit_predict(train_part, valid_part, config)
+        frames.append(
+            pd.DataFrame(
+                {
+                    "id": valid_part["id"].to_numpy(),
+                    "fold": fold,
+                    "y_true": valid_part["sentiment_label"].to_numpy(),
+                    "prediction": predictions
+                }
+            )
+        )
+
+    oof = pd.concat(frames, ignore_index=True)
+    oof = oof.sort_values("id", kind="mergesort").reset_index(drop=True)
+    save_predictions(
+        oof[["id", "y_true", "prediction"]],
+        out_dir / "tfidf_oof_predictions.csv"
+    )
+    return oof
