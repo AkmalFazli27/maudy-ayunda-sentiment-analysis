@@ -169,3 +169,15 @@ def build_summary(results: pd.DataFrame) -> pd.DataFrame:
         ["macro_f1_mean", "macro_f1_std"],
         ascending=[False, True],
     ).reset_index(drop=True)
+
+def select_best(summary: pd.DataFrame) -> dict:
+    if summary.empty:
+        raise ValueError("Empty CV summary")
+    best = summary.iloc[0]
+    return {
+        "model": str(best["model"]),
+        "C": float(best["C"]),
+        "min_df": int(best["min_df"]),
+        "cv_macro_f1_mean": float(best["macro_f1_mean"]),
+        "cv_macro_f1_std": float(best["macro_f1_std"])
+    }
