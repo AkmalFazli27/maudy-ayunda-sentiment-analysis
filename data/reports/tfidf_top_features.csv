@@ -1,0 +1,61 @@
+label,rank,feature,weight
+negative,1,word__ga,0.4150434926263422
+negative,2,word__tanah,0.3327563617989718
+negative,3,word__kamu,0.3244901906000302
+negative,4,word__orang,0.318133485498873
+negative,5,word__mereka,0.3157049459495302
+negative,6,word__kalimantan,0.302350284577896
+negative,7,word__you,0.2986050361249181
+negative,8,word__napak,0.2964150432345033
+negative,9,word__kak,0.28903996798002796
+negative,10,word__napak tanah,0.288779853413697
+negative,11,word__tau,0.27799555643287505
+negative,12,word__nih,0.27762649975011716
+negative,13,word__ya,0.27753013056317855
+negative,14,word__kaya,0.27095285667654057
+negative,15,word__hidup,0.26676016315356565
+negative,16,word__bad,0.25804093885135343
+negative,17,word__asap,0.2556948618264219
+negative,18,word__is,0.25049757981529075
+negative,19,word__rakyat,0.2413586564501982
+negative,20,word__pernah,0.2363093530600227
+netral,1,word__soal,0.4563821249964884
+netral,2,word__netizen,0.43629114175397776
+netral,3,word__disebut,0.4317438429764225
+netral,4,word__terhadap,0.4276529352340236
+netral,5,word__mindfulness dan,0.42494288550223164
+netral,6,word__mindfulness,0.4132187279032065
+netral,7,word__klarifikasi,0.3991955753750902
+netral,8,word__privilege,0.3921422849023273
+netral,9,word__maudy ayunda,0.3787581194623599
+netral,10,word__sosial,0.37850387316746353
+netral,11,word__dinilai,0.37612555555750166
+netral,12,word__ayunda disebut,0.37508399063704795
+netral,13,word__maaf,0.373476423451269
+netral,14,word__in the,0.37082644778150364
+netral,15,word__age,0.3654404489284905
+netral,16,word__the age,0.3654404489284905
+netral,17,word__age of,0.3654404489284905
+netral,18,word__ayunda,0.36424488957099366
+netral,19,word__dibahas,0.35441591393477084
+netral,20,word__permintaan,0.3411482425448159
+positive,1,word__lebih,0.6910665353877637
+positive,2,word__nya,0.6814167526046532
+positive,3,word__kita,0.6730702443096479
+positive,4,word__opini,0.5207785246242831
+positive,5,word__aja di,0.4919314586813776
+positive,6,word__sama,0.48175970719741273
+positive,7,word__dimana,0.4505337090151404
+positive,8,word__jelas,0.4496460886015217
+positive,9,word__semua,0.4495644476636053
+positive,10,word__nonton,0.4312280427206035
+positive,11,word__yaa,0.42658722055803294
+positive,12,word__disamain,0.40231554980590717
+positive,13,word__disamain sama,0.40231554980590717
+positive,14,word__aku,0.39093163438072576
+positive,15,word__blg,0.3877970200695662
+positive,16,word__gt,0.38730573290928305
+positive,17,word__mindfulness nya,0.37837909187854907
+positive,18,word__kenapa,0.37145577585219974
+positive,19,word__tetep,0.36498814149032643
+positive,20,word__sdm,0.36486131836929203

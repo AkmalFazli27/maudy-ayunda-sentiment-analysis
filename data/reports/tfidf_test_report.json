@@ -1,0 +1,32 @@
+{
+  "config": {
+    "model": "logreg",
+    "C": 0.5,
+    "min_df": 2,
+    "cv_macro_f1_mean": 0.5679859520427608,
+    "cv_macro_f1_std": 0.04109277345346294
+  },
+  "fit_seconds": 0.582603600108996,
+  "metrics": {
+    "n": 213,
+    "macro_f1": 0.5318256242325011,
+    "precision_negative": 0.8791208791208791,
+    "recall_negative": 0.9580838323353293,
+    "f1_negative": 0.9169054441260746,
+    "support_negative": 167,
+    "precision_netral": 0.7307692307692307,
+    "recall_netral": 0.6333333333333333,
+    "f1_netral": 0.6785714285714286,
+    "support_netral": 30,
+    "precision_positive": 0.0,
+    "recall_positive": 0.0,
+    "f1_positive": 0.0,
+    "support_positive": 16
+  },
+  "bootstrap_macro_f1": {
+    "mean": 0.5295180331075837,
+    "lo": 0.4749166309166309,
+    "hi": 0.5783377121525828,
+    "n_boot": 1000
+  }
+}

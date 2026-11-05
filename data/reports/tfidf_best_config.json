@@ -1,0 +1,7 @@
+{
+  "model": "logreg",
+  "C": 0.5,
+  "min_df": 2,
+  "cv_macro_f1_mean": 0.5679859520427608,
+  "cv_macro_f1_std": 0.04109277345346294
+}
