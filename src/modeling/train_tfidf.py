@@ -272,3 +272,53 @@ def parse_args() -> argparse.Namespace:
         help="Directory for reports and predictions"
     )
     return parser.parse_args()
+
+def main() -> None:
+    args = parse_args()
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+
+    df = load_dataset()
+    n_train = int((df["split"] == "train").sum())
+    n_test = int((df["split"] == "test").sum())
+    print(f"rows={len(df)} train={n_train} test={n_test}")
+
+    configs = build_configs()
+    print(
+        f"configs={len(configs)} folds={len(EXPECTED_FOLDS)} "
+        f"fits={len(configs) * len(EXPECTED_FOLDS)}"
+    )
+
+    results = run_cv(df, configs)
+    results.to_csv(args.out_dir / "tfidf_cv_results.csv", index=False)
+
+    summary = build_summary(results)
+    summary.to_csv(args.out_dir / "tfidf_cv_summary.csv", index=False)
+
+    best = select_best(summary)
+    (args.out_dir / "tfidf_best_config.json").write_text(
+        json.dumps(best, indent=2), encoding="utf-8"
+    )
+
+    print()
+    print(summary.to_string(index=False))
+    print()
+    print("best config:", json.dumps(best, indent=2))
+
+    write_oof(df, best, args.out_dir)
+    print("wrote:", args.out_dir / "tfidf_oof_predictions.csv")
+
+    if not args.predict_test:
+        print()
+        print(
+            "Test set was NOT touched"
+            "Re-run with --predict-test to evaluate once"
+        )
+        return
+
+    report = evaluate_test(df, best, args.out_dir)
+    print()
+    print("test report:")
+    print(json.dumps(report, indent=2))
+
+if __name__ == "__main__":
+    main()
