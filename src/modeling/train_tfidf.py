@@ -229,3 +229,31 @@ def save_top_features(pipeline: Pipeline, out_dir: Path, top_n: int = 20) -> Non
             )
 
     pd.DataFrame(rows).to_csv(out_dir / "tfidf_top_features.csv", index=False)
+
+def evaluate_test(df: pd.DataFrame, config: dict, out_dir: Path) -> dict:
+    train, test = get_train_test(df)
+    pipeline, predictions, fit_seconds = fit_predict(train, test, config)
+
+    metrics = compute_metrics(test["sentiment_label"], predictions)
+    ci = bootstrap_macro_f1(test["sentiment_label"], predictions)
+
+    save_predictions(
+        pd.DataFrame(
+            {
+                "id": test["id"].to_numpy(),
+                "y_true": test["sentiment_label"].to_numpy(),
+                "prediction": predictions
+            }
+        ),
+        out_dir / "preds_tfidf.csv"
+    )
+    save_top_features(pipeline, out_dir)
+
+    report = {
+        "config": config,
+        "fit_seconds": fit_seconds,
+        "metrics": metrics,
+        "bootstrap_macro_f1": ci
+    }
+    (out_dir / "tfidf_test_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    return report
