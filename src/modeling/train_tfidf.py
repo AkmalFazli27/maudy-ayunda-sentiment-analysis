@@ -208,3 +208,24 @@ def write_oof(df: pd.DataFrame, config: dict, out_dir: Path) -> pd.DataFrame:
         out_dir / "tfidf_oof_predictions.csv"
     )
     return oof
+
+def save_top_features(pipeline: Pipeline, out_dir: Path, top_n: int = 20) -> None:
+    # export the strongest coefficients per class
+    feature_names = pipeline.named_steps["features"].get_feature_names_out()
+    classifier = pipeline.named_steps["classifier"]
+    coefficients = classifier.coef_
+
+    rows: list[dict] = []
+    for row_index, label in enumerate(classifier.classes_):
+        order = np.argsort(coefficients[row_index])[::-1][:top_n]
+        for rank, feature_index in enumerate(order, start=1):
+            rows.append(
+                {
+                    "label": label,
+                    "rank": rank,
+                    "feature": feature_names[feature_index],
+                    "weight": float(coefficients[row_index][feature_index])
+                }
+            )
+
+    pd.DataFrame(rows).to_csv(out_dir / "tfidf_top_features.csv", index=False)
