@@ -1,3 +1,9 @@
+"""TF-IDF baseline for Maudy Ayunda sentiment classification.
+
+Usage:
+    uv run python src/modeling/train_tfidf.py
+    uv run python src/modeling/train_tfidf.py --predict-test
+"""
 from __future__ import annotations
 
 import argparse
@@ -310,7 +316,7 @@ def main() -> None:
     if not args.predict_test:
         print()
         print(
-            "Test set was NOT touched"
+            "Test set was NOT touched "
             "Re-run with --predict-test to evaluate once"
         )
         return
