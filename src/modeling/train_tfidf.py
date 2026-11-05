@@ -257,3 +257,18 @@ def evaluate_test(df: pd.DataFrame, config: dict, out_dir: Path) -> dict:
     }
     (out_dir / "tfidf_test_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     return report
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--predict-test",
+        action="store_true",
+        help="Retrain on all train rows and evaluate the hold-out test once"
+    )
+    parser.add_argument(
+        "--out-dir",
+        type=Path,
+        default=DEFAULT_OUT_DIR,
+        help="Directory for reports and predictions"
+    )
+    return parser.parse_args()
