@@ -39,3 +39,17 @@ from modeling.common import (
 )
 
 DEFAULT_MODEL = "indolem/indobertweet-base-uncased"
+
+def default_project_root() -> Path:
+    if (KAGGLE_INPUT_ROOT / "data" / "processed" / "modeling.csv").is_file():
+        return KAGGLE_INPUT_ROOT
+    return SCRIPT_PROJECT_ROOT
+
+def default_out_dir() -> Path:
+    if KAGGLE_OUTPUT_ROOT.is_dir():
+        return KAGGLE_OUTPUT_ROOT
+    return default_project_root() / "data" / "reports"
+
+def configure_paths(project_root: Path) -> None:
+    common.MODELING_PATH = project_root / "data" / "processed" / "modeling.csv"
+    common.SPLITS_PATH = project_root / "data" / "processed" / "splits.csv"
