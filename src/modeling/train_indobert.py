@@ -53,3 +53,11 @@ def default_out_dir() -> Path:
 def configure_paths(project_root: Path) -> None:
     common.MODELING_PATH = project_root / "data" / "processed" / "modeling.csv"
     common.SPLITS_PATH = project_root / "data" / "processed" / "splits.csv"
+
+def set_seed(seed: int) -> None:
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
