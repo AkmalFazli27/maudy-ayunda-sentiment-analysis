@@ -71,3 +71,17 @@ def class_weight_tensor(frame: pd.DataFrame, device: torch.device) -> torch.Tens
     weights = fold_class_weight(frame)
     values = [weights[label] for label in LABELS]
     return torch.tensor(values, dtype=torch.float, device=device)
+
+class TweetDataset(Dataset):
+    def __init__(self, encodings: list[list[int]], labels: list[int]):
+        self.encodings = encodings
+        self.labels = labels
+
+    def __len__(self) -> int:
+        return len(self.labels)
+
+    def __getitem__(self, index) -> dict:
+        return {
+            "input_ids": self.encodings[index],
+            "label": int(self.labels[index])
+        }
