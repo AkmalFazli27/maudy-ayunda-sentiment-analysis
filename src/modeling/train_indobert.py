@@ -66,3 +66,8 @@ def fold_class_weight(frame: pd.DataFrame) -> dict[str, float]:
     encoded = frame["sentiment_label"].map(LABEL_TO_ID).to_numpy()
     weights = class_weights(encoded)
     return {ID_TO_LABEL[index]: value for index, value in weights.items()}
+
+def class_weight_tensor(frame: pd.DataFrame, device: torch.device) -> torch.Tensor:
+    weights = fold_class_weight(frame)
+    values = [weights[label] for label in LABELS]
+    return torch.tensor(values, dtype=torch.float, device=device)
