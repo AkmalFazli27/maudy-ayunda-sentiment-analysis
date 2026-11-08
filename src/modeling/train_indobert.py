@@ -85,3 +85,23 @@ class TweetDataset(Dataset):
             "input_ids": self.encodings[index],
             "label": int(self.labels[index])
         }
+
+def make_collate(pad_token_id: int):
+    def collate(batch: list[dict]) -> dict:
+        max_len = max(len(item["input_ids"]) for item in batch)
+        input_ids = torch.full((len(batch), max_len), pad_token_id, dtype=torch.long)
+        attention_mask = torch.zeros((len(batch), max_len), dtype=torch.long)
+        labels = torch.tensor([item["label"] for item in batch], dtype=torch.long)
+
+        for row, item in enumerate(batch):
+            length = len(item["input_ids"])
+            input_ids[row, :length] = torch.tensor(item["input_ids"], dtype=torch.long)
+            attention_mask[row, :length] = 1
+
+        return {
+            "input_ids": input_ids,
+            "attention_mask": attention_mask,
+            "labels": labels
+        }
+
+    return collate
