@@ -110,3 +110,13 @@ def frame_to_lists(frame: pd.DataFrame, encoding_by_id: dict[str, list[int]]) ->
     encodings = [encoding_by_id[str(text_id)] for text_id in frame["id"]]
     labels = [LABEL_TO_ID[label] for label in frame["sentiment_label"]]
     return encodings, labels
+
+def build_model(model_name: str, device: torch.device):
+    model = AutoModelForSequenceClassification.from_pretrained(
+        model_name,
+        num_labels=len(LABELS),
+        id2label={index: label for index, label in enumerate(LABELS)},
+        label2id=LABEL_TO_ID,
+        ignore_mismatched_sizes=True
+    )
+    return model.to(device)
