@@ -61,3 +61,8 @@ def set_seed(seed: int) -> None:
     torch.cuda.manual_seed_all(seed)
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
+
+def fold_class_weight(frame: pd.DataFrame) -> dict[str, float]:
+    encoded = frame["sentiment_label"].map(LABEL_TO_ID).to_numpy()
+    weights = class_weights(encoded)
+    return {ID_TO_LABEL[index]: value for index, value in weights.items()}
