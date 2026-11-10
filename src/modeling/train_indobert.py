@@ -120,3 +120,36 @@ def build_model(model_name: str, device: torch.device):
         ignore_mismatched_sizes=True
     )
     return model.to(device)
+
+def train_epoch(
+    model, loader, optimizer, scheduler,
+    criterion, device, scaler, use_fp16: bool
+) -> float:
+    model.train()
+    total_loss = 0.0
+
+    for batch in loader:
+        input_ids = batch["input_ids"].to(device)
+        attention_mask = batch["attention_mask"].to(device)
+        labels = batch["labels"].to(device)
+
+        optimizer.zero_grad()
+        with torch.amp.autocast(device_type="cuda", dtype=torch.float16, enabled=use_fp16):
+            logits = model(input_ids=input_ids, attention_mask=attention_mask).logits
+            loss = criterion(logits.float(), labels)
+
+        if use_fp16:
+            scaler.scale(loss).backward()
+            scaler.unscale_(optimizer)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            scaler.step(optimizer)
+            scaler.update()
+        else:
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            optimizer.step()
+
+        scheduler.step()
+        total_loss += loss.item()
+
+    return total_loss / max(1, len(loader))
