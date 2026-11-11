@@ -153,3 +153,16 @@ def train_epoch(
         total_loss += loss.item()
 
     return total_loss / max(1, len(loader))
+
+def predict(model, loader, device) -> list[str]:
+    model.eval()
+    predictions: list[int] = []
+
+    with torch.no_grad():
+        for batch in loader:
+            input_ids = batch["input_ids"].to(device)
+            attention_mask = batch["attention_mask"].to(device)
+            logits = model(input_ids=input_ids, attention_mask=attention_mask).logits
+            predictions.extend(logits.argmax(dim=-1).cpu().tolist())
+
+    return [ID_TO_LABEL[index] for index in predictions]
