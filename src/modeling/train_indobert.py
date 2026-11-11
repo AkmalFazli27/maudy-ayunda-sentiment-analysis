@@ -204,7 +204,7 @@ def run_fold(train_frame: pd.DataFrame,
         return max(0.0, (total_steps - step) / max(1, total_steps - warmup_steps))
 
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
-    scaler = torch.amp.GradScaler(device="cuda", enaled=use_fp16)
+    scaler = torch.amp.GradScaler(device="cuda", enabled=use_fp16)
 
     best_f1 = -1.0
     best_epoch = 0
