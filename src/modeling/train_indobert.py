@@ -166,3 +166,91 @@ def predict(model, loader, device) -> list[str]:
             predictions.extend(logits.argmax(dim=-1).cpu().tolist())
 
     return [ID_TO_LABEL[index] for index in predictions]
+
+def run_fold(train_frame: pd.DataFrame,
+    valid_frame: pd.DataFrame, encoding_by_id: dict[str, list[int]],
+    config: dict, device: torch.device, use_fp16: bool,
+    seed: int, fold: int
+) -> tuple[dict, list[str], int, list[dict], float]:
+    set_seed(seed)
+
+    train_encodings, train_labels = frame_to_lists(train_frame, encoding_by_id)
+    valid_encodings, valid_labels = frame_to_lists(valid_frame, encoding_by_id)
+
+    collate = make_collate(config["pad_token_id"])
+    train_loader = DataLoader(
+        TweetDataset(train_encodings, train_labels),
+        batch_size=config["batch_size"],
+        shuffle=True,
+        collate_fn=collate
+    )
+    valid_loader = DataLoader(
+        TweetDataset(valid_encodings, valid_labels),
+        batch_size=config["batch_size"],
+        shuffle=True,
+        collate_fn=collate
+    )
+
+    model = build_model(config["model_name"], device)
+    criterion = torch.nn.CrossEntropyLoss(weight=class_weight_tensor(train_frame, device))
+    optimizer = torch.optim.AdamW(model.parameters(), lr=config["lr"], weight_decay=0.01)
+
+    total_steps = max(1, len(train_loader) * config["epochs"])
+    warmup_steps = max(1, int(total_steps) * 0.1)
+
+    def lr_lambda(step: int) -> float:
+        if step < warmup_steps:
+            return (step + 1) / warmup_steps
+        return max(0.0, (total_steps - step) / max(1, total_steps - warmup_steps))
+
+    scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
+    scaler = torch.amp.GradScaler(device="cuda", enaled=use_fp16)
+
+    best_f1 = -1.0
+    best_epoch = 0
+    best_predictions: list[str] = []
+    best_metrics: dict = {}
+    patience_counter = 0
+    log_rows: list[dict] = []
+
+    started = time.perf_counter()
+    for epoch in range(1, config["epochs"] + 1):
+        train_loss = train_epoch(
+            model, train_loader, optimizer, scheduler, criterion,
+            device, scaler, use_fp16
+        )
+        val_predictions = predict(model, valid_loader, device)
+        val_metrics = compute_metrics(valid_frame["sentiment_label"], val_predictions)
+
+        log_rows.append(
+            {
+                "seed": seed,
+                "fold": fold,
+                "epoch": epoch,
+                "train_loss": train_loss,
+                "val_macro_f1": val_metrics["macro_f1"]
+            }
+        )
+        print(
+            f"  seed={seed} fold={fold} epoch={epoch}/{config['epochs']} "
+            f"loss={train_loss:.4f} val_macro_f1={val_metrics['macro_f1']:.4f}"
+        )
+
+        if val_metrics["macro_f1"] > best_f1:
+            best_f1 = val_metrics["macro_f1"]
+            best_epoch = epoch
+            best_predictions = val_predictions
+            best_metrics = val_metrics
+            patience_counter = 0
+        else:
+            patience_counter += 1
+            if patience_counter >= config["patience"]:
+                print(f"  early stop at epoch {epoch}")
+                break
+
+    elapsed = time.perf_counter() - started
+    del model
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
+
+    return best_metrics, best_predictions, best_epoch, log_rows, elapsed
