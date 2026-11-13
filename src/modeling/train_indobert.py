@@ -317,3 +317,30 @@ def run_cv(
         else pd.DataFrame()
     )
     return pd.DataFrame(rows), pd.DataFrame(log_rows), oof
+
+def build_summary(results: pd.DataFrame) -> pd.DataFrame:
+    rows: list[dict] = []
+
+    for (model_name, lr, max_len, batch_size), group in results.groupby(
+        ["model_name", "lr", "max_len", "batch_size"], sort=False
+    ):
+        stats = summarize_folds(group.to_dict("records"))
+        rows.append(
+            {
+                "model_name": model_name,
+                "lr": float(lr),
+                "max_len": int(max_len),
+                "batch_size": int(batch_size),
+                "macro_f1_mean": stats["mean"],
+                "macro_f1_std": stats["std"],
+                "macro_f1_min": stats["min"],
+                "macro_f1_max": stats["max"],
+                "n_runs": stats["n_folds"]
+            }
+        )
+
+    return (
+        pd.DataFrame(rows).sort_values(
+            ["macro_f1_mean", "macro_f1_std"], ascending=[False, True]
+        ).reset_index(drop=True)
+    )
