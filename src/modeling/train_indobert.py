@@ -431,3 +431,24 @@ def evaluate_test(
         json.dumps(report, indent=2), encoding="utf-8"
     )
     return report
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--project-root", type=Path, default=default_project_root()
+    )
+    parser.add_argument("--out-dir", type=Path, default=default_out_dir())
+    parser.add_argument("--model-name", default=DEFAULT_MODEL)
+    parser.add_argument("--max-len", type=int, default=256)
+    parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument("--lr", type=float, default=2e-5)
+    parser.add_argument("--epochs", type=int, default=4)
+    parser.add_argument("--patience", type=int, default=2)
+    parser.add_argument("--seeds", type=int, nargs="+", default=[42])
+    parser.add_argument(
+        "--folds", type=int, nargs="+", default=sorted(EXPECTED_FOLDS)
+    )
+    parser.add_argument("--predict-test", action="store_true")
+    parser.add_argument("--smoke", action="store_true")
+    return parser.parse_args()
+
