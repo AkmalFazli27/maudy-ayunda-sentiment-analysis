@@ -344,3 +344,56 @@ def build_summary(results: pd.DataFrame) -> pd.DataFrame:
             ["macro_f1_mean", "macro_f1_std"], ascending=[False, True]
         ).reset_index(drop=True)
     )
+
+def fit_full_and_predict(
+        df: pd.DataFrame, encoding_by_id: dict[str, list[int]], config: dict,
+        final_epochs: int, device: torch.device, use_fp16: bool, seed: int
+) -> list[str]:
+    train, test = get_train_test(df)
+    set_seed(seed)
+    train_encodings, train_labels = frame_to_lists(train, encoding_by_id)
+    test_encodings, _ = frame_to_lists(test, encoding_by_id)
+
+    collate = make_collate(config["pad_token_id"])
+    train_loader = DataLoader(
+        TweetDataset(train_encodings, train_labels),
+        batch_size=config["batch_size"],
+        shuffle=True,
+        collate_fn=collate
+    )
+    test_loader = DataLoader(
+        TweetDataset(test_encodings, [0] * len(test_encodings)),
+        batch_size=config["batch_size"],
+        shuffle=True,
+        collate_fn=collate
+    )
+
+    model = build_model(config["model_name"], device)
+    criterion = torch.nn.CrossEntropyLoss(weight=class_weight_tensor(train, device))
+    optimizer = torch.optim.AdamW(
+        model.parameters(), lr=config["lr"], weight_decay=0.01
+    )
+
+    total_steps = max(1, len(train_loader) * final_epochs)
+    warmup_steps = max(1, int(total_steps * 0.1))
+
+    def lr_lambda(step: int) -> float:
+        if step < warmup_steps:
+            return (step + 1) / warmup_steps
+        return max(0.0, (total_steps - step) / max(1, total_steps - warmup_steps))
+
+    scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
+    scaler = torch.amp.GradScaler(device="cuda", enabled=use_fp16)
+
+    for epoch in range(1, final_epochs + 1):
+        loss = train_epoch(
+            model, train_loader, optimizer, scheduler,
+            criterion, device, scaler, use_fp16
+        )
+        print(f"  final epoch={epoch}/{final_epochs} loss={loss:.4f}")
+
+    predictions = predict(model, test_loader, device)
+    del model
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
+    return predictions
