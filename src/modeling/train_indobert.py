@@ -452,3 +452,113 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--smoke", action="store_true")
     return parser.parse_args()
 
+def main() -> None:
+    args = parse_args()
+
+    if args.smoke:
+        args.folds = [0]
+        args.epochs = 1
+        args.patience = 1
+        args.seeds = [args.seeds[0]]
+        args.predict_test = False
+
+    if args.predict_test and set(args.folds) != EXPECTED_FOLDS:
+        raise ValueError("--predict-test requires all 5 folds")
+
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    configure_paths(args.project_root)
+
+    device = torch.device("cude" if torch.cuda.is_available() else "cpu")
+    gpu_name = torch.cuda.get_device_name(0) if device.type == "cuda" else ""
+    use_fp16 = device.type == "cuda" and "P100" not in gpu_name
+    print(f"device={device} gpu={gpu_name} or '-' fp16={use_fp16}")
+
+    df = load_dataset()
+    print(
+        f"rows={len(df)} train={int((df['split'] == 'train').sum())} "
+        f"test={int((df['split'] == 'test').sum())}"
+    )
+
+    tokenizer = AutoTokenizer.from_pretrained(args.model_name)
+    if tokenizer.pad_token_id is None:
+        tokenizer.pad_token = tokenizer.eos_token
+
+    tokenized = tokenizer(
+        df["token_clean"].tolist(),
+        add_special_tokens=True,
+        truncation=True,
+        max_length=args.max_len,
+        padding=False
+    )["input_ids"]
+    encoding_by_id = dict(zip(df["id"].tolist(), tokenized))
+
+    config = {
+        "model_name": args.model_name,
+        "max_len": args.max_len,
+        "batch_size": args.batch_size,
+        "lr": args.lr,
+        "epochs": args.epochs,
+        "patience": args.patience,
+        "seeds": args.seeds,
+        "pad_token_id": tokenizer.pad_token_id
+    }
+
+    results, train_log, oof = run_cv(
+        df, encoding_by_id, config, device, use_fp16, args.folds
+    )
+    results.to_csv(args.out_dir / "indobert_cv_results.csv", index=False)
+    train_log.to_csv(args.out_dir / "indobert_train_log.csv", index=False)
+
+    summary = build_summary(results)
+    summary.to_csv(args.out_dir / "indobert_cv_summary.csv", index=False)
+
+    (args.out_dir / "indobert_config.json").write_text(
+        json.dumps(
+            {
+                **config,
+                "folds": args.folds,
+                "device": str(device),
+                "gpu": gpu_name,
+                "fp16": use_fp16
+            },
+            indent=2,
+        ),
+        encoding="utf-8"
+    )
+
+    print()
+    print(summary.to_string(index=False))
+
+    if set(args.folds) == EXPECTED_FOLDS:
+        oof = oof.sort_values("id", kind="mergesort").reset_index(drop=True)
+        save_predictions(
+            oof[["id", "y_true", "prediction"]],
+            args.out_dir / "indobert_oof_predictions.csv",
+        )
+        print("wrote:", args.out_dir / "indobert_oof_predictions.csv")
+    else:
+        print("OOF skipped: not all folds were run")
+
+    if not args.predict_test:
+        print()
+        print(
+            "Test set was NOT touched. "
+            "Re-run with --predict-test to evaluate once."
+        )
+        return
+
+    final_epochs = int(round(float(np.median(results["best_epoch"]))))
+    final_epochs = max(1, min(final_epochs, args.epochs))
+    print()
+    print(f"final fit on all train rows for {final_epochs} epoch(s)")
+
+    report = evaluate_test(
+        df, encoding_by_id, config, final_epochs,
+        args.out_dir, device, use_fp16,
+    )
+    print()
+    print("test report:")
+    print(json.dumps(report, indent=2))
+
+if __name__ == "__main__":
+    main()
