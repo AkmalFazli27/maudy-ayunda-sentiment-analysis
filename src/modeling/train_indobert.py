@@ -468,7 +468,7 @@ def main() -> None:
     args.out_dir.mkdir(parents=True, exist_ok=True)
     configure_paths(args.project_root)
 
-    device = torch.device("cude" if torch.cuda.is_available() else "cpu")
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     gpu_name = torch.cuda.get_device_name(0) if device.type == "cuda" else ""
     use_fp16 = device.type == "cuda" and "P100" not in gpu_name
     print(f"device={device} gpu={gpu_name} or '-' fp16={use_fp16}")
