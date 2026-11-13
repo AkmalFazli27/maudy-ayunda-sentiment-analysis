@@ -397,3 +397,37 @@ def fit_full_and_predict(
     if device.type == "cuda":
         torch.cuda.empty_cache()
     return predictions
+
+def evaluate_test(
+        df: pd.DataFrame, encoding_by_id: dict[str, list[int]], config: dict, 
+        final_epochs: int, out_dir: Path, device: torch.device, use_fp16: bool
+) -> dict:
+    train, test = get_train_test(df)
+    predictions = fit_full_and_predict(
+        df, encoding_by_id, config, final_epochs, device,
+        use_fp16, seed=config["seeds"][0]
+    )
+
+    metrics = compute_metrics(test["sentiment_label"], predictions)
+    ci = bootstrap_macro_f1(test["sentiment_label"], predictions)
+
+    save_predictions(
+        pd.DataFrame(
+            {
+                "id": test["id"].to_numpy(),
+                "y_true": test["sentiment_label"].to_numpy(),
+                "prediction": predictions
+            }
+        ), out_dir / "preds_indobert.csv"
+    )
+
+    report = {
+        "config": config,
+        "final_epochs": final_epochs,
+        "metrics": metrics,
+        "bootstrap_macro_f1": ci,
+    }
+    (out_dir / "indobert_test_report.json").write_text(
+        json.dumps(report, indent=2), encoding="utf-8"
+    )
+    return report
