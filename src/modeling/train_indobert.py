@@ -187,7 +187,7 @@ def run_fold(train_frame: pd.DataFrame,
     valid_loader = DataLoader(
         TweetDataset(valid_encodings, valid_labels),
         batch_size=config["batch_size"],
-        shuffle=True,
+        shuffle=False,
         collate_fn=collate
     )
 
@@ -364,7 +364,7 @@ def fit_full_and_predict(
     test_loader = DataLoader(
         TweetDataset(test_encodings, [0] * len(test_encodings)),
         batch_size=config["batch_size"],
-        shuffle=True,
+        shuffle=False,
         collate_fn=collate
     )
 
@@ -484,7 +484,7 @@ def main() -> None:
         tokenizer.pad_token = tokenizer.eos_token
 
     tokenized = tokenizer(
-        df["token_clean"].tolist(),
+        df["text_clean"].tolist(),
         add_special_tokens=True,
         truncation=True,
         max_length=args.max_len,
