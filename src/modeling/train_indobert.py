@@ -254,3 +254,66 @@ def run_fold(train_frame: pd.DataFrame,
         torch.cuda.empty_cache()
 
     return best_metrics, best_predictions, best_epoch, log_rows, elapsed
+
+def run_cv(
+    df: pd.DataFrame,
+    encoding_by_id: dict[str, list[int]],
+    config: dict,
+    device: torch.device,
+    use_fp16: bool,
+    folds: list[int]
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    train, _ = get_train_test(df)
+    rows: list[dict] = []
+    log_rows: list[dict] = []
+    oof_frames: list[pd.DataFrame] = []
+    first_seed = config["seeds"][0]
+
+    for seed in config["seeds"]:
+        for fold in folds:
+            print(f"[seed {seed} | fold {fold}]")
+            train_part, valid_part = get_fold(train, fold)
+            metrics, predictions, best_epoch, fold_log, elapsed = run_fold(
+                train_part, valid_part, encoding_by_id, config,
+                device, use_fp16, seed, fold
+            )
+
+            rows.append(
+                {
+                    "model_name": config["model_name"],
+                    "lr": config["lr"],
+                    "max_len": config["max_len"],
+                    "batch_size": config["batch_size"],
+                    "epochs": config["epochs"],
+                    "seed": seed,
+                    "fold": fold,
+                    "best_epoch": best_epoch,
+                    "fit_seconds": elapsed,
+                    **metrics
+                }
+            )
+            log_rows.extend(fold_log)
+
+            if seed == first_seed:
+                oof_frames.append(
+                    pd.DataFrame(
+                        {
+                            "id": valid_part["id"].to_numpy(),
+                            "fold": fold,
+                            "y_true": valid_part["sentiment_label"].to_numpy(),
+                            "prediction": predictions
+                        }
+                    )
+                )
+
+            print(
+                f"  best epoch={best_epoch} "
+                f"macro_f1={metrics['macro_f1']:.4f} ({elapsed:.1f}s)"
+            )
+
+    oof = (
+        pd.concat(oof_frames, ignore_index=True)
+        if oof_frames
+        else pd.DataFrame()
+    )
+    return pd.DataFrame(rows), pd.DataFrame(log_rows), oof
