@@ -1,0 +1,2 @@
+seed,fold,epoch,train_loss,val_macro_f1
+42,0,1,1.042159192783888,0.5903096735443754

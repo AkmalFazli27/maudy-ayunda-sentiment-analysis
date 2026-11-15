@@ -1,0 +1,2 @@
+model_name,lr,max_len,batch_size,macro_f1_mean,macro_f1_std,macro_f1_min,macro_f1_max,n_runs
+indolem/indobertweet-base-uncased,5e-05,256,16,0.6733839995120732,0.0431481476037677,0.6241096518896599,0.7494293146467058,15

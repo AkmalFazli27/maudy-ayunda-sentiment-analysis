@@ -1,0 +1,39 @@
+{
+  "config": {
+    "model_name": "indolem/indobertweet-base-uncased",
+    "max_len": 256,
+    "batch_size": 16,
+    "lr": 5e-05,
+    "epochs": 4,
+    "patience": 2,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "pad_token_id": 0
+  },
+  "final_epochs": 3,
+  "metrics": {
+    "n": 213,
+    "macro_f1": 0.6115803392361177,
+    "precision_negative": 0.9074074074074074,
+    "recall_negative": 0.8802395209580839,
+    "f1_negative": 0.8936170212765957,
+    "support_negative": 167,
+    "precision_netral": 0.6896551724137931,
+    "recall_netral": 0.6666666666666666,
+    "f1_netral": 0.6779661016949152,
+    "support_netral": 30,
+    "precision_positive": 0.22727272727272727,
+    "recall_positive": 0.3125,
+    "f1_positive": 0.2631578947368421,
+    "support_positive": 16
+  },
+  "bootstrap_macro_f1": {
+    "mean": 0.6081381758012515,
+    "lo": 0.5243676017848801,
+    "hi": 0.6957462321308644,
+    "n_boot": 1000
+  }
+}

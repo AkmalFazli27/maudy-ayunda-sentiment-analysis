@@ -1,0 +1,24 @@
+{
+  "model_name": "indolem/indobertweet-base-uncased",
+  "max_len": 256,
+  "batch_size": 16,
+  "lr": 2e-05,
+  "epochs": 4,
+  "patience": 2,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "pad_token_id": 0,
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "fp16": true
+}
