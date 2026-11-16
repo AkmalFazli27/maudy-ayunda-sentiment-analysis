@@ -49,3 +49,14 @@ def share(series: pd.Series) -> dict[str, float]:
 def counts(series: pd.Series) -> dict[str, int]:
     tallies = series.value_counts()
     return {label: int(tallies.get(label, 0)) for label in LABELS}
+
+def neg_rate(frame: pd.DataFrame) -> float:
+    if frame.empty:
+        return 0.0
+    return jnum((frame["sentiment_label"] == "negative").mean() * 100)
+
+def write_json(name: str, payload: dict) -> None:
+    path = OUT / f"{name}.json"
+    text = json.dumps(payload, ensure_ascii=False, indent=1, allow_nan=False)
+    path.write_text(text, encoding="utf-8")
+    print(f"{path.name:<18} {len(text):>8,} chars")
