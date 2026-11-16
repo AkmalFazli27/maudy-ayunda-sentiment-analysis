@@ -11,12 +11,21 @@ OUT = ROOT / "dashboard" / "data"
 LABELS = ["negative", "netral", "positive"]
 
 QUERY_GROUPS = {
-    "privilege":          ["privilege", "elit", "napak_tanah"],
-    "tone_deaf":          ["tone_deaf"],
-    "no_name_issue":      ["no_name_issue"],
-    "berita_buruk":       ["berita_buruk"],
-    "mindfulness":        ["mindfulness_13"],
-    "minta_maaf":         ["minta_maaf", "minta_maaf_ext"],
+    "privilege": ["privilege", "elit", "napak_tanah"],
+    "tone_deaf": ["tone_deaf"],
+    "no_name_issue": ["no_name_issue"],
+    "berita_buruk": ["berita_buruk"],
+    "mindfulness": ["mindfulness_13"],
+    "minta_maaf": ["minta_maaf", "minta_maaf_ext"]
+}
+
+KEYWORDS = {
+    "tone deaf": r"tone\s*deaf",
+    "minta maaf": r"maaf",
+    "napak tanah": r"napak\s*tanah",
+    "privilege": r"privilege|privilese|hak istimewa",
+    "mindfulness": r"mindfulness",
+    "elit": r"\belit",
 }
 
 def jnum(value) -> float:
