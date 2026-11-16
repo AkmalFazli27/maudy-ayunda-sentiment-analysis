@@ -4,3 +4,7 @@ __pycache__/
 .env
 .vscode
 tests/
+
+# export model IndoBERT (442MB)
+data/results/demo_model/
+*.safetensors
