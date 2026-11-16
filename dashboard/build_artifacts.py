@@ -1,6 +1,7 @@
 from __future__ import annotations
 import json, re, sys
 import pandas as pd
+import math
 from pathlib import Path
 from modeling.common import load_dataset, get_train_test
 
@@ -36,6 +37,15 @@ METHOD_NOTES = [
 ]
 
 def jnum(value) -> float:
-    # numpy to float python
-    return float(round(float(value), 1))
+    # percentage value, rounded, never nan
+    x = float(value)
+    return 0.0 if math.isnan(x) else round(x, 1)
 
+def share(series: pd.Series) -> dict[str, float]:
+    # share per label in percent, always all three keys
+    fractions = series.value_counts(normalize=True) * 100
+    return {label: jnum(fractions.get(label, 0.0)) for label in LABELS}
+
+def counts(series: pd.Series) -> dict[str, int]:
+    tallies = series.value_counts()
+    return {label: int(tallies.get(label, 0)) for label in LABELS}
