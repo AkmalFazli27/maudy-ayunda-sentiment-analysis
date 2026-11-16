@@ -28,6 +28,14 @@ KEYWORDS = {
     "elit": r"\belit",
 }
 
+METHOD_NOTES = [
+    "1,069 tweets were collected through 23 keyword queries aimed at controversy vocabulary.",
+    "Class proportions reflect that sampling design and cannot be read as public opinion.",
+    "299 rows (28%) are flagged needs_review; the overview can be filtered to exclude them.",
+    "This corpus captures the argument, not the audience: median likes are 0 in every class.",
+]
+
 def jnum(value) -> float:
     # numpy to float python
     return float(round(float(value), 1))
+
