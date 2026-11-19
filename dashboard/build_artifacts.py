@@ -60,3 +60,16 @@ def write_json(name: str, payload: dict) -> None:
     text = json.dumps(payload, ensure_ascii=False, indent=1, allow_nan=False)
     path.write_text(text, encoding="utf-8")
     print(f"{path.name:<18} {len(text):>8,} chars")
+
+def date_span() -> str:
+    lab = pd.read_csv(
+        ROOT / "data" / "interim" / "final_labeled.csv",
+        dtype={"id": "string"},
+        usecols=["id", "createdAt"],
+    )
+    ts = pd.to_datetime(lab["createdAt"], format="%a %b %d %H:%M:%S %z %Y", utc=True)
+    dates = ts.dt.tz_convert("Asia/Jakarta").dt.date
+    lo, hi = dates.min(), dates.max()
+    if (lo.year, lo.month) == (hi.year, hi.month):
+        return f"{lo:%d}\u2013{hi:%d %b %Y}"
+    return f"{lo:%d %b %Y} \u2013 {hi:%d %b %Y}"
