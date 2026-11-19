@@ -73,3 +73,48 @@ def date_span() -> str:
     if (lo.year, lo.month) == (hi.year, hi.month):
         return f"{lo:%d}\u2013{hi:%d %b %Y}"
     return f"{lo:%d %b %Y} \u2013 {hi:%d %b %Y}"
+
+def build_overview(df: pd.DataFrame, manifest: pd.DataFrame, span: str) -> dict:
+    composition = []
+    for name, batches in QUERY_GROUPS.items():
+        group = df[df["source_batch"].isin(batches)]
+        confident = group[~group["needs_review"]]
+        total = share(group["sentiment_label"])
+        sure = share(confident["sentiment_label"])
+        composition.append({
+            "group": name,
+            "n": int(len(group)),
+            "neg": total["negative"],
+            "net": total["netral"],
+            "pos": total["positive"],
+            "neg_confident": sure["negative"],
+            "net_confident": sure["netral"],
+            "pos_confident": sure["positive"],
+            "n_confident": int(len(confident))
+        })
+
+    kpis = {
+        "tweets": int(len(df)),
+        "queries": int(len(manifest)),
+        "pct_negative": neg_rate(df),
+        "needs_review": int(df["needs_review"].sum()),
+        "date_range": span
+    }
+
+    sampling = [
+        {
+            "batch": row.batch,
+            "query": row.query,
+            "max_items": int(row.max_items),
+            "actual_items": int(row.actual_items),
+            "capped": int(row.actual_items) >= int(row.max_items)
+        }
+        for row in manifest.itertuples()
+    ]
+
+    return {
+        "kpis": kpis,
+        "composition": composition,
+        "sampling": sampling,
+        "method_notes": METHOD_NOTES
+    }
