@@ -4,6 +4,7 @@ import pandas as pd
 import math
 from pathlib import Path
 from modeling.common import load_dataset, get_train_test
+from sklearn.metrics import confusion_matrix
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -165,4 +166,49 @@ def build_topics(manifest: pd.DataFrame) -> dict:
             {"batch": row.batch, "query": row.query, "items": int(row.actual_items)}
             for row in manifest.itertuples()
         ]
+    }
+
+def build_evaluation() -> dict:
+    cv = pd.read_csv(ROOT / "data" / "results" / "final" / "indobert_cv_results.csv")
+    test = json.loads(
+        (ROOT / "data" / "results" / "final" / "indobert_test_report.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    comparison = json.loads(
+        (ROOT / "data" / "results" / "eval" / "comparison_report.json").read_text(
+            encoding="utf-8"
+        )
+    )
+
+    def confusion(path: Path) -> list[list[int]]:
+        preds = pd.read_csv(path)
+        matrix = confusion_matrix(preds["y_true"], preds["prediction"], labels=LABELS)
+        return [[int(v) for v in row] for row in matrix]
+
+    return {
+        "cv": {
+            "runs": [
+                {
+                    "seed": int(row.seed),
+                    "fold": int(row.fold),
+                    "macro_f1": round(float(row.macro_f1), 4),
+                    "best_epoch": int(row.best_epoch)
+                }
+                for row in cv.itertuples()
+            ],
+            "mean": round(float(cv["macro_f1"].mean()), 4),
+            "std": round(float(cv["macro_f1"].std()), 4),
+            "min": round(float(cv["macro_f1"].min()), 4),
+            "max": round(float(cv["macro_f1"].max()), 4),
+            "n_runs": int(len(cv))
+        },
+        "confusion": {
+            "tfidf": confusion(ROOT / "data" / "reports" / "preds_tfidf.csv"),
+            "indobert": confusion(
+                ROOT / "data" / "results" / "final" / "preds_indobert.csv"
+            ),
+        },
+        "test": test,
+        "comparison": comparison
     }
