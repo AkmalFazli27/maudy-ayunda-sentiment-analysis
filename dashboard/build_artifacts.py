@@ -143,3 +143,26 @@ def build_sentiment(df: pd.DataFrame) -> dict:
         })
 
     return {"matrix": matrix, "keyword_contrast": contrast}
+
+def build_topics(manifest: pd.DataFrame) -> dict:
+    feats = pd.read_csv(ROOT / "data" / "reports" / "tfidf_top_features.csv")
+    parts = feats["feature"].str.split("__", n=1, expand=True)
+    feats = feats.assign(kind=parts[0], term=parts[1])
+    top = feats[feats["rank"] <= 12]
+
+    return {
+        "features": [
+            {
+                "label": row.label,
+                "rank": int(row.rank),
+                "term": row.term,
+                "kind": row.kind,
+                "weight": round(float(row.weight), 4)
+            }
+            for row in top.itertuples()
+        ],
+        "queries": [
+            {"batch": row.batch, "query": row.query, "items": int(row.actual_items)}
+            for row in manifest.itertuples()
+        ]
+    }
