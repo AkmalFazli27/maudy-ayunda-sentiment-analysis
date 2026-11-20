@@ -118,3 +118,28 @@ def build_overview(df: pd.DataFrame, manifest: pd.DataFrame, span: str) -> dict:
         "sampling": sampling,
         "method_notes": METHOD_NOTES
     }
+
+def build_sentiment(df: pd.DataFrame) -> dict:
+    matrix = []
+    for name, batches in QUERY_GROUPS.items():
+        group = df[df["source_batch"].isin(batches)]
+        matrix.append({
+            "group": name,
+            "n": int(len(group)),
+            "counts": counts(group["sentiment_label"]),
+            "share": share(group["sentiment_label"]),
+            "pct_needs_review": jnum(group["needs_review"].mean() * 100)
+        })
+
+    contrast = []
+    for term, pattern in KEYWORDS.items():
+        hit = df["text_clean"].str.contains(pattern, regex=True, na=False)
+        contrast.append({
+            "term": term,
+            "with_n": int(hit.sum()),
+            "with_neg": neg_rate(df[hit]),
+            "without_n": int((~hit).sum()),
+            "without_neg": neg_rate(df[~hit])
+        })
+
+    return {"matrix": matrix, "keyword_contrast": contrast}
