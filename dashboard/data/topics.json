@@ -1,0 +1,373 @@
+{
+ "features": [
+  {
+   "label": "negative",
+   "rank": 1,
+   "term": "ga",
+   "kind": "word",
+   "weight": 0.415
+  },
+  {
+   "label": "negative",
+   "rank": 2,
+   "term": "tanah",
+   "kind": "word",
+   "weight": 0.3328
+  },
+  {
+   "label": "negative",
+   "rank": 3,
+   "term": "kamu",
+   "kind": "word",
+   "weight": 0.3245
+  },
+  {
+   "label": "negative",
+   "rank": 4,
+   "term": "orang",
+   "kind": "word",
+   "weight": 0.3181
+  },
+  {
+   "label": "negative",
+   "rank": 5,
+   "term": "mereka",
+   "kind": "word",
+   "weight": 0.3157
+  },
+  {
+   "label": "negative",
+   "rank": 6,
+   "term": "kalimantan",
+   "kind": "word",
+   "weight": 0.3024
+  },
+  {
+   "label": "negative",
+   "rank": 7,
+   "term": "you",
+   "kind": "word",
+   "weight": 0.2986
+  },
+  {
+   "label": "negative",
+   "rank": 8,
+   "term": "napak",
+   "kind": "word",
+   "weight": 0.2964
+  },
+  {
+   "label": "negative",
+   "rank": 9,
+   "term": "kak",
+   "kind": "word",
+   "weight": 0.289
+  },
+  {
+   "label": "negative",
+   "rank": 10,
+   "term": "napak tanah",
+   "kind": "word",
+   "weight": 0.2888
+  },
+  {
+   "label": "negative",
+   "rank": 11,
+   "term": "tau",
+   "kind": "word",
+   "weight": 0.278
+  },
+  {
+   "label": "negative",
+   "rank": 12,
+   "term": "nih",
+   "kind": "word",
+   "weight": 0.2776
+  },
+  {
+   "label": "netral",
+   "rank": 1,
+   "term": "soal",
+   "kind": "word",
+   "weight": 0.4564
+  },
+  {
+   "label": "netral",
+   "rank": 2,
+   "term": "netizen",
+   "kind": "word",
+   "weight": 0.4363
+  },
+  {
+   "label": "netral",
+   "rank": 3,
+   "term": "disebut",
+   "kind": "word",
+   "weight": 0.4317
+  },
+  {
+   "label": "netral",
+   "rank": 4,
+   "term": "terhadap",
+   "kind": "word",
+   "weight": 0.4277
+  },
+  {
+   "label": "netral",
+   "rank": 5,
+   "term": "mindfulness dan",
+   "kind": "word",
+   "weight": 0.4249
+  },
+  {
+   "label": "netral",
+   "rank": 6,
+   "term": "mindfulness",
+   "kind": "word",
+   "weight": 0.4132
+  },
+  {
+   "label": "netral",
+   "rank": 7,
+   "term": "klarifikasi",
+   "kind": "word",
+   "weight": 0.3992
+  },
+  {
+   "label": "netral",
+   "rank": 8,
+   "term": "privilege",
+   "kind": "word",
+   "weight": 0.3921
+  },
+  {
+   "label": "netral",
+   "rank": 9,
+   "term": "maudy ayunda",
+   "kind": "word",
+   "weight": 0.3788
+  },
+  {
+   "label": "netral",
+   "rank": 10,
+   "term": "sosial",
+   "kind": "word",
+   "weight": 0.3785
+  },
+  {
+   "label": "netral",
+   "rank": 11,
+   "term": "dinilai",
+   "kind": "word",
+   "weight": 0.3761
+  },
+  {
+   "label": "netral",
+   "rank": 12,
+   "term": "ayunda disebut",
+   "kind": "word",
+   "weight": 0.3751
+  },
+  {
+   "label": "positive",
+   "rank": 1,
+   "term": "lebih",
+   "kind": "word",
+   "weight": 0.6911
+  },
+  {
+   "label": "positive",
+   "rank": 2,
+   "term": "nya",
+   "kind": "word",
+   "weight": 0.6814
+  },
+  {
+   "label": "positive",
+   "rank": 3,
+   "term": "kita",
+   "kind": "word",
+   "weight": 0.6731
+  },
+  {
+   "label": "positive",
+   "rank": 4,
+   "term": "opini",
+   "kind": "word",
+   "weight": 0.5208
+  },
+  {
+   "label": "positive",
+   "rank": 5,
+   "term": "aja di",
+   "kind": "word",
+   "weight": 0.4919
+  },
+  {
+   "label": "positive",
+   "rank": 6,
+   "term": "sama",
+   "kind": "word",
+   "weight": 0.4818
+  },
+  {
+   "label": "positive",
+   "rank": 7,
+   "term": "dimana",
+   "kind": "word",
+   "weight": 0.4505
+  },
+  {
+   "label": "positive",
+   "rank": 8,
+   "term": "jelas",
+   "kind": "word",
+   "weight": 0.4496
+  },
+  {
+   "label": "positive",
+   "rank": 9,
+   "term": "semua",
+   "kind": "word",
+   "weight": 0.4496
+  },
+  {
+   "label": "positive",
+   "rank": 10,
+   "term": "nonton",
+   "kind": "word",
+   "weight": 0.4312
+  },
+  {
+   "label": "positive",
+   "rank": 11,
+   "term": "yaa",
+   "kind": "word",
+   "weight": 0.4266
+  },
+  {
+   "label": "positive",
+   "rank": 12,
+   "term": "disamain",
+   "kind": "word",
+   "weight": 0.4023
+  }
+ ],
+ "queries": [
+  {
+   "batch": "mindfulness_13",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-13 until:2026-09-14 -is:retweet",
+   "items": 104
+  },
+  {
+   "batch": "mindfulness_14",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-14 until:2026-09-15 -is:retweet",
+   "items": 152
+  },
+  {
+   "batch": "mindfulness_15",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-15 until:2026-09-16 -is:retweet",
+   "items": 72
+  },
+  {
+   "batch": "mindfulness_16",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-16 until:2026-09-17 -is:retweet",
+   "items": 84
+  },
+  {
+   "batch": "mindfulness_17",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-17 until:2026-09-18 -is:retweet",
+   "items": 39
+  },
+  {
+   "batch": "mindfulness_18",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-18 until:2026-09-19 -is:retweet",
+   "items": 15
+  },
+  {
+   "batch": "tone_deaf",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) (\"tone deaf\" OR \"tone-deaf\") since:2026-09-13 until:2026-09-19 -is:retweet",
+   "items": 189
+  },
+  {
+   "batch": "privilege",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) (privilege OR priviledge OR privilese) since:2026-09-13 until:2026-09-19 -is:retweet",
+   "items": 67
+  },
+  {
+   "batch": "napak_tanah",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) (\"napak tanah\" OR \"tidak napak tanah\") since:2026-09-13 until:2026-09-19 -is:retweet",
+   "items": 36
+  },
+  {
+   "batch": "nirempati",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) (nirempati OR \"nir empati\" OR \"tidak berempati\" OR \"kurang empati\") since:2026-09-13 until:2026-09-19 -is:retweet",
+   "items": 20
+  },
+  {
+   "batch": "minta_maaf",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) (\"minta maaf\" OR klarifikasi OR \"permintaan maaf\") since:2026-09-13 until:2026-09-19 -is:retweet",
+   "items": 60
+  },
+  {
+   "batch": "maudy_short",
+   "query": "(Maudy OR \"mbak maudy\" OR @maudyayunda) (mindfulness OR \"bad news\") since:2026-09-13 until:2026-09-21 -is:retweet",
+   "items": 500
+  },
+  {
+   "batch": "video_title",
+   "query": "(\"mindfulness in the age of bad news\" OR \"mindfulness ala maudy\" OR \"mindfulness ala Maudy Ayunda\") since:2026-08-21 until:2026-09-21 -is:retweet",
+   "items": 192
+  },
+  {
+   "batch": "video_title_strict",
+   "query": "(\"mindfulness ala maudy\" OR \"mindfulness ala Maudy Ayunda\") since:2026-09-13 until:2026-09-21 -is:retweet",
+   "items": 39
+  },
+  {
+   "batch": "video_title_context",
+   "query": "(\"mindfulness in the age of bad news\") (maudy OR ayunda OR video OR klarifikasi OR \"minta maaf\" OR privilege OR \"tone deaf\" OR \"napak tanah\" OR nirempati OR empati OR peka OR sensitif OR buku OR literasi OR berita OR karhutla OR kekeringan) since:2026-09-13 until:2026-09-21 -is:retweet",
+   "items": 64
+  },
+  {
+   "batch": "buku_akses",
+   "query": "(Maudy OR @maudyayunda) (\"buku mahal\" OR \"baca buku\" OR \"beli buku\" OR \"minat baca\" OR literasi) since:2026-09-13 until:2026-09-21 -is:retweet",
+   "items": 37
+  },
+  {
+   "batch": "mindfulness_19_20",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-19 until:2026-09-21 -is:retweet",
+   "items": 40
+  },
+  {
+   "batch": "tidak_peka_id",
+   "query": "(Maudy OR @maudyayunda) (\"tidak peka\" OR \"kurang peka\" OR \"tidak sensitif\" OR \"kurang sensitif\" OR \"tidak empati\") since:2026-09-13 until:2026-09-21 -is:retweet",
+   "items": 19
+  },
+  {
+   "batch": "berita_buruk",
+   "query": "(Maudy OR @maudyayunda) (\"bad news\" OR \"berita buruk\" OR berita) since:2026-09-13 until:2026-09-21 -is:retweet",
+   "items": 300
+  },
+  {
+   "batch": "elit",
+   "query": "(Maudy OR @maudyayunda) (elit OR elite OR \"orang kaya\" OR \"kalangan atas\" OR membumi) since:2026-09-13 until:2026-09-21 -is:retweet",
+   "items": 76
+  },
+  {
+   "batch": "mindfulness_preblast",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-08-21 until:2026-09-13 -is:retweet",
+   "items": 48
+  },
+  {
+   "batch": "minta_maaf_ext",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) (\"minta maaf\" OR klarifikasi OR \"permintaan maaf\") since:2026-09-19 until:2026-09-21 -is:retweet",
+   "items": 27
+  },
+  {
+   "batch": "no_name_issue",
+   "query": "mindfulness (\"napak tanah\" OR \"tone deaf\" OR privilege OR nirempati OR \"buku mahal\") since:2026-09-13 until:2026-09-21 -is:retweet",
+   "items": 293
+  }
+ ]
+}

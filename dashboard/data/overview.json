@@ -1,0 +1,246 @@
+{
+ "kpis": {
+  "tweets": 1069,
+  "queries": 23,
+  "pct_negative": 78.4,
+  "needs_review": 299,
+  "date_range": "12–20 Sep 2026"
+ },
+ "composition": [
+  {
+   "group": "privilege",
+   "n": 118,
+   "neg": 90.7,
+   "net": 3.4,
+   "pos": 5.9,
+   "neg_confident": 89.5,
+   "net_confident": 3.8,
+   "pos_confident": 6.7,
+   "n_confident": 105
+  },
+  {
+   "group": "tone_deaf",
+   "n": 108,
+   "neg": 88.0,
+   "net": 5.6,
+   "pos": 6.5,
+   "neg_confident": 85.9,
+   "net_confident": 6.5,
+   "pos_confident": 7.6,
+   "n_confident": 92
+  },
+  {
+   "group": "no_name_issue",
+   "n": 206,
+   "neg": 86.4,
+   "net": 11.7,
+   "pos": 1.9,
+   "neg_confident": 84.4,
+   "net_confident": 9.4,
+   "pos_confident": 6.2,
+   "n_confident": 32
+  },
+  {
+   "group": "berita_buruk",
+   "n": 248,
+   "neg": 76.6,
+   "net": 12.9,
+   "pos": 10.5,
+   "neg_confident": 75.2,
+   "net_confident": 12.8,
+   "pos_confident": 11.9,
+   "n_confident": 218
+  },
+  {
+   "group": "mindfulness",
+   "n": 80,
+   "neg": 67.5,
+   "net": 25.0,
+   "pos": 7.5,
+   "neg_confident": 62.3,
+   "net_confident": 29.0,
+   "pos_confident": 8.7,
+   "n_confident": 69
+  },
+  {
+   "group": "minta_maaf",
+   "n": 40,
+   "neg": 27.5,
+   "net": 57.5,
+   "pos": 15.0,
+   "neg_confident": 26.7,
+   "net_confident": 56.7,
+   "pos_confident": 16.7,
+   "n_confident": 30
+  }
+ ],
+ "sampling": [
+  {
+   "batch": "mindfulness_13",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-13 until:2026-09-14 -is:retweet",
+   "max_items": 200,
+   "actual_items": 104,
+   "capped": false
+  },
+  {
+   "batch": "mindfulness_14",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-14 until:2026-09-15 -is:retweet",
+   "max_items": 200,
+   "actual_items": 152,
+   "capped": false
+  },
+  {
+   "batch": "mindfulness_15",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-15 until:2026-09-16 -is:retweet",
+   "max_items": 200,
+   "actual_items": 72,
+   "capped": false
+  },
+  {
+   "batch": "mindfulness_16",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-16 until:2026-09-17 -is:retweet",
+   "max_items": 200,
+   "actual_items": 84,
+   "capped": false
+  },
+  {
+   "batch": "mindfulness_17",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-17 until:2026-09-18 -is:retweet",
+   "max_items": 200,
+   "actual_items": 39,
+   "capped": false
+  },
+  {
+   "batch": "mindfulness_18",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-18 until:2026-09-19 -is:retweet",
+   "max_items": 200,
+   "actual_items": 15,
+   "capped": false
+  },
+  {
+   "batch": "tone_deaf",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) (\"tone deaf\" OR \"tone-deaf\") since:2026-09-13 until:2026-09-19 -is:retweet",
+   "max_items": 550,
+   "actual_items": 189,
+   "capped": false
+  },
+  {
+   "batch": "privilege",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) (privilege OR priviledge OR privilese) since:2026-09-13 until:2026-09-19 -is:retweet",
+   "max_items": 400,
+   "actual_items": 67,
+   "capped": false
+  },
+  {
+   "batch": "napak_tanah",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) (\"napak tanah\" OR \"tidak napak tanah\") since:2026-09-13 until:2026-09-19 -is:retweet",
+   "max_items": 300,
+   "actual_items": 36,
+   "capped": false
+  },
+  {
+   "batch": "nirempati",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) (nirempati OR \"nir empati\" OR \"tidak berempati\" OR \"kurang empati\") since:2026-09-13 until:2026-09-19 -is:retweet",
+   "max_items": 250,
+   "actual_items": 20,
+   "capped": false
+  },
+  {
+   "batch": "minta_maaf",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) (\"minta maaf\" OR klarifikasi OR \"permintaan maaf\") since:2026-09-13 until:2026-09-19 -is:retweet",
+   "max_items": 300,
+   "actual_items": 60,
+   "capped": false
+  },
+  {
+   "batch": "maudy_short",
+   "query": "(Maudy OR \"mbak maudy\" OR @maudyayunda) (mindfulness OR \"bad news\") since:2026-09-13 until:2026-09-21 -is:retweet",
+   "max_items": 500,
+   "actual_items": 500,
+   "capped": true
+  },
+  {
+   "batch": "video_title",
+   "query": "(\"mindfulness in the age of bad news\" OR \"mindfulness ala maudy\" OR \"mindfulness ala Maudy Ayunda\") since:2026-08-21 until:2026-09-21 -is:retweet",
+   "max_items": 400,
+   "actual_items": 192,
+   "capped": false
+  },
+  {
+   "batch": "video_title_strict",
+   "query": "(\"mindfulness ala maudy\" OR \"mindfulness ala Maudy Ayunda\") since:2026-09-13 until:2026-09-21 -is:retweet",
+   "max_items": 300,
+   "actual_items": 39,
+   "capped": false
+  },
+  {
+   "batch": "video_title_context",
+   "query": "(\"mindfulness in the age of bad news\") (maudy OR ayunda OR video OR klarifikasi OR \"minta maaf\" OR privilege OR \"tone deaf\" OR \"napak tanah\" OR nirempati OR empati OR peka OR sensitif OR buku OR literasi OR berita OR karhutla OR kekeringan) since:2026-09-13 until:2026-09-21 -is:retweet",
+   "max_items": 300,
+   "actual_items": 64,
+   "capped": false
+  },
+  {
+   "batch": "buku_akses",
+   "query": "(Maudy OR @maudyayunda) (\"buku mahal\" OR \"baca buku\" OR \"beli buku\" OR \"minat baca\" OR literasi) since:2026-09-13 until:2026-09-21 -is:retweet",
+   "max_items": 400,
+   "actual_items": 37,
+   "capped": false
+  },
+  {
+   "batch": "mindfulness_19_20",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-19 until:2026-09-21 -is:retweet",
+   "max_items": 300,
+   "actual_items": 40,
+   "capped": false
+  },
+  {
+   "batch": "tidak_peka_id",
+   "query": "(Maudy OR @maudyayunda) (\"tidak peka\" OR \"kurang peka\" OR \"tidak sensitif\" OR \"kurang sensitif\" OR \"tidak empati\") since:2026-09-13 until:2026-09-21 -is:retweet",
+   "max_items": 300,
+   "actual_items": 19,
+   "capped": false
+  },
+  {
+   "batch": "berita_buruk",
+   "query": "(Maudy OR @maudyayunda) (\"bad news\" OR \"berita buruk\" OR berita) since:2026-09-13 until:2026-09-21 -is:retweet",
+   "max_items": 300,
+   "actual_items": 300,
+   "capped": true
+  },
+  {
+   "batch": "elit",
+   "query": "(Maudy OR @maudyayunda) (elit OR elite OR \"orang kaya\" OR \"kalangan atas\" OR membumi) since:2026-09-13 until:2026-09-21 -is:retweet",
+   "max_items": 300,
+   "actual_items": 76,
+   "capped": false
+  },
+  {
+   "batch": "mindfulness_preblast",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-08-21 until:2026-09-13 -is:retweet",
+   "max_items": 300,
+   "actual_items": 48,
+   "capped": false
+  },
+  {
+   "batch": "minta_maaf_ext",
+   "query": "(\"Maudy Ayunda\" OR @maudyayunda) (\"minta maaf\" OR klarifikasi OR \"permintaan maaf\") since:2026-09-19 until:2026-09-21 -is:retweet",
+   "max_items": 200,
+   "actual_items": 27,
+   "capped": false
+  },
+  {
+   "batch": "no_name_issue",
+   "query": "mindfulness (\"napak tanah\" OR \"tone deaf\" OR privilege OR nirempati OR \"buku mahal\") since:2026-09-13 until:2026-09-21 -is:retweet",
+   "max_items": 300,
+   "actual_items": 293,
+   "capped": false
+  }
+ ],
+ "method_notes": [
+  "1,069 tweets were collected through 23 keyword queries aimed at controversy vocabulary.",
+  "Class proportions reflect that sampling design and cannot be read as public opinion.",
+  "299 rows (28%) are flagged needs_review; the overview can be filtered to exclude them.",
+  "This corpus captures the argument, not the audience: median likes are 0 in every class."
+ ]
+}
