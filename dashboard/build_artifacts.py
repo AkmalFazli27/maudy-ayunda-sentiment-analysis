@@ -212,3 +212,45 @@ def build_evaluation() -> dict:
         "test": test,
         "comparison": comparison
     }
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+
+    df = load_dataset()
+    if df["needs_review"].dtype != bool:
+        raise ValueError(f"needs_review must be bool, got {df['needs_review'].dtype}")
+
+    manifest = pd.read_csv(
+        ROOT / "data" / "raw" / "metadata" / "scraping_manifest.csv",
+        dtype={"batch": "string", "query": "string"},
+    )
+
+    overview = build_overview(df, manifest, date_span())
+    sentiment = build_sentiment(df)
+    topics = build_topics(manifest)
+    evaluation = build_evaluation()
+
+    composition = overview["composition"]
+    assert [c["n"] for c in composition] == [118, 108, 206, 248, 80, 40], [
+        c["n"] for c in composition
+    ]
+    assert [c["neg"] for c in composition] == [90.7, 88.0, 86.4, 76.6, 67.5, 27.5], [
+        c["neg"] for c in composition
+    ]
+    assert sum(c["n"] for c in composition) == 800
+    assert composition[2]["n_confident"] == 32
+    assert overview["kpis"]["tweets"] == 1069
+    assert overview["kpis"]["needs_review"] == 299
+    assert sum(1 for s in overview["sampling"] if s["capped"]) == 2
+    assert evaluation["cv"]["n_runs"] == 15
+    assert sum(map(sum, evaluation["confusion"]["indobert"])) == 213
+
+    write_json("overview", overview)
+    write_json("sentiment", sentiment)
+    write_json("topics", topics)
+    write_json("evaluation", evaluation)
+
+    print("ok:", overview["kpis"]["date_range"])
+
+if __name__ == "__main__":
+    main()
