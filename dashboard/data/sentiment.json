@@ -97,42 +97,44 @@
    "with_n": 278,
    "with_neg": 81.7,
    "without_n": 791,
-   "without_neg": 77.2
+   "without_neg": 77.2,
+   "delta": 4.5,
+   "batches_compared": 9,
+   "delta_min": -43.8,
+   "delta_max": 22.5
   },
   {
-   "term": "minta maaf",
+   "term": "maaf",
    "with_n": 96,
    "with_neg": 54.2,
    "without_n": 973,
-   "without_neg": 80.8
-  },
-  {
-   "term": "napak tanah",
-   "with_n": 80,
-   "with_neg": 96.2,
-   "without_n": 989,
-   "without_neg": 76.9
+   "without_neg": 80.8,
+   "delta": -26.6,
+   "batches_compared": 5,
+   "delta_min": -57.2,
+   "delta_max": 9.5
   },
   {
    "term": "privilege",
    "with_n": 158,
    "with_neg": 74.1,
    "without_n": 911,
-   "without_neg": 79.1
+   "without_neg": 79.1,
+   "delta": -5.0,
+   "batches_compared": 6,
+   "delta_min": -31.4,
+   "delta_max": 10.6
   },
   {
    "term": "mindfulness",
    "with_n": 580,
    "with_neg": 77.1,
    "without_n": 489,
-   "without_neg": 80.0
-  },
-  {
-   "term": "elit",
-   "with_n": 18,
-   "with_neg": 94.4,
-   "without_n": 1051,
-   "without_neg": 78.1
+   "without_neg": 80.0,
+   "delta": -2.9,
+   "batches_compared": 3,
+   "delta_min": -17.7,
+   "delta_max": 23.1
   }
  ]
 }

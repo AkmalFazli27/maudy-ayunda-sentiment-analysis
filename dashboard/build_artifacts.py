@@ -1,13 +1,19 @@
+"""
+build dashboard JSON artifacts from frozen project data
+"""
 from __future__ import annotations
-import json, re, sys
-import pandas as pd
+
+import json
 import math
+import sys
 from pathlib import Path
-from modeling.common import load_dataset, get_train_test
-from sklearn.metrics import confusion_matrix
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+
+import pandas as pd
+from sklearn.metrics import confusion_matrix
+from modeling.common import load_dataset
 
 OUT = ROOT / "dashboard" / "data"
 LABELS = ["negative", "netral", "positive"]
@@ -21,17 +27,19 @@ QUERY_GROUPS = {
     "minta_maaf": ["minta_maaf", "minta_maaf_ext"]
 }
 
+# `napak tanah` and `elit` are excluded: both are query names, so their presence
+# mostly restates the sampling design instead of measuring anything about the text
 KEYWORDS = {
     "tone deaf": r"tone\s*deaf",
-    "minta maaf": r"maaf",
-    "napak tanah": r"napak\s*tanah",
+    "maaf": r"maaf",
     "privilege": r"privilege|privilese|hak istimewa",
     "mindfulness": r"mindfulness",
-    "elit": r"\belit",
 }
 
+MIN_SIDE = 5  # rows needed on each side inside a batch before a delta is computed
+
 METHOD_NOTES = [
-    "1,069 tweets were collected through 23 keyword queries aimed at controversy vocabulary.",
+    "1,069 tweets were collected through 23 keyword queries; 19 query batches remain after de-duplication.",
     "Class proportions reflect that sampling design and cannot be read as public opinion.",
     "299 rows (28%) are flagged needs_review; the overview can be filtered to exclude them.",
     "This corpus captures the argument, not the audience: median likes are 0 in every class.",
@@ -97,6 +105,7 @@ def build_overview(df: pd.DataFrame, manifest: pd.DataFrame, span: str) -> dict:
     kpis = {
         "tweets": int(len(df)),
         "queries": int(len(manifest)),
+        "batches": int(df["source_batch"].nunique()),
         "pct_negative": neg_rate(df),
         "needs_review": int(df["needs_review"].sum()),
         "date_range": span
@@ -135,12 +144,25 @@ def build_sentiment(df: pd.DataFrame) -> dict:
     contrast = []
     for term, pattern in KEYWORDS.items():
         hit = df["text_clean"].str.contains(pattern, regex=True, na=False)
+        deltas = []
+        for _, group in df.groupby("source_batch", sort=False):
+            inside = group["text_clean"].str.contains(pattern, regex=True, na=False)
+            if int(inside.sum()) < MIN_SIDE or int((~inside).sum()) < MIN_SIDE:
+                continue
+            with_neg = 100 * (group.loc[inside, "sentiment_label"] == "negative").mean()
+            without_neg = 100 * (group.loc[~inside, "sentiment_label"] == "negative").mean()
+            deltas.append(float(with_neg - without_neg))
+
         contrast.append({
             "term": term,
             "with_n": int(hit.sum()),
             "with_neg": neg_rate(df[hit]),
             "without_n": int((~hit).sum()),
-            "without_neg": neg_rate(df[~hit])
+            "without_neg": neg_rate(df[~hit]),
+            "delta": jnum(neg_rate(df[hit]) - neg_rate(df[~hit])),
+            "batches_compared": len(deltas),
+            "delta_min": jnum(min(deltas)) if deltas else 0.0,
+            "delta_max": jnum(max(deltas)) if deltas else 0.0
         })
 
     return {"matrix": matrix, "keyword_contrast": contrast}
@@ -240,8 +262,23 @@ def main() -> None:
     assert sum(c["n"] for c in composition) == 800
     assert composition[2]["n_confident"] == 32
     assert overview["kpis"]["tweets"] == 1069
+    assert overview["kpis"]["batches"] == 19
     assert overview["kpis"]["needs_review"] == 299
     assert sum(1 for s in overview["sampling"] if s["capped"]) == 2
+
+    by_term = {row["term"]: row for row in sentiment["keyword_contrast"]}
+    assert list(by_term) == ["tone deaf", "maaf", "privilege", "mindfulness"], list(by_term)
+    assert [by_term[t]["with_n"] for t in by_term] == [278, 96, 158, 580]
+    assert [by_term[t]["delta"] for t in by_term] == [4.5, -26.6, -5.0, -2.9]
+    assert [by_term[t]["batches_compared"] for t in by_term] == [9, 5, 6, 3]
+
+    # the panel claims keyword presence does not explain the negativity
+    # if that ever stops being true, fail here instead of shipping a false caption
+    for term, row in by_term.items():
+        assert row["delta_min"] < 0 < row["delta_max"], (term, row)
+    for term in ["tone deaf", "privilege", "mindfulness"]:
+        assert abs(by_term[term]["delta"]) <= 5.0, (term, by_term[term]["delta"])
+
     assert evaluation["cv"]["n_runs"] == 15
     assert sum(map(sum, evaluation["confusion"]["indobert"])) == 213
 

@@ -2,6 +2,7 @@
  "kpis": {
   "tweets": 1069,
   "queries": 23,
+  "batches": 19,
   "pct_negative": 78.4,
   "needs_review": 299,
   "date_range": "12–20 Sep 2026"
@@ -238,7 +239,7 @@
   }
  ],
  "method_notes": [
-  "1,069 tweets were collected through 23 keyword queries aimed at controversy vocabulary.",
+  "1,069 tweets were collected through 23 keyword queries; 19 query batches remain after de-duplication.",
   "Class proportions reflect that sampling design and cannot be read as public opinion.",
   "299 rows (28%) are flagged needs_review; the overview can be filtered to exclude them.",
   "This corpus captures the argument, not the audience: median likes are 0 in every class."
