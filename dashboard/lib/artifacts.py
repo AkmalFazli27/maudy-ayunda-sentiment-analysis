@@ -18,4 +18,4 @@ def load(name: str) -> dict:
         raise FileExistsError(
             f"{path.name} is missing. Run: uv run python dashboard/build_artifacts.py"
         )
-    return json.laods(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="utf-8"))
