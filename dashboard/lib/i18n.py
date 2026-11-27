@@ -16,7 +16,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "nav.overview": "Overview",
         "nav.sentiment": "Sentiment",
         "nav.topics": "Topics",
-        "nav.model": "Model evaluation",
+        "nav.model": "Model Evaluation",
         "sidebar.dataset": "{tweets} tweets · {queries} queries · {batches} batches · {dates}",
         "sidebar.review": "{count} rows flagged needs_review",
         "sidebar.model_card": "Model card on Hugging Face",
