@@ -37,5 +37,18 @@ def set_lang(code: str) -> None:
         raise ValueError(f"Unknown language: {code!r}")
     st.session_state["lang"] = code
 
+def current() -> str:
+    return st.session_state.get("lang", DEFAULT)
+
+def t(key: str, *, lang: str | None = None, **fmt) -> str:
+    language = lang or current()
+    table = STRINGS.get(language) or STRINGS[DEFAULT]
+    text = table.get(key) or STRINGS[DEFAULT].get(key, key)
+    return text.format(**fmt)
+
+def label_name(label: str, *, lang: str | None = None) -> str:
+    language = lang or current()
+    return LABEL_DISPLAY.get(language, LABEL_DISPLAY[DEFAULT])[label]
+
 def fmt_int(n: int, lang: str = DEFAULT) -> str:
     return f"{n:,}"
