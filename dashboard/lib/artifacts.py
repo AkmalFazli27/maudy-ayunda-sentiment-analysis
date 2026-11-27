@@ -15,7 +15,7 @@ def load(name: str) -> dict:
         raise ValueError(f"Unknown artifact: {name!r}. Expected one of {ARTIFACTS}")
     path = DATA_DIR / f"{name}.json"
     if not path.exists():
-        raise FileExistsError(
+        raise FileNotFoundError(
             f"{path.name} is missing. Run: uv run python dashboard/build_artifacts.py"
         )
     return json.loads(path.read_text(encoding="utf-8"))
