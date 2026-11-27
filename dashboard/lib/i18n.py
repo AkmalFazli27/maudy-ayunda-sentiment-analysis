@@ -50,5 +50,7 @@ def label_name(label: str, *, lang: str | None = None) -> str:
     language = lang or current()
     return LABEL_DISPLAY.get(language, LABEL_DISPLAY[DEFAULT])[label]
 
-def fmt_int(n: int, lang: str = DEFAULT) -> str:
-    return f"{n:,}"
+def fmt_int(value: int, *, lang: str | None = None) -> str:
+    language = lang or current()
+    grouped = f"{value:,}"
+    return grouped.replace(",", ".") if language == "id" else grouped
