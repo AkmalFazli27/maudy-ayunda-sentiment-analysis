@@ -31,3 +31,20 @@ pages = [
 ]
 
 navigation = st.navigation(pages)
+
+with st.sidebar:
+    st.caption(
+        t(
+            "sidebar.dataset",
+            tweets=fmt_int(kpis["tweets"]),
+            queries=fmt_int(kpis["queries"]),
+            batches=fmt_int(kpis["batches"]),
+            dates=kpis["date_range"]
+        )
+    )
+    st.caption(t("sidebar.review", count=fmt_int(kpis["needs_review"])))
+    st.link_button(t("sidebar.model_card"), MODEL_CARD)
+    if len(LANGUAGES) > 1:
+        set_lang(st.radio(t("sidebar.language"), LANGUAGES, horizontal=True))
+
+navigation.run()
