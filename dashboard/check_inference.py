@@ -56,3 +56,17 @@ CASES = [
     }
 ]
 
+def compare(name: str, got: dict[str, float], want: dict[str, float]) -> list[str]:
+    problems = []
+    for label in LABELS:
+        actual = got.get(label)
+        expected = want[label]
+        if actual is None:
+            problems.append(f"{name}: label {label!r} missing from prediction")
+        elif abs(actual - expected) > TOLERANCE:
+            problems.append(
+                f"{name}: {label} {actual:.4f} != {expected:.4f} "
+                f"(delta {actual - expected:+.4f})"
+            )
+    return problems
+
