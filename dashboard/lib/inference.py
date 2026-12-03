@@ -43,3 +43,14 @@ def load_tfidf():
     pipeline.fit(train["text_clean"], train["sentiment_label"])
     return pipeline
 
+@st.cache_resource(show_spinner="Loading IndoBERT from the Hub (442 MB, first run only)...")
+def load_indobert():
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+    model = AutoModelForSequenceClassification.from_pretrained(MODEL_ID)
+    labels = {int(key): value for key, value in model.config.id2label.items()}
+    if labels != EXPECTED_LABELS:
+        raise ValueError(f"Unexpected label mapping from the Hub: {labels}")
+    model.config.id2label = labels
+    model.eval()
+    return tokenizer, model
+
