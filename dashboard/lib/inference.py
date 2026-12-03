@@ -29,3 +29,17 @@ MAX_LEN = 256
 LABELS = ("negative", "netral", "positive")
 EXPECTED_LABELS = {index: label for index, label in enumerate(LABELS)}
 
+@st.cache_resource(show_spinner="Fitting the TF-IDF baseline...")
+def load_tfidf():
+    frame = load_dataset()
+    train, _ = get_train_test(frame)
+    config = json.loads(
+        (ROOT / "data" / "reports" / "tfidf_best_config.json").read_text(encoding="utf-8")
+    )
+    pipeline = build_pipeline(
+        {"model": config["model"], "C": config["C"], "min_df": config["min_df"]},
+        fold_class_weight(train)
+    )
+    pipeline.fit(train["text_clean"], train["sentiment_label"])
+    return pipeline
+
