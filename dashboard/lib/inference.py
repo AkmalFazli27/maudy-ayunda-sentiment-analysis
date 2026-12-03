@@ -54,3 +54,23 @@ def load_indobert():
     model.eval()
     return tokenizer, model
 
+def predict_tfidf(text: str) -> dict[str, float]:
+    pipeline = load_tfidf()
+    probabilities = pipeline.predict_proba([clean_text(text)])[0]
+    return {label: float(p) for label, p in zip(pipeline.classes_, probabilities)}
+
+def predict_indobert(text: str) -> dict[str, float]:
+    tokenizer, model = load_indobert()
+    encoded = tokenizer(
+        [clean_text(text)],
+        truncation=True,
+        max_length=MAX_LEN,
+        padding=True,
+        return_tensors="pt"
+    )
+    with torch.no_grad():
+        probabilities = model(**encoded).logits[0].softmax(-1)
+    return {
+        model.config.id2label[index]: float(probabilities[index])
+        for index in range(len(probabilities))
+    }
