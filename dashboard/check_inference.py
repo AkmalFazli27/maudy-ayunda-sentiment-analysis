@@ -70,3 +70,9 @@ def compare(name: str, got: dict[str, float], want: dict[str, float]) -> list[st
             )
     return problems
 
+def row(name: str, probs: dict[str, float], want: dict[str, float]) -> str:
+    top = max(probs, key=probs.get)
+    gap = max(abs(probs[label] - want[label]) for label in LABELS)
+    flag = "ok" if gap <= TOLERANCE else f"MISMATCH {gap:.3f}"
+    cells = "  ".join(f"{probs[label]:.4f}" for label in LABELS)
+    return f"  {name:<9} {cells}  -> {top:<8} {flag}"
