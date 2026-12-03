@@ -83,7 +83,7 @@ def date_span() -> str:
         return f"{lo:%d}\u2013{hi:%d %b %Y}"
     return f"{lo:%d %b %Y} \u2013 {hi:%d %b %Y}"
 
-def build_overview(df: pd.DataFrame, manifest: pd.DataFrame, span: str) -> dict:
+def build_overview(df: pd.DataFrame, manifest: pd.DataFrame, span: str, labeled: pd.Series, modeled: pd.Series) -> dict:
     composition = []
     for name, batches in QUERY_GROUPS.items():
         group = df[df["source_batch"].isin(batches)]
@@ -116,16 +116,25 @@ def build_overview(df: pd.DataFrame, manifest: pd.DataFrame, span: str) -> dict:
             "batch": row.batch,
             "query": row.query,
             "max_items": int(row.max_items),
-            "actual_items": int(row.actual_items),
+            "collected": int(row.actual_items),
+            "labeled": int(labeled.get(row.batch, 0)),
+            "modeled": int(modeled.get(row.batch, 0)),
             "capped": int(row.actual_items) >= int(row.max_items)
         }
         for row in manifest.itertuples()
     ]
 
+    funnel = {
+        "collected": sum(row["collected"] for row in sampling),
+        "labeled": sum(row["labeled"] for row in sampling),
+        "modeled": sum(row["modeled"] for row in sampling)
+    }
+
     return {
         "kpis": kpis,
         "composition": composition,
         "sampling": sampling,
+        "funnel": funnel,
         "method_notes": METHOD_NOTES
     }
 
@@ -247,7 +256,16 @@ def main() -> None:
         dtype={"batch": "string", "query": "string"},
     )
 
-    overview = build_overview(df, manifest, date_span())
+    labeled = pd.read_csv(
+        ROOT / "data" / "interim" / "final_labeled.csv",
+        dtype={"id": "string", "source_batch": "string"},
+        usecols=["id", "source_batch"]
+    )
+
+    overview = build_overview(df, manifest, date_span(), labeled["source_batch"].value_counts(), df["source_batch"].value_counts())
+    assert overview["funnel"] == {"collected": 2473, "labeled": 1305, "modeled": 1069}, overview["funnel"]
+    assert sum(1 for s in overview["sampling"] if s["modeled"] == 0) == 4
+
     sentiment = build_sentiment(df)
     topics = build_topics(manifest)
     evaluation = build_evaluation()
