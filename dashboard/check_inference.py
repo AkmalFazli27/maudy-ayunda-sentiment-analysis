@@ -76,3 +76,35 @@ def row(name: str, probs: dict[str, float], want: dict[str, float]) -> str:
     flag = "ok" if gap <= TOLERANCE else f"MISMATCH {gap:.3f}"
     cells = "  ".join(f"{probs[label]:.4f}" for label in LABELS)
     return f"  {name:<9} {cells}  -> {top:<8} {flag}"
+
+def main() -> None:
+    failures: list[str] = []
+
+    for case in CASES:
+        print(f"\n{case['name']}")
+        tfidf = predict_tfidf(case["text"])
+        indobert = predict_indobert(case["text"])
+        print(row("TF-IDF", tfidf, case["tfidf"]))
+        print(row("IndoBERT", indobert, case["indobert"]))
+        failures += compare("TF-IDF", tfidf, case["tfidf"])
+        failures += compare("IndoBERT", indobert, case["indobert"])
+
+    print("\nTF-IDF refit on train")
+    frame = load_dataset()
+    _, test = get_train_test(frame)
+    predictions = load_tfidf().predict(test["text_clean"])
+    score = f1_score(test["sentiment_label"], predictions, average="macro")
+    print(f"  test macro-F1 {score:.4f} (frozen {FROZEN_TEST_F1:.4f})")
+    if abs(score - FROZEN_TEST_F1) > 0.001:
+        failures.append(f"TF-IDF test macro-F1 {score:.4f} != {FROZEN_TEST_F1:.4f}")
+
+    if failures:
+        print(f"\nFAILED ({len(failures)})")
+        for problem in failures:
+            print("  -", problem)
+        raise SystemExit(1)
+
+    print(f"\nok: {len(CASES)} cases within {TOLERANCE}")
+
+if __name__ == "__main__":
+    main()
