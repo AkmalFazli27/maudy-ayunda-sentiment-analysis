@@ -44,7 +44,21 @@ STRINGS: dict[str, dict[str, str]] = {
         "overview.sampling.labeled": "Labeled",
         "overview.sampling.modeled": "In corpus",
         "overview.sampling.capped": "Hit cap",
-        "overview.notes.title": "Method notes"
+        "overview.notes.title": "Method notes",
+        "sentiment.title": "Where the negativity concentrates",
+        "sentiment.lede": "Two checks decide whether the six-way gap is real: does it survive removing the uncertain labels, and do the words themselves carry the signal?",
+        "sentiment.confidence.title": "Check 1 - removing the uncertain labels",
+        "sentiment.all_labels": "All labels",
+        "sentiment.confident_labels": "High-confidence only",
+        "sentiment.confidence.caption": "Each line compares a group's negative share before and after dropping rows flagged needs_review. The pair of numbers after each group is the row count before and after.",
+        "sentiment.confidence.reading": "The order holds. **{group}** loses {flagged:.1f}% of its rows and keeps its rank; the lowest group stays at {low:.1f}% negative once the flagged rows are gone. Filtering moves the levels, not the ranking.",
+        "sentiment.keyword.title": "Check 2 - do the words explain it?",
+        "sentiment.keyword.caption": "Each line is the within-batch difference in negative share between tweets containing the word and tweets that do not, computed only in batches with at least five rows on each side. The number after each term is the difference pooled across the whole corpus.",
+        "sentiment.keyword.reading": "Every range crosses zero. The only term that moves the pooled rate is **maaf**, and it is the vocabulary the apology queries were built around - the effect belongs to the query, not to the word.",
+        "sentiment.matrix.title": "The matrix behind the charts",
+        "sentiment.matrix.group": "Group",
+        "sentiment.matrix.rows": "Rows",
+        "sentiment.matrix.flagged": "Flagged %"
     },
     "id": {}
 }
