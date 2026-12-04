@@ -136,5 +136,71 @@
    "delta_min": -17.7,
    "delta_max": 23.1
   }
+ ],
+ "review_reasons": [
+  {
+   "reason": "no_maudy_but_has_issue",
+   "count": 296
+  },
+  {
+   "reason": "short_lt40",
+   "count": 29
+  },
+  {
+   "reason": "duplicate_text_norm",
+   "count": 7
+  },
+  {
+   "reason": "maudy_without_issue_kw",
+   "count": 6
+  }
+ ],
+ "imbalance_summary": {
+  "uncertain_excluded": 229,
+  "modeling": {
+   "negative": 838,
+   "netral": 149,
+   "positive": 82
+  },
+  "train": {
+   "negative": 671,
+   "netral": 119,
+   "positive": 66
+  },
+  "test": {
+   "negative": 167,
+   "netral": 30,
+   "positive": 16
+  }
+ },
+ "sample_tweets": [
+  {
+   "role": "negative_criticism",
+   "label": "negative",
+   "source_batch": "tone_deaf",
+   "needs_review": false,
+   "text_clean": "dia cuma liat bad news. lah kita, ngerasain bad realitynya. ner-benerr maudy ayunda nih ckck. mending diem daripada blak-blakan jadi orang tone deaf."
+  },
+  {
+   "role": "neutral_apology",
+   "label": "netral",
+   "source_batch": "minta_maaf",
+   "needs_review": false,
+   "text_clean": "habis dikritik tone deaf, maudy ayunda langsung bikin klarifikasi di youtube sekalian speak up soal karhutla kalimantan. menurut kalian gimana?"
+  },
+  {
+   "role": "positive_defense",
+   "label": "positive",
+   "source_batch": "tone_deaf",
+   "needs_review": false,
+   "text_clean": "why those people are too sensitive?!!! dudee chill~ perkara maudy ayunda makan 3 butir telur sendiri aja di blg tone deaf? ga gt yaah.."
+  },
+  {
+   "role": "flagged_no_name",
+   "label": "negative",
+   "source_batch": "no_name_issue",
+   "needs_review": true,
+   "text_clean": "being mindfulness di situasi skrg is such a privilege. kami di tempat yg terdampak ini boro2 mindfull tiap hari isinya survival mode"
+  }
  ]
 }

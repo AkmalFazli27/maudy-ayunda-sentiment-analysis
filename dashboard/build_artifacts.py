@@ -38,6 +38,13 @@ KEYWORDS = {
 
 MIN_SIDE = 5  # rows needed on each side inside a batch before a delta is computed
 
+CURATED_SAMPLES = [
+    ("negative_criticism", "2099016961661583393"),
+    ("neutral_apology", "2099322276378542580"),
+    ("positive_defense", "2100060286023778676"),
+    ("flagged_no_name", "2099091752313651204"),
+]
+
 METHOD_NOTES = [
     "1,069 tweets were collected through 23 keyword queries; 19 query batches remain after de-duplication.",
     "Class proportions reflect that sampling design and cannot be read as public opinion.",
@@ -70,12 +77,25 @@ def write_json(name: str, payload: dict) -> None:
     path.write_text(text, encoding="utf-8")
     print(f"{path.name:<18} {len(text):>8,} chars")
 
-def date_span() -> str:
-    lab = pd.read_csv(
+def read_kv_report(path: Path) -> dict[str, str]:
+    # read a two-column metric,value CSV report into a string dictionary
+    frame = pd.read_csv(path, dtype={"metric": "string", "value": "string"})
+    return {
+        str(row.metric): "" if pd.isna(row.value) else str(row.value)
+        for row in frame.itertuples()
+        if not pd.isna(row.metric)
+    }
+
+def load_labeled_timestamps() -> pd.DataFrame:
+    return pd.read_csv(
         ROOT / "data" / "interim" / "final_labeled.csv",
-        dtype={"id": "string"},
-        usecols=["id", "createdAt"],
+        dtype={"id": "string", "source_batch": "string"},
+        usecols=["id", "source_batch", "createdAt"],
     )
+
+def date_span(lab: pd.DataFrame | None = None) -> str:
+    if lab is None:
+        lab = load_labeled_timestamps()
     ts = pd.to_datetime(lab["createdAt"], format="%a %b %d %H:%M:%S %z %Y", utc=True)
     dates = ts.dt.tz_convert("Asia/Jakarta").dt.date
     lo, hi = dates.min(), dates.max()
@@ -83,7 +103,14 @@ def date_span() -> str:
         return f"{lo:%d}\u2013{hi:%d %b %Y}"
     return f"{lo:%d %b %Y} \u2013 {hi:%d %b %Y}"
 
-def build_overview(df: pd.DataFrame, manifest: pd.DataFrame, span: str, labeled: pd.Series, modeled: pd.Series) -> dict:
+def build_overview(
+    df: pd.DataFrame,
+    manifest: pd.DataFrame,
+    span: str,
+    labeled: pd.Series,
+    modeled: pd.Series,
+    labeled_timestamps: pd.DataFrame
+) -> dict:
     composition = []
     for name, batches in QUERY_GROUPS.items():
         group = df[df["source_batch"].isin(batches)]
@@ -101,6 +128,34 @@ def build_overview(df: pd.DataFrame, manifest: pd.DataFrame, span: str, labeled:
             "pos_confident": sure["positive"],
             "n_confident": int(len(confident))
         })
+
+    listed_batches = {b for batches in QUERY_GROUPS.values() for b in batches}
+    other = df[~df["source_batch"].isin(listed_batches)]
+    other_confident = other[~other["needs_review"]]
+    other_share = share(other["sentiment_label"])
+    other_sure = share(other_confident["sentiment_label"])
+    other_batch_rows = []
+    for batch_name, group in other.groupby("source_batch", sort=False):
+        b_share = share(group["sentiment_label"])
+        other_batch_rows.append({
+            "batch": str(batch_name),
+            "n": int(len(group)),
+            "neg": b_share["negative"],
+            "net": b_share["netral"],
+            "pos": b_share["positive"]
+        })
+    other_batch_rows.sort(key=lambda r: (-r["n"], r["batch"]))
+    unlisted_batches = {
+        "n": int(len(other)),
+        "n_confident": int(len(other_confident)),
+        "neg": other_share["negative"],
+        "net": other_share["netral"],
+        "pos": other_share["positive"],
+        "neg_confident": other_sure["negative"],
+        "net_confident": other_sure["netral"],
+        "pos_confident": other_sure["positive"],
+        "batches": other_batch_rows,
+    }
 
     kpis = {
         "tweets": int(len(df)),
@@ -130,11 +185,63 @@ def build_overview(df: pd.DataFrame, manifest: pd.DataFrame, span: str, labeled:
         "modeled": sum(row["modeled"] for row in sampling)
     }
 
+    merge_df = pd.read_csv(ROOT / "data" / "reports" / "merge_report.csv")
+    dedup_kv = read_kv_report(ROOT / "data" / "reports" / "dedup_report.csv")
+    modeling_kv = read_kv_report(ROOT / "data" / "reports" / "modeling_dataset_report.csv")
+    split_kv = read_kv_report(ROOT / "data" / "reports" / "split_report.csv")
+
+    pipeline_stages = {
+        "stages": [
+            {"stage": "scraped", "n": int(funnel["collected"])},
+            {"stage": "merged", "n": int(merge_df["row_count"].sum())},
+            {"stage": "deduped", "n": int(dedup_kv["unique_out"])},
+            {"stage": "labeled", "n": int(funnel["labeled"])},
+            {"stage": "modeled", "n": int(modeling_kv["rows_out"])}
+        ],
+        "split": {
+            "train": int(split_kv["train_rows"]),
+            "test": int(split_kv["test_rows"]),
+            "groups_total": int(split_kv["groups_total"]),
+            "groups_train": int(split_kv["groups_train"]),
+            "groups_test": int(split_kv["groups_test"]),
+            "max_group_size": int(split_kv["max_group_size"]),
+            "uncertain_excluded": int(modeling_kv["dropped_uncertain_or_other"])
+        },
+    }
+
+    merged_ts = df[["id", "sentiment_label"]].merge(
+        labeled_timestamps[["id", "createdAt"]],
+        on="id",
+        how="left",
+        validate="one_to_one"
+    )
+    if merged_ts["createdAt"].isna().any():
+        raise ValueError("Missing createdAt for modeled tweets")
+    parsed_ts = pd.to_datetime(
+        merged_ts["createdAt"], format="%a %b %d %H:%M:%S %z %Y", utc=True
+    ).dt.tz_convert("Asia/Jakarta")
+    merged_ts["date"] = parsed_ts.dt.strftime("%Y-%m-%d")
+
+    daily_timeline = []
+    for date_str, group in merged_ts.groupby("date", sort=True):
+        c = counts(group["sentiment_label"])
+        daily_timeline.append({
+            "date": str(date_str),
+            "n": int(len(group)),
+            "negative": c["negative"],
+            "netral": c["netral"],
+            "positive": c["positive"],
+            "pct_negative": neg_rate(group)
+        })
+
     return {
         "kpis": kpis,
         "composition": composition,
+        "unlisted_batches": unlisted_batches,
         "sampling": sampling,
         "funnel": funnel,
+        "pipeline_stages": pipeline_stages,
+        "daily_timeline": daily_timeline,
         "method_notes": METHOD_NOTES
     }
 
@@ -174,7 +281,44 @@ def build_sentiment(df: pd.DataFrame) -> dict:
             "delta_max": jnum(max(deltas)) if deltas else 0.0
         })
 
-    return {"matrix": matrix, "keyword_contrast": contrast}
+    quality_kv = read_kv_report(ROOT / "data" / "reports" / "quality_report.csv")
+    prefix = "reason:needs_review:"
+    review_reasons = [
+        {"reason": key[len(prefix):], "count": int(val)}
+        for key, val in quality_kv.items()
+        if key.startswith(prefix)
+    ]
+    review_reasons.sort(key=lambda r: -r["count"])
+
+    modeling_kv = read_kv_report(ROOT / "data" / "reports" / "modeling_dataset_report.csv")
+    imbalance_summary = {
+        "uncertain_excluded": int(modeling_kv["dropped_uncertain_or_other"]),
+        "modeling": counts(df["sentiment_label"]),
+        "train": counts(df[df["split"] == "train"]["sentiment_label"]),
+        "test": counts(df[df["split"] == "test"]["sentiment_label"])
+    }
+
+    indexed = df.set_index("id")
+    sample_tweets = []
+    for role, tweet_id in CURATED_SAMPLES:
+        if tweet_id not in indexed.index:
+            raise ValueError(f"Curated sample id {tweet_id!r} missing from modeling dataset")
+        row = indexed.loc[tweet_id]
+        sample_tweets.append({
+            "role": role,
+            "label": str(row["sentiment_label"]),
+            "source_batch": str(row["source_batch"]),
+            "needs_review": bool(row["needs_review"]),
+            "text_clean": str(row["text_clean"])
+        })
+
+    return {
+        "matrix": matrix,
+        "keyword_contrast": contrast,
+        "review_reasons": review_reasons,
+        "imbalance_summary": imbalance_summary,
+        "sample_tweets": sample_tweets
+    }
 
 def build_topics(manifest: pd.DataFrame) -> dict:
     feats = pd.read_csv(ROOT / "data" / "reports" / "tfidf_top_features.csv")
@@ -256,17 +400,25 @@ def main() -> None:
         dtype={"batch": "string", "query": "string"},
     )
 
-    labeled = pd.read_csv(
-        ROOT / "data" / "interim" / "final_labeled.csv",
-        dtype={"id": "string", "source_batch": "string"},
-        usecols=["id", "source_batch"]
-    )
+    labeled = load_labeled_timestamps()
 
-    overview = build_overview(df, manifest, date_span(), labeled["source_batch"].value_counts(), df["source_batch"].value_counts())
+    overview = build_overview(
+        df,
+        manifest,
+        date_span(labeled),
+        labeled["source_batch"].value_counts(),
+        df["source_batch"].value_counts(),
+        labeled,
+    )
     assert overview["funnel"] == {"collected": 2473, "labeled": 1305, "modeled": 1069}, overview["funnel"]
     assert sum(1 for s in overview["sampling"] if s["modeled"] == 0) == 4
+    assert overview["unlisted_batches"]["n"] == 269, overview["unlisted_batches"]
+    assert sum(d["n"] for d in overview["daily_timeline"]) == 1069
+    assert overview["pipeline_stages"]["split"]["groups_total"] == 935
 
     sentiment = build_sentiment(df)
+    assert sentiment["imbalance_summary"]["uncertain_excluded"] == 229
+    assert len(sentiment["sample_tweets"]) == 4
     topics = build_topics(manifest)
     evaluation = build_evaluation()
 
