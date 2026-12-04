@@ -71,3 +71,70 @@ def confidence_chart(rows: list[dict]) -> go.Figure:
         )
     )
     return figure
+
+def keyword_chart(rows: list[dict]) -> go.Figure:
+    ordered = sorted(rows, key=lambda row: row["delta"])
+    names = [
+        f"{row['term']} · {row['delta']:+.1f} pp"
+        for row in ordered
+    ]
+    positions = list(range(len(ordered)))
+
+    figure = go.Figure()
+    figure.add_shape(
+        type="line",
+        x0=0,
+        x1=0,
+        y0=-0.6,
+        y1=len(ordered) - 0.4,
+        line=dict(color="#999999", width=1, dash="dash")
+    )
+    for index, row in enumerate(ordered):
+        figure.add_shape(
+            type="line",
+            x0=row["delta_min"],
+            x1=row["delta_max"],
+            y0=index,
+            y1=index,
+            line=dict(color="#4C78A8", width=6)
+        )
+
+    figure.add_trace(
+        go.Scatter(
+            x=[(row["delta_min"] + row["delta_max"]) / 2 for row in ordered],
+            y=positions,
+            mode="markers",
+            marker=dict(size=14, color="rgba(0,0,0,0)"),
+            showlegend=False,
+            customdata=[
+                [
+                    row["batches_compared"],
+                    row["with_n"],
+                    row["with_neg"],
+                    row["without_n"],
+                    row["without_neg"]
+                ]
+                for row in ordered
+            ],
+            hovertemplate=(
+                "with %{customdata[1]} rows: %{customdata[2]:.1f}%<br>"
+                "without %{customdata[3]} rows: %{customdata[4]:.1f}%<br>"
+                "%{customdata[0]} batches compared<extra></extra>"
+            )
+        )
+    )
+
+    figure.update_layout(
+        height=300,
+        margin=dict(l=10, r=10, t=30, b=10),
+        xaxis=dict(range=[-65, 30], ticksuffix=" pp", title=None),
+        yaxis=dict(
+            range=[-0.6, len(ordered) - 0.4],
+            tickmode="array",
+            tickvals=positions,
+            ticktext=names,
+            title=None
+        ),
+        showlegend=False
+    )
+    return figure
