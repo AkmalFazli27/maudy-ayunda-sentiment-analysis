@@ -85,6 +85,27 @@
    "weight": 0.2776
   },
   {
+   "label": "negative",
+   "rank": 13,
+   "term": "ya",
+   "kind": "word",
+   "weight": 0.2775
+  },
+  {
+   "label": "negative",
+   "rank": 14,
+   "term": "kaya",
+   "kind": "word",
+   "weight": 0.271
+  },
+  {
+   "label": "negative",
+   "rank": 15,
+   "term": "hidup",
+   "kind": "word",
+   "weight": 0.2668
+  },
+  {
    "label": "netral",
    "rank": 1,
    "term": "soal",
@@ -169,6 +190,27 @@
    "weight": 0.3751
   },
   {
+   "label": "netral",
+   "rank": 13,
+   "term": "maaf",
+   "kind": "word",
+   "weight": 0.3735
+  },
+  {
+   "label": "netral",
+   "rank": 14,
+   "term": "in the",
+   "kind": "word",
+   "weight": 0.3708
+  },
+  {
+   "label": "netral",
+   "rank": 15,
+   "term": "age",
+   "kind": "word",
+   "weight": 0.3654
+  },
+  {
    "label": "positive",
    "rank": 1,
    "term": "lebih",
@@ -251,123 +293,343 @@
    "term": "disamain",
    "kind": "word",
    "weight": 0.4023
+  },
+  {
+   "label": "positive",
+   "rank": 13,
+   "term": "disamain sama",
+   "kind": "word",
+   "weight": 0.4023
+  },
+  {
+   "label": "positive",
+   "rank": 14,
+   "term": "aku",
+   "kind": "word",
+   "weight": 0.3909
+  },
+  {
+   "label": "positive",
+   "rank": 15,
+   "term": "blg",
+   "kind": "word",
+   "weight": 0.3878
   }
  ],
+ "feature_meta": {
+  "total_exported": 60,
+  "word_count": 60,
+  "char_count": 0,
+  "top_per_class": 15,
+  "model": "logreg",
+  "C": 0.5,
+  "min_df": 2
+ },
  "queries": [
   {
    "batch": "mindfulness_13",
+   "framing": "mindfulness_general",
    "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-13 until:2026-09-14 -is:retweet",
-   "items": 104
+   "max_items": 200,
+   "items": 104,
+   "labeled": 101,
+   "modeled": 80,
+   "capped": false,
+   "yield_pct": 76.9
   },
   {
    "batch": "mindfulness_14",
+   "framing": "mindfulness_general",
    "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-14 until:2026-09-15 -is:retweet",
-   "items": 152
+   "max_items": 200,
+   "items": 152,
+   "labeled": 20,
+   "modeled": 16,
+   "capped": false,
+   "yield_pct": 10.5
   },
   {
    "batch": "mindfulness_15",
+   "framing": "mindfulness_general",
    "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-15 until:2026-09-16 -is:retweet",
-   "items": 72
+   "max_items": 200,
+   "items": 72,
+   "labeled": 0,
+   "modeled": 0,
+   "capped": false,
+   "yield_pct": 0.0
   },
   {
    "batch": "mindfulness_16",
+   "framing": "mindfulness_general",
    "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-16 until:2026-09-17 -is:retweet",
-   "items": 84
+   "max_items": 200,
+   "items": 84,
+   "labeled": 1,
+   "modeled": 1,
+   "capped": false,
+   "yield_pct": 1.2
   },
   {
    "batch": "mindfulness_17",
+   "framing": "mindfulness_general",
    "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-17 until:2026-09-18 -is:retweet",
-   "items": 39
+   "max_items": 200,
+   "items": 39,
+   "labeled": 0,
+   "modeled": 0,
+   "capped": false,
+   "yield_pct": 0.0
   },
   {
    "batch": "mindfulness_18",
+   "framing": "mindfulness_general",
    "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-18 until:2026-09-19 -is:retweet",
-   "items": 15
+   "max_items": 200,
+   "items": 15,
+   "labeled": 0,
+   "modeled": 0,
+   "capped": false,
+   "yield_pct": 0.0
   },
   {
    "batch": "tone_deaf",
+   "framing": "direct_criticism",
    "query": "(\"Maudy Ayunda\" OR @maudyayunda) (\"tone deaf\" OR \"tone-deaf\") since:2026-09-13 until:2026-09-19 -is:retweet",
-   "items": 189
+   "max_items": 550,
+   "items": 189,
+   "labeled": 123,
+   "modeled": 108,
+   "capped": false,
+   "yield_pct": 57.1
   },
   {
    "batch": "privilege",
+   "framing": "direct_criticism",
    "query": "(\"Maudy Ayunda\" OR @maudyayunda) (privilege OR priviledge OR privilese) since:2026-09-13 until:2026-09-19 -is:retweet",
-   "items": 67
+   "max_items": 400,
+   "items": 67,
+   "labeled": 29,
+   "modeled": 28,
+   "capped": false,
+   "yield_pct": 41.8
   },
   {
    "batch": "napak_tanah",
+   "framing": "direct_criticism",
    "query": "(\"Maudy Ayunda\" OR @maudyayunda) (\"napak tanah\" OR \"tidak napak tanah\") since:2026-09-13 until:2026-09-19 -is:retweet",
-   "items": 36
+   "max_items": 300,
+   "items": 36,
+   "labeled": 30,
+   "modeled": 27,
+   "capped": false,
+   "yield_pct": 75.0
   },
   {
    "batch": "nirempati",
+   "framing": "direct_criticism",
    "query": "(\"Maudy Ayunda\" OR @maudyayunda) (nirempati OR \"nir empati\" OR \"tidak berempati\" OR \"kurang empati\") since:2026-09-13 until:2026-09-19 -is:retweet",
-   "items": 20
+   "max_items": 250,
+   "items": 20,
+   "labeled": 16,
+   "modeled": 15,
+   "capped": false,
+   "yield_pct": 75.0
   },
   {
    "batch": "minta_maaf",
+   "framing": "apology",
    "query": "(\"Maudy Ayunda\" OR @maudyayunda) (\"minta maaf\" OR klarifikasi OR \"permintaan maaf\") since:2026-09-13 until:2026-09-19 -is:retweet",
-   "items": 60
+   "max_items": 300,
+   "items": 60,
+   "labeled": 33,
+   "modeled": 22,
+   "capped": false,
+   "yield_pct": 36.7
   },
   {
    "batch": "maudy_short",
+   "framing": "mindfulness_general",
    "query": "(Maudy OR \"mbak maudy\" OR @maudyayunda) (mindfulness OR \"bad news\") since:2026-09-13 until:2026-09-21 -is:retweet",
-   "items": 500
+   "max_items": 500,
+   "items": 500,
+   "labeled": 268,
+   "modeled": 181,
+   "capped": true,
+   "yield_pct": 36.2
   },
   {
    "batch": "video_title",
+   "framing": "news_video",
    "query": "(\"mindfulness in the age of bad news\" OR \"mindfulness ala maudy\" OR \"mindfulness ala Maudy Ayunda\") since:2026-08-21 until:2026-09-21 -is:retweet",
-   "items": 192
+   "max_items": 400,
+   "items": 192,
+   "labeled": 0,
+   "modeled": 0,
+   "capped": false,
+   "yield_pct": 0.0
   },
   {
    "batch": "video_title_strict",
+   "framing": "news_video",
    "query": "(\"mindfulness ala maudy\" OR \"mindfulness ala Maudy Ayunda\") since:2026-09-13 until:2026-09-21 -is:retweet",
-   "items": 39
+   "max_items": 300,
+   "items": 39,
+   "labeled": 3,
+   "modeled": 1,
+   "capped": false,
+   "yield_pct": 2.6
   },
   {
    "batch": "video_title_context",
+   "framing": "news_video",
    "query": "(\"mindfulness in the age of bad news\") (maudy OR ayunda OR video OR klarifikasi OR \"minta maaf\" OR privilege OR \"tone deaf\" OR \"napak tanah\" OR nirempati OR empati OR peka OR sensitif OR buku OR literasi OR berita OR karhutla OR kekeringan) since:2026-09-13 until:2026-09-21 -is:retweet",
-   "items": 64
+   "max_items": 300,
+   "items": 64,
+   "labeled": 21,
+   "modeled": 18,
+   "capped": false,
+   "yield_pct": 28.1
   },
   {
    "batch": "buku_akses",
+   "framing": "direct_criticism",
    "query": "(Maudy OR @maudyayunda) (\"buku mahal\" OR \"baca buku\" OR \"beli buku\" OR \"minat baca\" OR literasi) since:2026-09-13 until:2026-09-21 -is:retweet",
-   "items": 37
+   "max_items": 400,
+   "items": 37,
+   "labeled": 36,
+   "modeled": 20,
+   "capped": false,
+   "yield_pct": 54.1
   },
   {
    "batch": "mindfulness_19_20",
+   "framing": "mindfulness_general",
    "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-09-19 until:2026-09-21 -is:retweet",
-   "items": 40
+   "max_items": 300,
+   "items": 40,
+   "labeled": 2,
+   "modeled": 1,
+   "capped": false,
+   "yield_pct": 2.5
   },
   {
    "batch": "tidak_peka_id",
+   "framing": "direct_criticism",
    "query": "(Maudy OR @maudyayunda) (\"tidak peka\" OR \"kurang peka\" OR \"tidak sensitif\" OR \"kurang sensitif\" OR \"tidak empati\") since:2026-09-13 until:2026-09-21 -is:retweet",
-   "items": 19
+   "max_items": 300,
+   "items": 19,
+   "labeled": 5,
+   "modeled": 5,
+   "capped": false,
+   "yield_pct": 26.3
   },
   {
    "batch": "berita_buruk",
+   "framing": "news_video",
    "query": "(Maudy OR @maudyayunda) (\"bad news\" OR \"berita buruk\" OR berita) since:2026-09-13 until:2026-09-21 -is:retweet",
-   "items": 300
+   "max_items": 300,
+   "items": 300,
+   "labeled": 297,
+   "modeled": 248,
+   "capped": true,
+   "yield_pct": 82.7
   },
   {
    "batch": "elit",
+   "framing": "direct_criticism",
    "query": "(Maudy OR @maudyayunda) (elit OR elite OR \"orang kaya\" OR \"kalangan atas\" OR membumi) since:2026-09-13 until:2026-09-21 -is:retweet",
-   "items": 76
+   "max_items": 300,
+   "items": 76,
+   "labeled": 69,
+   "modeled": 63,
+   "capped": false,
+   "yield_pct": 82.9
   },
   {
    "batch": "mindfulness_preblast",
+   "framing": "mindfulness_general",
    "query": "(\"Maudy Ayunda\" OR @maudyayunda) mindfulness since:2026-08-21 until:2026-09-13 -is:retweet",
-   "items": 48
+   "max_items": 300,
+   "items": 48,
+   "labeled": 13,
+   "modeled": 11,
+   "capped": false,
+   "yield_pct": 22.9
   },
   {
    "batch": "minta_maaf_ext",
+   "framing": "apology",
    "query": "(\"Maudy Ayunda\" OR @maudyayunda) (\"minta maaf\" OR klarifikasi OR \"permintaan maaf\") since:2026-09-19 until:2026-09-21 -is:retweet",
-   "items": 27
+   "max_items": 200,
+   "items": 27,
+   "labeled": 21,
+   "modeled": 18,
+   "capped": false,
+   "yield_pct": 66.7
   },
   {
    "batch": "no_name_issue",
+   "framing": "indirect",
    "query": "mindfulness (\"napak tanah\" OR \"tone deaf\" OR privilege OR nirempati OR \"buku mahal\") since:2026-09-13 until:2026-09-21 -is:retweet",
-   "items": 293
+   "max_items": 300,
+   "items": 293,
+   "labeled": 217,
+   "modeled": 206,
+   "capped": false,
+   "yield_pct": 70.3
+  }
+ ],
+ "framing_summary": [
+  {
+   "framing": "direct_criticism",
+   "batches": 7,
+   "collected": 444,
+   "labeled": 308,
+   "modeled": 266,
+   "capped_batches": 0,
+   "zero_yield_batches": 0,
+   "yield_pct": 59.9
+  },
+  {
+   "framing": "news_video",
+   "batches": 4,
+   "collected": 595,
+   "labeled": 321,
+   "modeled": 267,
+   "capped_batches": 1,
+   "zero_yield_batches": 1,
+   "yield_pct": 44.9
+  },
+  {
+   "framing": "apology",
+   "batches": 2,
+   "collected": 87,
+   "labeled": 54,
+   "modeled": 40,
+   "capped_batches": 0,
+   "zero_yield_batches": 0,
+   "yield_pct": 46.0
+  },
+  {
+   "framing": "indirect",
+   "batches": 1,
+   "collected": 293,
+   "labeled": 217,
+   "modeled": 206,
+   "capped_batches": 0,
+   "zero_yield_batches": 0,
+   "yield_pct": 70.3
+  },
+  {
+   "framing": "mindfulness_general",
+   "batches": 9,
+   "collected": 1054,
+   "labeled": 405,
+   "modeled": 290,
+   "capped_batches": 1,
+   "zero_yield_batches": 3,
+   "yield_pct": 27.5
   }
  ]
 }

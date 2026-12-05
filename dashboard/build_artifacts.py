@@ -45,6 +45,27 @@ CURATED_SAMPLES = [
     ("flagged_no_name", "2099091752313651204"),
 ]
 
+QUERY_FRAMING = {
+    "direct_criticism": [
+        "tone_deaf", "privilege", "napak_tanah", "elit",
+        "nirempati", "tidak_peka_id", "buku_akses",
+    ],
+    "news_video": [
+        "berita_buruk", "video_title", "video_title_strict", "video_title_context",
+    ],
+    "apology": [
+        "minta_maaf", "minta_maaf_ext",
+    ],
+    "indirect": [
+        "no_name_issue",
+    ],
+    "mindfulness_general": [
+        "maudy_short", "mindfulness_preblast", "mindfulness_13", "mindfulness_14",
+        "mindfulness_15", "mindfulness_16", "mindfulness_17", "mindfulness_18",
+        "mindfulness_19_20"
+    ]
+}
+
 METHOD_NOTES = [
     "1,069 tweets were collected through 23 keyword queries; 19 query batches remain after de-duplication.",
     "Class proportions reflect that sampling design and cannot be read as public opinion.",
@@ -320,11 +341,67 @@ def build_sentiment(df: pd.DataFrame) -> dict:
         "sample_tweets": sample_tweets
     }
 
-def build_topics(manifest: pd.DataFrame) -> dict:
+def build_topics(manifest: pd.DataFrame, labeled: pd.Series, modeled: pd.Series) -> dict:
     feats = pd.read_csv(ROOT / "data" / "reports" / "tfidf_top_features.csv")
     parts = feats["feature"].str.split("__", n=1, expand=True)
     feats = feats.assign(kind=parts[0], term=parts[1])
-    top = feats[feats["rank"] <= 12]
+    top = feats[feats["rank"] <= 15]
+
+    best_cfg = json.loads(
+        (ROOT / "data" / "reports" / "tfidf_best_config.json").read_text(encoding="utf-8")
+    )
+    feature_meta = {
+        "total_exported": int(len(feats)),
+        "word_count": int((feats["kind"] == "word").sum()),
+        "char_count": int((feats["kind"] == "char").sum()),
+        "top_per_class": 15,
+        "model": str(best_cfg["model"]),
+        "C": float(best_cfg["C"]),
+        "min_df": int(best_cfg["min_df"])
+    }
+
+    batch_to_framing = {
+        batch: framing
+        for framing, batches in QUERY_FRAMING.items()
+        for batch in batches
+    }
+
+    queries = []
+    for row in manifest.itertuples():
+        batch_name = str(row.batch)
+        if batch_name not in batch_to_framing:
+            raise ValueError(f"Unmapped batch in QUERY_FRAMING: {batch_name!r}")
+        collected_n = int(row.actual_items)
+        labeled_n = int(labeled.get(batch_name, 0))
+        modeled_n = int(modeled.get(batch_name, 0))
+        queries.append({
+            "batch": batch_name,
+            "framing": batch_to_framing[batch_name],
+            "query": str(row.query),
+            "max_items": int(row.max_items),
+            "items": collected_n,
+            "labeled": labeled_n,
+            "modeled": modeled_n,
+            "capped": collected_n >= int(row.max_items),
+            "yield_pct": jnum(100 * modeled_n / collected_n) if collected_n > 0 else 0.0
+        })
+
+    framing_summary = []
+    for framing in QUERY_FRAMING:
+        rows = [q for q in queries if q["framing"] == framing]
+        collected_sum = sum(r["items"] for r in rows)
+        labeled_sum = sum(r["labeled"] for r in rows)
+        modeled_sum = sum(r["modeled"] for r in rows)
+        framing_summary.append({
+            "framing": framing,
+            "batches": len(rows),
+            "collected": collected_sum,
+            "labeled": labeled_sum,
+            "modeled": modeled_sum,
+            "capped_batches": sum(1 for r in rows if r["capped"]),
+            "zero_yield_batches": sum(1 for r in rows if r["modeled"] == 0),
+            "yield_pct": jnum(100 * modeled_sum / collected_sum) if collected_sum > 0 else 0.0
+        })
 
     return {
         "features": [
@@ -337,10 +414,9 @@ def build_topics(manifest: pd.DataFrame) -> dict:
             }
             for row in top.itertuples()
         ],
-        "queries": [
-            {"batch": row.batch, "query": row.query, "items": int(row.actual_items)}
-            for row in manifest.itertuples()
-        ]
+        "feature_meta": feature_meta,
+        "queries": queries,
+        "framing_summary": framing_summary
     }
 
 def build_evaluation() -> dict:
@@ -419,7 +495,18 @@ def main() -> None:
     sentiment = build_sentiment(df)
     assert sentiment["imbalance_summary"]["uncertain_excluded"] == 229
     assert len(sentiment["sample_tweets"]) == 4
-    topics = build_topics(manifest)
+
+    topics = build_topics(
+        manifest,
+        labeled["source_batch"].value_counts(),
+        df["source_batch"].value_counts(),
+    )
+    assert len(topics["features"]) == 45
+    assert topics["feature_meta"]["word_count"] == 60 and topics["feature_meta"]["char_count"] == 0
+    assert len(topics["queries"]) == 23
+    assert sum(row["modeled"] for row in topics["framing_summary"]) == 1069
+    assert sum(row["collected"] for row in topics["framing_summary"]) == 2473
+
     evaluation = build_evaluation()
 
     composition = overview["composition"]
