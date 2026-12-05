@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 import pandas as pd
-from sklearn.metrics import confusion_matrix
+from sklearn.metrics import confusion_matrix, f1_score
 from modeling.common import load_dataset
 
 OUT = ROOT / "dashboard" / "data"
@@ -43,6 +43,15 @@ CURATED_SAMPLES = [
     ("neutral_apology", "2099322276378542580"),
     ("positive_defense", "2100060286023778676"),
     ("flagged_no_name", "2099091752313651204"),
+]
+
+CURATED_DISAGREEMENTS = [
+    ("indobert_only", "2100585697606553987"),
+    ("indobert_only", "2100144076159099115"),
+    ("tfidf_only", "2099397858760036560"),
+    ("tfidf_only", "2100149872355844441"),
+    ("both_wrong", "2099298081057714360"),
+    ("both_wrong", "2099695065597911083"),
 ]
 
 QUERY_FRAMING = {
@@ -419,7 +428,7 @@ def build_topics(manifest: pd.DataFrame, labeled: pd.Series, modeled: pd.Series)
         "framing_summary": framing_summary
     }
 
-def build_evaluation() -> dict:
+def build_evaluation(df: pd.DataFrame) -> dict:
     cv = pd.read_csv(ROOT / "data" / "results" / "final" / "indobert_cv_results.csv")
     test = json.loads(
         (ROOT / "data" / "results" / "final" / "indobert_test_report.json").read_text(
@@ -433,9 +442,203 @@ def build_evaluation() -> dict:
     )
 
     def confusion(path: Path) -> list[list[int]]:
-        preds = pd.read_csv(path)
+        preds = pd.read_csv(path, dtype={"id": "string"})
         matrix = confusion_matrix(preds["y_true"], preds["prediction"], labels=LABELS)
         return [[int(v) for v in row] for row in matrix]
+
+    split_kv = read_kv_report(ROOT / "data" / "reports" / "split_report.csv")
+    protocol = {
+        "train_rows": int(split_kv["train_rows"]),
+        "test_rows": int(split_kv["test_rows"]),
+        "groups_total": int(split_kv["groups_total"]),
+        "groups_train": int(split_kv["groups_train"]),
+        "groups_test": int(split_kv["groups_test"]),
+        "max_group_size": int(split_kv["max_group_size"]),
+        "train_counts": counts(df[df["split"] == "train"]["sentiment_label"]),
+        "test_counts": counts(df[df["split"] == "test"]["sentiment_label"]),
+    }
+
+    tfidf_cv_df = pd.read_csv(ROOT / "data" / "reports" / "tfidf_cv_summary.csv")
+    tfidf_cv = [
+        {
+            "model": str(row.model),
+            "C": float(row.C),
+            "min_df": int(row.min_df),
+            "macro_f1_mean": round(float(row.macro_f1_mean), 4),
+            "macro_f1_std": round(float(row.macro_f1_std), 4),
+            "macro_f1_min": round(float(row.macro_f1_min), 4),
+            "macro_f1_max": round(float(row.macro_f1_max), 4),
+            "n_folds": int(row.n_folds),
+        }
+        for row in tfidf_cv_df.itertuples()
+    ]
+    tfidf_test = json.loads(
+        (ROOT / "data" / "reports" / "tfidf_test_report.json").read_text(encoding="utf-8")
+    )
+
+    indobert_sweep = []
+    for run_id in ("lr2e5", "lr5e5", "final"):
+        summary_row = pd.read_csv(
+            ROOT / "data" / "results" / run_id / "indobert_cv_summary.csv"
+        ).iloc[0]
+        indobert_sweep.append({
+            "run_id": run_id,
+            "lr": float(summary_row["lr"]),
+            "macro_f1_mean": round(float(summary_row["macro_f1_mean"]), 4),
+            "macro_f1_std": round(float(summary_row["macro_f1_std"]), 4),
+            "macro_f1_min": round(float(summary_row["macro_f1_min"]), 4),
+            "macro_f1_max": round(float(summary_row["macro_f1_max"]), 4),
+            "n_runs": int(summary_row["n_runs"]),
+        })
+
+    log_df = pd.read_csv(ROOT / "data" / "results" / "final" / "indobert_train_log.csv")
+    epochs_summary = []
+    for epoch_num, group in log_df.groupby("epoch", sort=True):
+        epochs_summary.append({
+            "epoch": int(epoch_num),
+            "train_loss_mean": round(float(group["train_loss"].mean()), 4),
+            "train_loss_std": round(float(group["train_loss"].std()), 4),
+            "val_macro_f1_mean": round(float(group["val_macro_f1"].mean()), 4),
+            "val_macro_f1_std": round(float(group["val_macro_f1"].std()), 4),
+        })
+    train_curve = {
+        "epochs": epochs_summary,
+        "best_epoch_counts": [
+            {"epoch": e, "count": int((cv["best_epoch"] == e).sum())}
+            for e in (1, 2, 3, 4)
+        ],
+        "median_best_epoch": int(cv["best_epoch"].median()),
+    }
+
+    def eval_f1(path: Path) -> dict:
+        preds = pd.read_csv(path, dtype={"id": "string"})
+        scores = f1_score(
+            preds["y_true"], preds["prediction"], labels=LABELS, average=None, zero_division=0
+        )
+        return {
+            "n": int(len(preds)),
+            "macro_f1": round(float(scores.mean()), 4),
+            "negative": round(float(scores[0]), 4),
+            "netral": round(float(scores[1]), 4),
+            "positive": round(float(scores[2]), 4),
+        }
+
+    oof_vs_test = {
+        "tfidf": {
+            "oof": eval_f1(ROOT / "data" / "reports" / "tfidf_oof_predictions.csv"),
+            "test": eval_f1(ROOT / "data" / "reports" / "preds_tfidf.csv"),
+        },
+        "indobert": {
+            "oof": eval_f1(ROOT / "data" / "results" / "final" / "indobert_oof_predictions.csv"),
+            "test": eval_f1(ROOT / "data" / "results" / "final" / "preds_indobert.csv"),
+        },
+    }
+
+    preds_tfidf = pd.read_csv(
+        ROOT / "data" / "reports" / "preds_tfidf.csv", dtype={"id": "string"}
+    ).rename(columns={"prediction": "pred_tfidf"})
+    preds_indobert = pd.read_csv(
+        ROOT / "data" / "results" / "final" / "preds_indobert.csv", dtype={"id": "string"}
+    ).rename(columns={"prediction": "pred_indobert"})
+    merged_eval = (
+        preds_tfidf
+        .merge(preds_indobert, on=["id", "y_true"], how="inner", validate="one_to_one")
+        .merge(
+            df[["id", "needs_review", "source_batch", "text_clean"]],
+            on="id",
+            how="inner",
+            validate="one_to_one",
+        )
+    )
+    if len(merged_eval) != 213:
+        raise ValueError(f"Expected 213 merged test predictions, got {len(merged_eval)}")
+
+    ok_t = merged_eval["pred_tfidf"] == merged_eval["y_true"]
+    ok_i = merged_eval["pred_indobert"] == merged_eval["y_true"]
+    agreement = {
+        "both_ok": int((ok_t & ok_i).sum()),
+        "tfidf_only": int((ok_t & ~ok_i).sum()),
+        "indobert_only": int((~ok_t & ok_i).sum()),
+        "both_wrong": int((~ok_t & ~ok_i).sum()),
+    }
+
+    by_review = []
+    for nr in (False, True):
+        sub = merged_eval[merged_eval["needs_review"] == nr]
+        ft = float(
+            f1_score(sub["y_true"], sub["pred_tfidf"], labels=LABELS, average="macro", zero_division=0)
+        )
+        fi = float(
+            f1_score(sub["y_true"], sub["pred_indobert"], labels=LABELS, average="macro", zero_division=0)
+        )
+        by_review.append({
+            "needs_review": nr,
+            "n": int(len(sub)),
+            "tfidf_macro_f1": round(ft, 4),
+            "indobert_macro_f1": round(fi, 4),
+            "delta_macro_f1": round(fi - ft, 4),
+            "tfidf_acc": round(float((sub["pred_tfidf"] == sub["y_true"]).mean()), 4),
+            "indobert_acc": round(float((sub["pred_indobert"] == sub["y_true"]).mean()), 4),
+        })
+
+    indexed_eval = merged_eval.set_index("id")
+    disagreement_samples = []
+    for expected_bucket, tweet_id in CURATED_DISAGREEMENTS:
+        if tweet_id not in indexed_eval.index:
+            raise ValueError(f"Disagreement sample {tweet_id!r} missing from test predictions")
+        row = indexed_eval.loc[tweet_id]
+        t_right = row["pred_tfidf"] == row["y_true"]
+        i_right = row["pred_indobert"] == row["y_true"]
+        if not t_right and i_right:
+            actual_bucket = "indobert_only"
+        elif t_right and not i_right:
+            actual_bucket = "tfidf_only"
+        elif not t_right and not i_right:
+            actual_bucket = "both_wrong"
+        else:
+            actual_bucket = "both_ok"
+        if actual_bucket != expected_bucket:
+            raise ValueError(
+                f"Sample {tweet_id!r} expected {expected_bucket!r}, got {actual_bucket!r}"
+            )
+        disagreement_samples.append({
+            "bucket": expected_bucket,
+            "y_true": str(row["y_true"]),
+            "pred_tfidf": str(row["pred_tfidf"]),
+            "pred_indobert": str(row["pred_indobert"]),
+            "needs_review": bool(row["needs_review"]),
+            "source_batch": str(row["source_batch"]),
+            "text_clean": str(row["text_clean"]),
+        })
+
+    prov_path = ROOT / "data" / "results" / "demo_model" / "provenance.json"
+    if prov_path.is_file():
+        prov_raw = json.loads(prov_path.read_text(encoding="utf-8"))
+        recipe = prov_raw.get("recipe", {})
+        demo_provenance = {
+            "base": str(recipe.get("base", "indolem/indobertweet-base-uncased")),
+            "lr": float(recipe.get("lr", 5e-05)),
+            "final_epochs": int(recipe.get("final_epochs", 3)),
+            "max_len": int(recipe.get("max_len", 256)),
+            "batch_size": int(recipe.get("batch_size", 16)),
+            "seed": int(recipe.get("seed", 42)),
+            "train_rows": int(prov_raw.get("train_rows", 856)),
+            "note": str(prov_raw.get(
+                "note",
+                "Re-fit of the selected configuration on all train rows. NOT the checkpoint behind the reported test macro-F1 0.6116.",
+            )),
+        }
+    else:
+        demo_provenance = {
+            "base": "indolem/indobertweet-base-uncased",
+            "lr": 5e-05,
+            "final_epochs": 3,
+            "max_len": 256,
+            "batch_size": 16,
+            "seed": 42,
+            "train_rows": 856,
+            "note": "Re-fit of the selected configuration on all train rows. NOT the checkpoint behind the reported test macro-F1 0.6116.",
+        }
 
     return {
         "cv": {
@@ -461,7 +664,19 @@ def build_evaluation() -> dict:
             ),
         },
         "test": test,
-        "comparison": comparison
+        "comparison": comparison,
+        "protocol": protocol,
+        "tfidf_cv": tfidf_cv,
+        "tfidf_test": tfidf_test,
+        "indobert_sweep": indobert_sweep,
+        "train_curve": train_curve,
+        "oof_vs_test": oof_vs_test,
+        "error_analysis": {
+            "agreement": agreement,
+            "by_review": by_review,
+            "disagreement_samples": disagreement_samples,
+        },
+        "demo_provenance": demo_provenance,
     }
 
 def main() -> None:
@@ -507,7 +722,18 @@ def main() -> None:
     assert sum(row["modeled"] for row in topics["framing_summary"]) == 1069
     assert sum(row["collected"] for row in topics["framing_summary"]) == 2473
 
-    evaluation = build_evaluation()
+    evaluation = build_evaluation(df)
+    assert len(evaluation["tfidf_cv"]) == 12
+    assert len(evaluation["indobert_sweep"]) == 3
+    assert len(evaluation["train_curve"]["epochs"]) == 4
+    assert evaluation["train_curve"]["median_best_epoch"] == 3
+    assert evaluation["error_analysis"]["agreement"] == {
+        "both_ok": 163,
+        "tfidf_only": 16,
+        "indobert_only": 9,
+        "both_wrong": 25,
+    }
+    assert len(evaluation["error_analysis"]["disagreement_samples"]) == 6
 
     composition = overview["composition"]
     assert [c["n"] for c in composition] == [118, 108, 206, 248, 80, 40], [

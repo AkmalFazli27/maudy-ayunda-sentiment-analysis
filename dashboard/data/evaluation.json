@@ -224,5 +224,385 @@
     "support": 16
    }
   ]
+ },
+ "protocol": {
+  "train_rows": 856,
+  "test_rows": 213,
+  "groups_total": 935,
+  "groups_train": 751,
+  "groups_test": 184,
+  "max_group_size": 9,
+  "train_counts": {
+   "negative": 671,
+   "netral": 119,
+   "positive": 66
+  },
+  "test_counts": {
+   "negative": 167,
+   "netral": 30,
+   "positive": 16
+  }
+ },
+ "tfidf_cv": [
+  {
+   "model": "logreg",
+   "C": 0.5,
+   "min_df": 2,
+   "macro_f1_mean": 0.568,
+   "macro_f1_std": 0.0411,
+   "macro_f1_min": 0.5004,
+   "macro_f1_max": 0.6073,
+   "n_folds": 5
+  },
+  {
+   "model": "logreg",
+   "C": 2.0,
+   "min_df": 1,
+   "macro_f1_mean": 0.567,
+   "macro_f1_std": 0.0536,
+   "macro_f1_min": 0.4964,
+   "macro_f1_max": 0.6334,
+   "n_folds": 5
+  },
+  {
+   "model": "logreg",
+   "C": 2.0,
+   "min_df": 2,
+   "macro_f1_mean": 0.5648,
+   "macro_f1_std": 0.0504,
+   "macro_f1_min": 0.4899,
+   "macro_f1_max": 0.6174,
+   "n_folds": 5
+  },
+  {
+   "model": "logreg",
+   "C": 0.5,
+   "min_df": 1,
+   "macro_f1_mean": 0.5623,
+   "macro_f1_std": 0.0399,
+   "macro_f1_min": 0.4992,
+   "macro_f1_max": 0.5974,
+   "n_folds": 5
+  },
+  {
+   "model": "logreg",
+   "C": 1.0,
+   "min_df": 1,
+   "macro_f1_mean": 0.5606,
+   "macro_f1_std": 0.0488,
+   "macro_f1_min": 0.4899,
+   "macro_f1_max": 0.6082,
+   "n_folds": 5
+  },
+  {
+   "model": "logreg",
+   "C": 1.0,
+   "min_df": 2,
+   "macro_f1_mean": 0.5595,
+   "macro_f1_std": 0.049,
+   "macro_f1_min": 0.475,
+   "macro_f1_max": 0.5974,
+   "n_folds": 5
+  },
+  {
+   "model": "linear_svc",
+   "C": 1.0,
+   "min_df": 2,
+   "macro_f1_mean": 0.5415,
+   "macro_f1_std": 0.0394,
+   "macro_f1_min": 0.4824,
+   "macro_f1_max": 0.591,
+   "n_folds": 5
+  },
+  {
+   "model": "linear_svc",
+   "C": 0.5,
+   "min_df": 2,
+   "macro_f1_mean": 0.5404,
+   "macro_f1_std": 0.0503,
+   "macro_f1_min": 0.4655,
+   "macro_f1_max": 0.6035,
+   "n_folds": 5
+  },
+  {
+   "model": "linear_svc",
+   "C": 1.0,
+   "min_df": 1,
+   "macro_f1_mean": 0.5318,
+   "macro_f1_std": 0.0387,
+   "macro_f1_min": 0.4814,
+   "macro_f1_max": 0.5749,
+   "n_folds": 5
+  },
+  {
+   "model": "linear_svc",
+   "C": 0.5,
+   "min_df": 1,
+   "macro_f1_mean": 0.5295,
+   "macro_f1_std": 0.0357,
+   "macro_f1_min": 0.4814,
+   "macro_f1_max": 0.5636,
+   "n_folds": 5
+  },
+  {
+   "model": "linear_svc",
+   "C": 0.1,
+   "min_df": 2,
+   "macro_f1_mean": 0.5192,
+   "macro_f1_std": 0.0354,
+   "macro_f1_min": 0.4655,
+   "macro_f1_max": 0.5636,
+   "n_folds": 5
+  },
+  {
+   "model": "linear_svc",
+   "C": 0.1,
+   "min_df": 1,
+   "macro_f1_mean": 0.5178,
+   "macro_f1_std": 0.0372,
+   "macro_f1_min": 0.4655,
+   "macro_f1_max": 0.5636,
+   "n_folds": 5
+  }
+ ],
+ "tfidf_test": {
+  "config": {
+   "model": "logreg",
+   "C": 0.5,
+   "min_df": 2,
+   "cv_macro_f1_mean": 0.5679859520427608,
+   "cv_macro_f1_std": 0.04109277345346294
+  },
+  "fit_seconds": 0.582603600108996,
+  "metrics": {
+   "n": 213,
+   "macro_f1": 0.5318256242325011,
+   "precision_negative": 0.8791208791208791,
+   "recall_negative": 0.9580838323353293,
+   "f1_negative": 0.9169054441260746,
+   "support_negative": 167,
+   "precision_netral": 0.7307692307692307,
+   "recall_netral": 0.6333333333333333,
+   "f1_netral": 0.6785714285714286,
+   "support_netral": 30,
+   "precision_positive": 0.0,
+   "recall_positive": 0.0,
+   "f1_positive": 0.0,
+   "support_positive": 16
+  },
+  "bootstrap_macro_f1": {
+   "mean": 0.5295180331075837,
+   "lo": 0.4749166309166309,
+   "hi": 0.5783377121525828,
+   "n_boot": 1000
+  }
+ },
+ "indobert_sweep": [
+  {
+   "run_id": "lr2e5",
+   "lr": 2e-05,
+   "macro_f1_mean": 0.6422,
+   "macro_f1_std": 0.0386,
+   "macro_f1_min": 0.5876,
+   "macro_f1_max": 0.7025,
+   "n_runs": 15
+  },
+  {
+   "run_id": "lr5e5",
+   "lr": 5e-05,
+   "macro_f1_mean": 0.6734,
+   "macro_f1_std": 0.0431,
+   "macro_f1_min": 0.6241,
+   "macro_f1_max": 0.7494,
+   "n_runs": 15
+  },
+  {
+   "run_id": "final",
+   "lr": 5e-05,
+   "macro_f1_mean": 0.6692,
+   "macro_f1_std": 0.0462,
+   "macro_f1_min": 0.5987,
+   "macro_f1_max": 0.7531,
+   "n_runs": 15
+  }
+ ],
+ "train_curve": {
+  "epochs": [
+   {
+    "epoch": 1,
+    "train_loss_mean": 0.9849,
+    "train_loss_std": 0.0233,
+    "val_macro_f1_mean": 0.5515,
+    "val_macro_f1_std": 0.0527
+   },
+   {
+    "epoch": 2,
+    "train_loss_mean": 0.6488,
+    "train_loss_std": 0.0383,
+    "val_macro_f1_mean": 0.6238,
+    "val_macro_f1_std": 0.0491
+   },
+   {
+    "epoch": 3,
+    "train_loss_mean": 0.3606,
+    "train_loss_std": 0.0683,
+    "val_macro_f1_mean": 0.6445,
+    "val_macro_f1_std": 0.0416
+   },
+   {
+    "epoch": 4,
+    "train_loss_mean": 0.1744,
+    "train_loss_std": 0.0525,
+    "val_macro_f1_mean": 0.6635,
+    "val_macro_f1_std": 0.0384
+   }
+  ],
+  "best_epoch_counts": [
+   {
+    "epoch": 1,
+    "count": 1
+   },
+   {
+    "epoch": 2,
+    "count": 4
+   },
+   {
+    "epoch": 3,
+    "count": 3
+   },
+   {
+    "epoch": 4,
+    "count": 7
+   }
+  ],
+  "median_best_epoch": 3
+ },
+ "oof_vs_test": {
+  "tfidf": {
+   "oof": {
+    "n": 856,
+    "macro_f1": 0.569,
+    "negative": 0.9095,
+    "netral": 0.6518,
+    "positive": 0.1458
+   },
+   "test": {
+    "n": 213,
+    "macro_f1": 0.5318,
+    "negative": 0.9169,
+    "netral": 0.6786,
+    "positive": 0.0
+   }
+  },
+  "indobert": {
+   "oof": {
+    "n": 856,
+    "macro_f1": 0.6842,
+    "negative": 0.9032,
+    "netral": 0.729,
+    "positive": 0.4205
+   },
+   "test": {
+    "n": 213,
+    "macro_f1": 0.6116,
+    "negative": 0.8936,
+    "netral": 0.678,
+    "positive": 0.2632
+   }
+  }
+ },
+ "error_analysis": {
+  "agreement": {
+   "both_ok": 163,
+   "tfidf_only": 16,
+   "indobert_only": 9,
+   "both_wrong": 25
+  },
+  "by_review": [
+   {
+    "needs_review": false,
+    "n": 153,
+    "tfidf_macro_f1": 0.5474,
+    "indobert_macro_f1": 0.6299,
+    "delta_macro_f1": 0.0825,
+    "tfidf_acc": 0.8301,
+    "indobert_acc": 0.7843
+   },
+   {
+    "needs_review": true,
+    "n": 60,
+    "tfidf_macro_f1": 0.4885,
+    "indobert_macro_f1": 0.4946,
+    "delta_macro_f1": 0.0062,
+    "tfidf_acc": 0.8667,
+    "indobert_acc": 0.8667
+   }
+  ],
+  "disagreement_samples": [
+   {
+    "bucket": "indobert_only",
+    "y_true": "positive",
+    "pred_tfidf": "negative",
+    "pred_indobert": "positive",
+    "needs_review": false,
+    "source_batch": "berita_buruk",
+    "text_clean": "akhirnya gw nonton juga yutub nya maudy.. trs gw bingung donk,, kok bisa tuh video bisa se viral itu di hujatnya,, yg jd melebar kemana2.. konten sharing pov nya seorang maudy,, to keep her sanity,, di zaman yg penuh dengan bad news.. yg fokusnya lebih ke menjaga mental health"
+   },
+   {
+    "bucket": "indobert_only",
+    "y_true": "netral",
+    "pred_tfidf": "negative",
+    "pred_indobert": "netral",
+    "needs_review": true,
+    "source_batch": "no_name_issue",
+    "text_clean": "mengapa nasihat mindfulness bisa terdengar tone deaf? ini penjelasan psikolog"
+   },
+   {
+    "bucket": "tfidf_only",
+    "y_true": "negative",
+    "pred_tfidf": "negative",
+    "pred_indobert": "positive",
+    "needs_review": false,
+    "source_batch": "mindfulness_13",
+    "text_clean": "ga pernah minat ngikutin berita artis, tapi untuk ✨mindfulness✨ nya si maudy ayunda, aku dukung netizen!!!"
+   },
+   {
+    "bucket": "tfidf_only",
+    "y_true": "negative",
+    "pred_tfidf": "negative",
+    "pred_indobert": "positive",
+    "needs_review": false,
+    "source_batch": "berita_buruk",
+    "text_clean": "tiba-tiba aku juga pengen mindfulness dari berita tentang maudy 😅 seru banget komen gini"
+   },
+   {
+    "bucket": "both_wrong",
+    "y_true": "positive",
+    "pred_tfidf": "negative",
+    "pred_indobert": "negative",
+    "needs_review": false,
+    "source_batch": "nirempati",
+    "text_clean": "berapa banyak netizen indo yg judgemental duluan tanpa ngeliat & ngedenger video full si maudy ayunda? cuma liat screenshot dibubuhi caption doang langsung ngecap org nirempati."
+   },
+   {
+    "bucket": "both_wrong",
+    "y_true": "positive",
+    "pred_tfidf": "negative",
+    "pred_indobert": "negative",
+    "needs_review": false,
+    "source_batch": "buku_akses",
+    "text_clean": "nah sistem yg buat itu siapa? maudy? aneh lu, nggak bisa beli buku malah nyalahin maudy."
+   }
+  ]
+ },
+ "demo_provenance": {
+  "base": "indolem/indobertweet-base-uncased",
+  "lr": 5e-05,
+  "final_epochs": 3,
+  "max_len": 256,
+  "batch_size": 16,
+  "seed": 42,
+  "train_rows": 856,
+  "note": "Re-fit of the selected configuration on all train rows. NOT the checkpoint behind the reported test macro-F1 0.6116."
  }
 }
