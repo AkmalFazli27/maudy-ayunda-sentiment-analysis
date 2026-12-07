@@ -284,5 +284,5 @@ with st.expander(t("overview.sampling.title")):
     )
 
 with st.expander(t("overview.notes.title")):
-    for note in overview["method_notes"]:
-        st.markdown(f"- {note}")
+    for idx in range(1, 5):
+        st.markdown(f"- {t(f'overview.notes.{idx}')}")

@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "dashboard"))
 
 from lib.artifacts import load
-from lib.i18n import LANGUAGES, fmt_int, set_lang, t
+from lib.i18n import DEFAULT, LANGUAGES, fmt_int, t
 
 MODEL_CARD = "https://huggingface.co/xiamengs/indobert-maudy-sentiment"
 
@@ -20,6 +20,9 @@ st.set_page_config(
     page_icon="🗣️",
     layout="wide"
 )
+
+if "lang" not in st.session_state:
+    st.session_state["lang"] = DEFAULT
 
 kpis = load("overview")["kpis"]
 
@@ -45,6 +48,12 @@ with st.sidebar:
     st.caption(t("sidebar.review", count=fmt_int(kpis["needs_review"])))
     st.link_button(t("sidebar.model_card"), MODEL_CARD)
     if len(LANGUAGES) > 1:
-        set_lang(st.radio(t("sidebar.language"), LANGUAGES, horizontal=True))
+        st.radio(
+            t("sidebar.language"),
+            LANGUAGES,
+            key="lang",
+            horizontal=True,
+            format_func=lambda code: code.upper(),
+        )
 
 navigation.run()
