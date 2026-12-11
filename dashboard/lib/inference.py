@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -13,12 +14,6 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-
-import torch
-from transformers import (
-    AutoModelForSequenceClassification,
-    AutoTokenizer
-)
 
 from modeling.common import get_train_test, load_dataset
 from modeling.train_tfidf import build_pipeline, fold_class_weight
@@ -43,8 +38,42 @@ def load_tfidf():
     pipeline.fit(train["text_clean"], train["sentiment_label"])
     return pipeline
 
+def _get_remote_space_id() -> str | None:
+    """Return configured HF Space ID from env or Streamlit secrets, or None."""
+    space_id = os.environ.get("INDOBERT_SPACE_ID", "").strip()
+    if space_id:
+        return space_id
+    try:
+        secret_val = st.secrets.get("INDOBERT_SPACE_ID", "")
+    except Exception:
+        return None
+    space_id = str(secret_val).strip() if secret_val else ""
+    return space_id or None
+
+
+@st.cache_resource(show_spinner="Connecting to IndoBERT ZeroGPU Space...")
+def _get_gradio_client(space_id: str):
+    """Create and cache a Gradio Client for remote IndoBERT inference."""
+    from gradio_client import Client
+
+    return Client(space_id)
+
+
+def _predict_indobert_remote(text: str, space_id: str) -> dict[str, float]:
+    """Call the remote Gradio ZeroGPU Space for IndoBERT sentiment probabilities."""
+    result = _get_gradio_client(space_id).predict(text, api_name="/predict")
+    if not isinstance(result, dict) or not all(label in result for label in LABELS):
+        raise ValueError(f"Unexpected response from IndoBERT Space {space_id!r}: {result}")
+    return {label: float(result[label]) for label in LABELS}
+
+
 @st.cache_resource(show_spinner="Loading IndoBERT from the Hub (442 MB, first run only)...")
 def load_indobert():
+    from transformers import (
+        AutoModelForSequenceClassification,
+        AutoTokenizer,
+    )
+
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
     model = AutoModelForSequenceClassification.from_pretrained(MODEL_ID)
     labels = {int(key): value for key, value in model.config.id2label.items()}
@@ -60,6 +89,12 @@ def predict_tfidf(text: str) -> dict[str, float]:
     return {label: float(p) for label, p in zip(pipeline.classes_, probabilities)}
 
 def predict_indobert(text: str) -> dict[str, float]:
+    space_id = _get_remote_space_id()
+    if space_id is not None:
+        return _predict_indobert_remote(text, space_id)
+
+    import torch
+
     tokenizer, model = load_indobert()
     encoded = tokenizer(
         [clean_text(text)],
