@@ -105,6 +105,7 @@ maudy-ayunda-sentiment-analysis/
 ├── requirements.txt                 # Lightweight dependency list (no torch/transformers)
 ├── uv.lock
 ├── .env.example                     # Template for APIFY_API_TOKEN
+├── LICENSE
 └── README.md
 ```
 
@@ -197,3 +198,9 @@ This project demonstrates:
 - Statistical evaluation using macro-F1, paired bootstrap CIs, exact McNemar testing, and confidence-slice analysis
 - Transparent reporting of negative results (threshold tuning rejection, query-framing bias, and GPU seed variance)
 - Resource-aware bilingual (`EN / ID`) Streamlit dashboard with lazy split deployment onto Hugging Face ZeroGPU
+
+## License
+
+The code, notebooks, and dashboard in this repository are licensed under the MIT License — see the [LICENSE](LICENSE) file for details (Copyright (c) 2026 Muhammad Akmal Fazli Riyadi).
+
+Scraped tweet text in `data/` and upstream pretrained weights (`indolem/indobertweet-base-uncased`) are **not** covered by the MIT License and remain subject to their respective platform and model terms.
